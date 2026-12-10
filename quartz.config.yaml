@@ -5,7 +5,7 @@ configuration:
   enableSPA: true
   enablePopovers: true
   locale: en-US
-  baseUrl: gprabhanjana-notes.netlify.app
+  baseUrl: pbjnotes.netlify.app
   ignorePatterns:
     - private
     - templates
@@ -132,6 +132,10 @@ plugins:
       display: all
   - source: "@quartz-community/alias-redirects"
     enabled: true
+    options:
+      # off: on Netlify (case-sensitive build, case-insensitive serving) the capitalised
+      # redirect pages replaced the real ones and redirected to themselves forever
+      enableCaseRedirects: false
   - source: "@quartz-community/short-permalinks"
     enabled: false
     options:
