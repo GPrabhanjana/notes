@@ -1,4 +1,5 @@
 ---
+description: "Machine learning as probability: density estimation, maximum likelihood as KL minimisation, risk minimisation, the Bayes classifier, mixtures and EM."
 modified: 2026-01-12
 tags: [machine-learning, running-notes]
 aliases: [ML Index, ML Foundations, Maximum Likelihood, MLE, Risk Minimisation, Empirical Risk Minimisation, ERM, Running Notes, ML Running Notes, The Learning Problem, Fundamental Problem of ML, Discriminative vs Generative]

@@ -1,4 +1,5 @@
 ---
+description: "Point estimation: bias, variance and MSE, consistency, the sample mean and variance, sampling distributions for normal data, and maximum likelihood."
 modified: 2026-01-09
 tags: [statistics, probability]
 aliases: [Estimator, Point Estimation, Bias, Mean Squared Error, MSE, Bias-Variance Decomposition, Consistency, Consistent Estimator, Unbiased Estimator, Sample Mean, Sample Variance, Bessel's Correction, Standard Error, Confidence Interval, Maximum Likelihood Estimator]

@@ -1,4 +1,5 @@
 ---
+description: "Why high dimensions break density estimation: cells and parameters grow exponentially, all points become far apart, and structural assumptions are the way out."
 modified: 2026-01-17
 tags: [machine-learning]
 aliases: []

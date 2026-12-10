@@ -1,4 +1,5 @@
 ---
+description: "The Gaussian integral evaluated in polar coordinates, and the gamma function with its recursion, factorial values and Gamma(1/2) = sqrt(pi)."
 modified: 2026-01-11
 tags: [calculus]
 aliases: [Gaussian Integral, Euler-Poisson Integral, Completing the Square, Gamma Function, Beta Function, Factorial]

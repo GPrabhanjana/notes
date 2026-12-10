@@ -40,6 +40,50 @@ const READING_ORDER = [
   "Lagrange Multipliers",
 ]
 
+// Search-result snippet for each note (meta description); a note missing here fails the export.
+const DESCRIPTIONS = {
+  "Probability Theory":
+    "Probability from the ground up: sample spaces, sigma-algebras, probability measures, random variables, distributions, and joint and conditional densities.",
+  "Probability Distributions":
+    "How a distribution is written down (PMF, density, CDF) and summarised by mean, variance and MGF, with the standard discrete and continuous families.",
+  "Discrete Distributions":
+    "Uniform, Bernoulli, binomial, geometric, negative binomial, Poisson, categorical and multinomial distributions, with means, variances and MGFs derived.",
+  "Continuous Distributions":
+    "Uniform, exponential, gamma, beta, normal, chi-squared and Student's t distributions, with densities, means, variances and MGFs derived step by step.",
+  "Transformations of Random Variables":
+    "The distribution of a function of a random variable: the CDF method, monotone transformations, the Jacobian for several variables, and convolution for sums.",
+  "Multivariate Gaussian":
+    "The multivariate Gaussian: density and MGF, construction from independent normals, affine maps, why uncorrelated means independent, and conditioning.",
+  "Expectation and Moments":
+    "Expectation, moments and the MGF: mean, variance, skewness and kurtosis through cumulants, several variables and conditional expectation.",
+  "Limit Theorems":
+    "The weak law of large numbers and the central limit theorem, proved with Chebyshev's inequality and MGFs, with a worked coin-flip example.",
+  "Point Estimators":
+    "Point estimation: bias, variance and MSE, consistency, the sample mean and variance, sampling distributions for normal data, and maximum likelihood.",
+  "Probability Tools":
+    "Independence and i.i.d. variables, total probability, Bayes' rule, conditional expectation and the tower property, sample averages and Jensen's inequality.",
+  "Gaussian and Gamma Integrals":
+    "The Gaussian integral evaluated in polar coordinates, and the gamma function with its recursion, factorial values and Gamma(1/2) = sqrt(pi).",
+  "Machine Learning":
+    "Machine learning as probability: density estimation, maximum likelihood as KL minimisation, risk minimisation, the Bayes classifier, mixtures and EM.",
+  "Density Estimation and MLE":
+    "Maximum likelihood estimation worked through for a Gaussian mean and a discrete random variable, and why the maximum likelihood estimator is consistent.",
+  "Risk Minimisation and Bayes Classifier":
+    "Bayes-optimal predictors: the Bayes classifier for any loss, likelihood-ratio thresholds, quadratic Gaussian boundaries, minimax, and regression.",
+  "Mixture Models and EM":
+    "Mixture models and latent variables: why maximum likelihood is hard for mixtures, the EM algorithm, and EM for Gaussian mixture models.",
+  "Universal function approximation":
+    "Learning a function from input-output data: the domain and range sets, the approximation goal, and the probabilistic framework behind supervised learning.",
+  "Curse of Dimensionality":
+    "Why high dimensions break density estimation: cells and parameters grow exponentially, all points become far apart, and structural assumptions are the way out.",
+  "Entropy and KL Divergence":
+    "Information content, entropy, cross-entropy and KL divergence with their properties, Gibbs' inequality, entropy bounds, and forward versus reverse KL.",
+  "Matrix Calculus":
+    "Matrix calculus with gradients shaped like the variable: identities for linear and quadratic forms, gradients with respect to a matrix, and second-order checks.",
+  "Lagrange Multipliers":
+    "Constrained optimisation with Lagrange multipliers, inequality constraints and the KKT conditions, worked through for probabilities estimated from counts.",
+}
+
 // The subject cards on the home page. `map` is the canvas the flow map is built from, `start` the first note.
 export const SUBJECTS = [
   {
@@ -430,6 +474,9 @@ function copyFile(rel, dstRel, glossary = new Map()) {
     const date = new Date(Date.UTC(2026, 0, 1 + rank)).toISOString().slice(0, 10)
     body = body.replace(/^---\n/, `---\nmodified: ${date}\n`)
   }
+  const description = DESCRIPTIONS[title]
+  if (!description) throw new Error(`No search description for "${title}": add one to DESCRIPTIONS`)
+  body = body.replace(/^---\n/, `---\ndescription: ${JSON.stringify(description)}\n`)
   // The Next line becomes a button. Probability Theory starts both tracks, so it gets one per
   // track and the track script shows the one the reader came in on.
   body = body.replace(/^\*\*Next:\*\*\s*\[\[([^\]|]+)(?:\|([^\]]+))?\]\]\s*$/m, (line, target, alias) =>
@@ -487,7 +534,7 @@ function homePage() {
   ).join("\n")
   return `---
 title: "Prabhanjana's Notes"
-description: Probability and machine learning notes.
+description: "Probability and machine learning notes with full derivations: distributions, moments, limit theorems, estimators, maximum likelihood and EM."
 ---
 
 <div class="home">
@@ -599,4 +646,27 @@ for (const [f, subject] of Object.entries(APPENDIX))
 fs.mkdirSync(path.join(OUT, "Maps"), { recursive: true })
 for (const s of SUBJECTS) fs.writeFileSync(path.join(OUT, "Maps", s.page + ".md"), mapPage(s))
 fs.writeFileSync(path.join(OUT, "index.md"), homePage())
+// folder pages (the automatic note lists) get a title and search description of their own
+const FOLDER_PAGES = {
+  Probability: [
+    "Probability",
+    "Probability notes with full derivations: probability spaces, distributions, transformations, moments, limit theorems and point estimators.",
+  ],
+  "Probability/Maths Appendix": [
+    "Maths Appendix",
+    "Maths used by the probability notes: the Gaussian integral and the gamma function, derived step by step.",
+  ],
+  "Machine Learning/Maths Appendix": [
+    "Maths Appendix",
+    "Maths used by the machine learning notes: entropy and KL divergence, matrix calculus, and Lagrange multipliers with the KKT conditions.",
+  ],
+}
+for (const [dir, [title, description]] of Object.entries(FOLDER_PAGES))
+  fs.writeFileSync(
+    path.join(OUT, dir, "index.md"),
+    `---\ntitle: ${JSON.stringify(title)}\ndescription: ${JSON.stringify(description)}\n---\n`,
+  )
+// search engines: crawl everything, and here is the sitemap
+const SITE = fs.readFileSync("quartz.config.yaml", "utf8").match(/^\s*baseUrl:\s*["']?([^"'\s]+)/m)[1]
+fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: https://${SITE}/sitemap.xml\n`)
 console.log("Exported to", OUT)

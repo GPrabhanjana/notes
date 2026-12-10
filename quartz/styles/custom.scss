@@ -499,3 +499,12 @@ article .katex-display {
 .track-next[data-track="ml"] {
   display: none;
 }
+
+// Folder pages that are only note lists: their description is for search results, not shown
+body[data-slug="probability/index"],
+body[data-slug="probability/maths-appendix/index"],
+body[data-slug="machine-learning/maths-appendix/index"] {
+  main.center article {
+    display: none;
+  }
+}

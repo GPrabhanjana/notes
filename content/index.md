@@ -1,6 +1,6 @@
 ---
 title: "Prabhanjana's Notes"
-description: Probability and machine learning notes.
+description: "Probability and machine learning notes with full derivations: distributions, moments, limit theorems, estimators, maximum likelihood and EM."
 ---
 
 <div class="home">

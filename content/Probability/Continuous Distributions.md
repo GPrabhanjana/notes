@@ -1,4 +1,5 @@
 ---
+description: "Uniform, exponential, gamma, beta, normal, chi-squared and Student's t distributions, with densities, means, variances and MGFs derived step by step."
 modified: 2026-01-04
 tags: [probability, distributions]
 aliases: [Uniform Distribution, Exponential Distribution, Gamma Distribution, Beta Distribution, Normal Distribution, Gaussian Distribution, Standard Normal, Normal MGF, Chi-Squared Distribution, Student's t, t-Distribution, Cauchy Distribution]

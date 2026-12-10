@@ -1,4 +1,5 @@
 ---
+description: "Independence and i.i.d. variables, total probability, Bayes' rule, conditional expectation and the tower property, sample averages and Jensen's inequality."
 modified: 2026-01-10
 tags: [probability, prerequisites]
 aliases: [Prerequisites, Independence, i.i.d., Law of Total Probability, Bayes' Rule, Tower Property, Conditional Expectation Basics, Jensen, Jensen's Inequality, Convex Function, Concave Function, Lower Bound on the Log of a Sum]

@@ -1,4 +1,5 @@
 ---
+description: "Maximum likelihood estimation worked through for a Gaussian mean and a discrete random variable, and why the maximum likelihood estimator is consistent."
 modified: 2026-01-13
 tags: [machine-learning]
 aliases: [Maximum Likelihood Examples, Categorical MLE, Gaussian MLE]

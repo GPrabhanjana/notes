@@ -1,4 +1,5 @@
 ---
+description: "Expectation, moments and the MGF: mean, variance, skewness and kurtosis through cumulants, several variables and conditional expectation."
 modified: 2026-01-07
 tags: [probability]
 aliases: [Expectation and Variance, Expectation, Mean, Expected Value, Variance, Standard Deviation, Covariance, Correlation, Covariance Matrix, LOTUS, Conditional Expectation, Tower Property, Law of Total Expectation, Law of Total Variance, Moments, Moment, Raw Moment, Central Moment, Skewness, Kurtosis, Standardised Moment, Cumulant, Moment Generating Functions, MGF, Moment Generating Function, Cumulant Generating Function, Characteristic Function, Probability Generating Function, Chernoff Bound]

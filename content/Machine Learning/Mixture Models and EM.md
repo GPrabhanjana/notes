@@ -1,4 +1,5 @@
 ---
+description: "Mixture models and latent variables: why maximum likelihood is hard for mixtures, the EM algorithm, and EM for Gaussian mixture models."
 modified: 2026-01-15
 tags: [machine-learning]
 aliases: [Mixture Models, GMM, Gaussian Mixture Model, Mixture Density, Latent Variable Models and EM, EM, ELBO, Expectation-Maximisation, Evidence Lower Bound, Latent Variable Model]

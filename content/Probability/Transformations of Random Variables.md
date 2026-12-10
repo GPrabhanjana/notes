@@ -1,4 +1,5 @@
 ---
+description: "The distribution of a function of a random variable: the CDF method, monotone transformations, the Jacobian for several variables, and convolution for sums."
 modified: 2026-01-05
 tags: [probability, distributions]
 aliases: [Change of Variables, Jacobian Formula, Convolution, Inverse Transform Sampling, CDF Method]
