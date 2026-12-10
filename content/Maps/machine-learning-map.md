@@ -1,0 +1,67 @@
+---
+title: Machine Learning
+description: From data as random variables to density estimation, maximum likelihood as KL minimisation, risk and the Bayes classifier, mixtures and EM.
+unlisted: true
+---
+
+<div class="flow-intro">
+
+<a class="start-reading" href="/probability/probability-theory" data-no-popover="true">Start reading →</a>
+
+</div>
+
+<div class="flow">
+
+<div class="flow-group">
+
+<p class="flow-label">Probability Theory</p>
+
+1. **[[Probability Theory#Basic Setup|Probability space]]** <span class="flow-desc">$(\Omega,\mathbb F,\mathbb P)$: measure events</span>
+2. **[[Probability Theory#Random Variable|Random variable]]** <span class="flow-desc">Outcomes to numbers</span>
+3. **[[Probability Theory#Distribution of X (Push-forward)|Push-forward]]** <span class="flow-desc">$\mathbb P_X(B)=\mathbb P(X^{-1}(B))$, CDF</span>
+4. **[[Probability Theory#Joint Distributions|Vectors and joints]]** <span class="flow-desc">Several RVs on one sample space</span>
+5. **[[Probability Theory#Probability Density Function|Density]]** <span class="flow-desc">Probabilities as integrals</span>
+   - <span class="flow-tag more">Expanded in</span> [[Probability Distributions]] <span class="flow-desc">Gaussian and other densities</span>
+6. **[[Probability Theory#Conditional Distributions|Conditional distributions]]** <span class="flow-desc">Conditional and marginal densities</span>
+
+</div>
+
+<div class="flow-group">
+
+<p class="flow-label">Machine Learning</p>
+
+7. **[[Machine Learning#Data as Random Variables|Data as random variables]]** <span class="flow-desc">Data, labels, i.i.d. dataset</span>
+   - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Independence|Independence, i.i.d.]] <span class="flow-desc">Likelihood factorises</span>
+8. **[[Machine Learning#The Learning Problem|The learning problem]]** <span class="flow-desc">Unknown distribution: estimate, sample</span>
+   - <span class="flow-tag more">Expanded in</span> [[Universal function approximation]] <span class="flow-desc">The function view</span>
+9. **[[Machine Learning#Density Estimation|Density estimation]]** <span class="flow-desc">Model, divergence (KL), optimisation</span>
+   - <span class="flow-tag uses">Builds on</span> [[Point Estimators]] <span class="flow-desc">MLE as an estimator</span>
+   - <span class="flow-tag more">Expanded in</span> [[Entropy and KL Divergence]] <span class="flow-desc">Surprisal → entropy → cross-entropy → KL</span>
+10. **[[Machine Learning#Maximum Likelihood|Maximum likelihood]]** <span class="flow-desc">MLE = min KL; regression = least squares</span>
+    - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Sample Averages|Sample averages (WLLN)]] <span class="flow-desc">Expectation ≈ average</span>
+       - [[Limit Theorems]]
+    - <span class="flow-tag more">Expanded in</span> [[Density Estimation and MLE]] <span class="flow-desc">Gaussian mean, categorical frequencies</span>
+11. **[[Machine Learning#Risk Minimisation|Risk minimisation]]** <span class="flow-desc">Loss, risk, ERM and its catch</span>
+12. **[[Machine Learning#Log Loss: ERM Is MLE|ERM = MLE]]** <span class="flow-desc">Log loss: risk = cross-entropy = KL + const</span>
+13. **[[Machine Learning#The Bayes Classifier|Bayes classifier]]** <span class="flow-desc">Best h needs densities: estimate them by MLE</span>
+    - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Bayes' Rule|Bayes' rule]] <span class="flow-desc">Posterior ∝ prior × likelihood</span>
+    - <span class="flow-tag more">Expanded in</span> [[Risk Minimisation and Bayes Classifier#Bayes Optimal Predictors|Bayes optimal predictors]] <span class="flow-desc">Full proof and every generalisation</span>
+       - [[Risk Minimisation and Bayes Classifier#Generalising: the Pointwise Principle|Pointwise principle]]
+       - [[Risk Minimisation and Bayes Classifier#Bayes Classifier for Any Loss|Any loss, M classes]]
+       - [[Risk Minimisation and Bayes Classifier#Two Classes: a Likelihood-Ratio Threshold|Likelihood-ratio threshold]]
+       - [[Risk Minimisation and Bayes Classifier#Zero-One Loss: the Most Probable Class|Zero-one, M classes]]
+       - [[Risk Minimisation and Bayes Classifier#Gaussian Class-Conditionals: a Quadratic Boundary|Gaussian classes]]
+       - [[Risk Minimisation and Bayes Classifier#Minimax Classifier|Minimax classifier]]
+       - [[Risk Minimisation and Bayes Classifier#Squared Loss: the Regression Function|Squared and other losses]]
+14. **[[Machine Learning#Mixture Models and EM|Mixture models]]** <span class="flow-desc">Multi-modal data; circular MLE</span>
+    - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Law of Total Probability|Total probability]] <span class="flow-desc">A mixture is a marginal</span>
+    - <span class="flow-tag more">Expanded in</span> [[Mixture Models and EM]] <span class="flow-desc">Gradient, ELBO, EM, GMM updates in full</span>
+       - [[Matrix Calculus]]
+15. **[[Machine Learning#Evidence Lower Bound|Latent variables, ELBO]]** <span class="flow-desc">Jensen bound; gap is a KL</span>
+    - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Lower Bound on the Log of a Sum|Jensen: log of a sum]] <span class="flow-desc">Multiply by q/q, then Jensen</span>
+16. **[[Machine Learning#Expectation–Maximisation|EM]]** <span class="flow-desc">E and M steps; GMM updates</span>
+    - <span class="flow-tag uses">Limits</span> [[Curse of Dimensionality]] <span class="flow-desc">Where mixtures run out</span>
+
+</div>
+
+</div>

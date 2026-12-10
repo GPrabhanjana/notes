@@ -1,0 +1,501 @@
+@use "./variables.scss" as *;
+
+// ---------- Home page: subject cards ----------
+.home {
+  margin-top: 0.5rem;
+
+  .home-intro {
+    color: var(--gray);
+    margin: 0 0 1.5rem;
+  }
+
+  .subject-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 1rem;
+  }
+
+  .subject-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.3rem 1.4rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 12px;
+    background: var(--light);
+    color: var(--darkgray);
+    text-decoration: none;
+    .subject-title {
+      font-family: var(--headerFont);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .subject-blurb {
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+    .subject-go {
+      margin-top: auto;
+      font-size: 0.9rem;
+      color: var(--secondary);
+    }
+  }
+}
+
+// ---------- Flow maps ----------
+.flow-intro {
+  color: var(--darkgray);
+  margin-bottom: 2rem;
+  p {
+    margin: 0 0 1rem;
+  }
+}
+
+// Start (map pages) and Next (end of a note): the same pill button, no tint on hover
+a.start-reading,
+a.next-note {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--secondary);
+  background: transparent !important;
+  color: var(--secondary) !important;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-decoration: none;
+  &:hover {
+    color: var(--tertiary) !important;
+    border-color: var(--tertiary);
+  }
+}
+a.next-note {
+  margin-top: 0.4rem;
+}
+// the cards are plain boxes too: no link tint, the border marks hover
+.home a.subject-card {
+  background: var(--light) !important;
+  padding: 1.3rem 1.4rem;
+  line-height: normal;
+  &:hover {
+    color: var(--darkgray);
+    border-color: var(--secondary);
+  }
+}
+
+.flow {
+  .flow-group {
+    margin-bottom: 2.2rem;
+  }
+  .flow-label {
+    margin: 0 0 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+  & > .flow-group > ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: none;
+
+    & > li {
+      position: relative;
+      margin: 0;
+      padding: 0 0 1.3rem 2.6rem;
+      line-height: 1.5;
+
+      // the numbered dot
+      &::before {
+        content: counter(list-item);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--secondary);
+        position: absolute;
+        left: 0;
+        top: 0.15rem;
+        width: 1.55rem;
+        height: 1.55rem;
+        border-radius: 50%;
+        border: 1.5px solid var(--secondary);
+        background: var(--light);
+        z-index: 1;
+      }
+      // the line to the next step
+      &::after {
+        content: "";
+        position: absolute;
+        left: calc(0.775rem - 1px);
+        top: 1.7rem;
+        bottom: 0.1rem;
+        width: 2px;
+        background: var(--lightgray);
+      }
+      &:last-child::after {
+        display: none;
+      }
+      & > strong a,
+      & > p > strong a {
+        font-size: 1.05rem;
+      }
+    }
+  }
+  .flow-desc {
+    display: block;
+    color: var(--gray);
+    font-size: 0.92rem;
+  }
+  li > ul {
+    margin: 0.45rem 0 0;
+    padding: 0;
+    list-style: none;
+    & > li {
+      margin: 0.3rem 0;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--lightgray);
+      border-radius: 8px;
+      font-size: 0.93rem;
+      .flow-desc {
+        font-size: 0.86rem;
+      }
+      // anything hanging below a chip: a compact row of links
+      & > ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.9rem;
+        margin: 0.35rem 0 0;
+        padding: 0;
+        list-style: none;
+        & > li {
+          margin: 0;
+          padding: 0;
+          border: 0;
+          font-size: 0.85rem;
+        }
+      }
+    }
+  }
+  .flow-tag {
+    display: inline-block;
+    margin-right: 0.35rem;
+    padding: 0 0.45rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    vertical-align: 0.1em;
+    &.more {
+      color: var(--secondary);
+      background: var(--highlight);
+    }
+    &.uses {
+      color: var(--gray);
+      border: 1px solid var(--lightgray);
+    }
+  }
+}
+
+// ---------- Hover notes: symbols and abbreviations ----------
+[data-tip] {
+  cursor: help;
+}
+[data-tip]:hover {
+  color: var(--secondary);
+}
+// KaTeX stacks spacer spans over fractions, subscripts and accents, and they catch the mouse
+// before the symbol under them: let the pointer pass through everything but the tagged symbols
+.katex-html,
+.katex-html * {
+  pointer-events: none;
+}
+.katex-html [data-tip],
+.katex-html [data-tip] * {
+  pointer-events: auto;
+}
+abbr[data-full] {
+  text-decoration: underline dotted var(--gray);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.notation-defs {
+  display: none;
+}
+.hover-note {
+  position: fixed;
+  z-index: 100;
+  display: none;
+  max-width: min(22rem, 90vw);
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  background: var(--light);
+  color: var(--darkgray);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+// ---------- Layout: one centred column, menu drawer, theme toggle top right ----------
+#quartz-root.page {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden;
+}
+
+#quartz-body {
+  display: block !important;
+  max-width: none !important;
+  padding: 0 !important;
+}
+
+#quartz-body {
+  min-height: 100vh;
+  display: flex !important;
+  flex-direction: column;
+}
+
+main.center {
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  min-width: 0 !important;
+  max-width: 780px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 4.6rem 1.5rem 2.5rem !important;
+  // Quartz's own separator above the footer
+  & > hr {
+    display: none;
+  }
+}
+
+main.center .page-header {
+  margin-top: 0 !important;
+}
+
+// Home: the header bar already names the site
+body[data-slug="index"] main.center .page-header {
+  display: none;
+}
+
+// Footer: one small line, identical on every page
+footer {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  min-width: 0 !important;
+  max-width: 780px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0.7rem 1.5rem 1rem !important;
+  border-top: 1px solid var(--lightgray);
+  font-size: 0.72rem;
+  color: var(--gray);
+  text-align: center;
+  & > p:first-child,
+  & > ul {
+    display: none;
+  }
+  .footer-message {
+    margin: 0;
+    a {
+      color: var(--gray);
+    }
+  }
+}
+
+// Header bar: menu button and site name on the left, theme toggle on the right
+.site-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.4rem;
+  z-index: 85;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0 1rem;
+  background: var(--light);
+  border-bottom: 1px solid var(--lightgray);
+  .site-name {
+    font-family: var(--headerFont);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--dark);
+    text-decoration: none;
+    background: none;
+  }
+}
+
+// Theme toggle (the only thing left in the right column), fixed top right
+aside.right.sidebar {
+  position: fixed !important;
+  top: 0.6rem;
+  right: 1rem;
+  left: auto !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 86;
+  display: flex !important;
+  flex-direction: row !important;
+  background: transparent;
+}
+
+// Menu drawer: title, search and the folder tree
+aside.left.sidebar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0;
+  height: 100vh !important;
+  width: min(320px, 86vw) !important;
+  padding: 4.4rem 1.4rem 1.5rem !important;
+  margin: 0 !important;
+  z-index: 80;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem;
+  overflow-y: auto;
+  background: var(--light);
+  border-right: 1px solid var(--lightgray);
+  transform: translateX(-102%);
+  transition: transform 0.2s ease;
+  visibility: hidden;
+}
+
+body.menu-open aside.left.sidebar {
+  transform: none;
+  visibility: visible;
+}
+
+.menu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+body.menu-open .menu-scrim {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.menu-toggle {
+  position: relative;
+  z-index: 90;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 8px;
+  background: var(--light);
+  cursor: pointer;
+  span {
+    display: block;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--darkgray);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  &:hover {
+    border-color: var(--secondary);
+  }
+}
+body.menu-open .menu-toggle {
+  span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  span:nth-child(2) {
+    opacity: 0;
+  }
+  span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+// Inside the drawer the folder tree is always open
+aside.left.sidebar {
+  .mobile-only,
+  .explorer-toggle.mobile-explorer {
+    display: none !important;
+  }
+  overflow-x: hidden;
+  .page-title {
+    display: none;
+  }
+  .flex-component {
+    order: 1;
+  }
+  .explorer {
+    order: 2;
+  }
+  .explorer {
+    display: flex !important;
+    flex-direction: column;
+    flex: 1 0 auto;
+    min-height: auto !important;
+    overflow: visible !important;
+    // "Notes" is a heading here, not a fold toggle: the tree cannot be folded away
+    .explorer-toggle.desktop-explorer {
+      display: flex !important;
+      pointer-events: none;
+      cursor: default;
+      .fold {
+        display: none;
+      }
+    }
+    .explorer-content {
+      visibility: visible !important;
+      transform: none !important;
+      position: static !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      padding: 0 !important;
+      background: transparent !important;
+      margin-top: 0.5rem;
+    }
+  }
+}
+
+// ---------- Small screens ----------
+// Callout bodies clip overflow (for the collapse animation); let long formulas scroll sideways instead
+.callout .callout-content {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+// Tables and display maths scroll inside their own box rather than being cut off
+article .table-container,
+article .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+@media (max-width: 600px) {
+  main.center {
+    padding: 4.4rem 1.1rem 2rem !important;
+  }
+  .site-bar .site-name {
+    font-size: 1.05rem;
+  }
+}
+
+// Next on Probability Theory: only the current track's link shows (set by the track script)
+.track-next[data-track="ml"] {
+  display: none;
+}

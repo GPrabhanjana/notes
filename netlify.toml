@@ -1,0 +1,8 @@
+# Netlify builds the notes site from this repo on every push.
+# content/ already holds the exported notes (run `npm run export` locally first).
+[build]
+  command = "npx quartz build"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "22"
