@@ -75,10 +75,29 @@ export default (() => {
     b.innerHTML="<span></span><span></span><span></span>";
     b.onclick=function(e){e.stopPropagation();document.body.classList.toggle("menu-open")};
     var t=document.createElement("a");t.className="site-name";t.href="/";t.textContent="Prabhanjana's Notes";
-    bar.appendChild(b);bar.appendChild(t);
+    // back and forward through the pages visited, as in Obsidian
+    var hist=document.createElement("div");hist.className="history-nav";
+    [["back","Back","15 18 9 12 15 6"],["forward","Forward","9 18 15 12 9 6"]].forEach(function(d){
+      var h=document.createElement("button");h.className="history-btn history-"+d[0];
+      h.setAttribute("aria-label",d[1]);h.title=d[1];
+      h.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="'+d[2]+'"></polyline></svg>';
+      h.onclick=function(){if(d[0]==="back")history.back();else history.forward()};
+      hist.appendChild(h);
+    });
+    bar.appendChild(b);bar.appendChild(hist);bar.appendChild(t);
     var s=document.createElement("div");s.className="menu-scrim";s.onclick=close;
     body.prepend(s);body.prepend(bar);
+    historyState();
   }
+  // greyed out when there is nowhere to go (browsers with the Navigation API; others keep both on)
+  function historyState(){
+    var n=window.navigation;if(!n||n.canGoBack===undefined)return;
+    var bk=document.querySelector(".history-back"),fw=document.querySelector(".history-forward");
+    if(bk)bk.disabled=!n.canGoBack;
+    if(fw)fw.disabled=!n.canGoForward;
+  }
+  if(window.navigation&&window.navigation.addEventListener)window.navigation.addEventListener("currententrychange",function(){setTimeout(historyState,0)});
+  window.addEventListener("popstate",historyState);
   // hover notes: symbols (data-tip, defined in the page's notation list) and abbreviations
   var tip=null,cur=null;
   function hide(){if(tip)tip.style.display="none";cur=null}
@@ -127,6 +146,7 @@ export default (() => {
   }
   document.addEventListener("nav",setup);
   document.addEventListener("DOMContentLoaded",setup);
+  document.addEventListener("nav",historyState);
   document.addEventListener("nav",track);
   document.addEventListener("DOMContentLoaded",track);
 })();`,

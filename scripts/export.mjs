@@ -505,10 +505,68 @@ function listPages(rel, outRel = rel) {
     else if (entry.name.endsWith(".md")) addPage(`${rel}/${entry.name}`, `${outRel}/${entry.name}`)
   }
 }
+const SOURCES = new Map() // note title -> vault path
 function addPage(rel, outRel) {
   const url = pageUrl(outRel)
   PAGES.set(path.basename(rel, ".md"), url)
   PAGES.set(rel.replace(/\.md$/, ""), url)
+  SOURCES.set(path.basename(rel, ".md"), rel)
+}
+
+// Hover notes on a map page. Each card's maths describes the note that card links to, so every
+// line is annotated with that note's table (then the most common meanings, for anything it
+// leaves undefined), and the per-line hover lists are merged with their numbers kept apart.
+function annotateMap(md, subject) {
+  const front = md.match(/^---\n[\s\S]*?\n---\n/)[0]
+  const common = commonGlossary(subject)
+  const items = []
+  let next = 0
+  const lines = md
+    .slice(front.length)
+    .split("\n")
+    .map((line) => {
+      const title = line.match(/\[\[([^\]|#]+)/)?.[1]
+      const rel = title && SOURCES.get(path.basename(title.trim()))
+      const syms = new Map(rel ? glossaryOf(rel) : [])
+      for (const [k, v] of common) if (!syms.has(k)) syms.set(k, v)
+      const [text, defs = ""] = annotate(line, syms).split('\n\n<div class="notation-defs">')
+      const shift = (s) =>
+        s.replace(/tip=(\d+)\}/g, (_, n) => `tip=${+n + next}}`).replace(/data-ndef="(\d+)"/g, (_, n) => `data-ndef="${+n + next}"`)
+      const ids = [...defs.matchAll(/data-ndef="(\d+)"/g)].map((m) => +m[1])
+      items.push(...shift(defs).split("\n").filter((l) => l.startsWith("- ")))
+      const out = shift(text)
+      if (ids.length) next += Math.max(...ids) + 1
+      return out
+    })
+  const list = items.length ? `\n\n<div class="notation-defs">\n\n${items.join("\n")}\n\n</div>\n` : ""
+  return front + lines.join("\n") + list
+}
+
+// Each symbol's most common meaning across the notes (t: "Argument of the MGF" in six notes
+// beats one note's integration variable). Ties go to the subject's running note, then to the
+// most advanced note, where symbols are usually in their general form (chi-squared with nu
+// degrees of freedom rather than with 1).
+const RUNNING = { Probability: "Probability Theory", "Machine Learning": "Machine Learning" }
+function commonGlossary(subject) {
+  const order = [RUNNING[subject], ...[...READING_ORDER].reverse()]
+  const votes = new Map() // symbol -> Map(meaning -> { count, rank })
+  for (const [rank, title] of [...new Set(order)].entries()) {
+    const rel = SOURCES.get(title)
+    if (!rel) continue
+    for (const [k, v] of glossaryOf(rel)) {
+      const m = votes.get(k) ?? new Map()
+      const e = m.get(v) ?? { count: 0, rank }
+      e.count++
+      m.set(v, e)
+      votes.set(k, m)
+    }
+  }
+  const syms = new Map()
+  for (const [k, m] of votes) {
+    const [best] = [...m].sort(([, a], [, b]) => b.count - a.count || a.rank - b.rank)
+    syms.set(k, best[0])
+  }
+  return syms
 }
 
 function nextButton(target, alias, track) {
@@ -644,7 +702,9 @@ for (const f of FOLDERS) copyTree(f, GLOSSARY[f])
 for (const [f, subject] of Object.entries(APPENDIX))
   copyFile(f, `${subject}/Maths Appendix/${path.basename(f)}`)
 fs.mkdirSync(path.join(OUT, "Maps"), { recursive: true })
-for (const s of SUBJECTS) fs.writeFileSync(path.join(OUT, "Maps", s.page + ".md"), mapPage(s))
+for (const s of SUBJECTS) {
+  fs.writeFileSync(path.join(OUT, "Maps", s.page + ".md"), annotateMap(mapPage(s), s.title))
+}
 fs.writeFileSync(path.join(OUT, "index.md"), homePage())
 // folder pages (the automatic note lists) get a title and search description of their own
 const FOLDER_PAGES = {

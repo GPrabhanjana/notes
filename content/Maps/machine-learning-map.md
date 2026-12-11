@@ -16,10 +16,10 @@ unlisted: true
 
 <p class="flow-label">Probability Theory</p>
 
-1. **[[Probability Theory#Basic Setup|Probability space]]** <span class="flow-desc">$(\Omega,\mathbb F,\mathbb P)$: measure events</span>
+1. **[[Probability Theory#Basic Setup|Probability space]]** <span class="flow-desc">$({\htmlData{tip=7}{\Omega}},{\htmlData{tip=9}{\mathbb F}},{\htmlData{tip=16}{\mathbb P}})$: measure events</span>
 2. **[[Probability Theory#Random Variable|Random variable]]** <span class="flow-desc">Outcomes to numbers</span>
-3. **[[Probability Theory#Distribution of X (Push-forward)|Push-forward]]** <span class="flow-desc">$\mathbb P_X(B)=\mathbb P(X^{-1}(B))$, CDF</span>
-4. **[[Probability Theory#Joint Distributions|Vectors and joints]]** <span class="flow-desc">Several RVs on one sample space</span>
+3. **[[Probability Theory#Distribution of X (Push-forward)|Push-forward]]** <span class="flow-desc">${\htmlData{tip=34}{\mathbb P_X}}({\htmlData{tip=31}{B}})={\htmlData{tip=33}{\mathbb P}}({\htmlData{tip=32}{X^{-1}(B)}})$, <abbr data-full="cumulative distribution function">CDF</abbr></span>
+4. **[[Probability Theory#Joint Distributions|Vectors and joints]]** <span class="flow-desc">Several <abbr data-full="random variables">RVs</abbr> on one sample space</span>
 5. **[[Probability Theory#Probability Density Function|Density]]** <span class="flow-desc">Probabilities as integrals</span>
    - <span class="flow-tag more">Expanded in</span> [[Probability Distributions]] <span class="flow-desc">Gaussian and other densities</span>
 6. **[[Probability Theory#Conditional Distributions|Conditional distributions]]** <span class="flow-desc">Conditional and marginal densities</span>
@@ -30,20 +30,20 @@ unlisted: true
 
 <p class="flow-label">Machine Learning</p>
 
-7. **[[Machine Learning#Data as Random Variables|Data as random variables]]** <span class="flow-desc">Data, labels, i.i.d. dataset</span>
+7. **[[Machine Learning#Data as Random Variables|Data as random variables]]** <span class="flow-desc">Data, labels, <abbr data-full="independent and identically distributed">i.i.d.</abbr> dataset</span>
    - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Independence|Independence, i.i.d.]] <span class="flow-desc">Likelihood factorises</span>
 8. **[[Machine Learning#The Learning Problem|The learning problem]]** <span class="flow-desc">Unknown distribution: estimate, sample</span>
    - <span class="flow-tag more">Expanded in</span> [[Universal function approximation]] <span class="flow-desc">The function view</span>
-9. **[[Machine Learning#Density Estimation|Density estimation]]** <span class="flow-desc">Model, divergence (KL), optimisation</span>
-   - <span class="flow-tag uses">Builds on</span> [[Point Estimators]] <span class="flow-desc">MLE as an estimator</span>
-   - <span class="flow-tag more">Expanded in</span> [[Entropy and KL Divergence]] <span class="flow-desc">Surprisal → entropy → cross-entropy → KL</span>
-10. **[[Machine Learning#Maximum Likelihood|Maximum likelihood]]** <span class="flow-desc">MLE = min KL; regression = least squares</span>
+9. **[[Machine Learning#Density Estimation|Density estimation]]** <span class="flow-desc">Model, divergence (<abbr data-full="Kullback–Leibler">KL</abbr>), optimisation</span>
+   - <span class="flow-tag uses">Builds on</span> [[Point Estimators]] <span class="flow-desc"><abbr data-full="maximum likelihood estimation">MLE</abbr> as an estimator</span>
+   - <span class="flow-tag more">Expanded in</span> [[Entropy and KL Divergence]] <span class="flow-desc">Surprisal → entropy → cross-entropy → <abbr data-full="Kullback–Leibler">KL</abbr></span>
+10. **[[Machine Learning#Maximum Likelihood|Maximum likelihood]]** <span class="flow-desc"><abbr data-full="maximum likelihood estimation">MLE</abbr> = min <abbr data-full="Kullback–Leibler">KL</abbr>; regression = least squares</span>
     - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Sample Averages|Sample averages (WLLN)]] <span class="flow-desc">Expectation ≈ average</span>
        - [[Limit Theorems]]
     - <span class="flow-tag more">Expanded in</span> [[Density Estimation and MLE]] <span class="flow-desc">Gaussian mean, categorical frequencies</span>
-11. **[[Machine Learning#Risk Minimisation|Risk minimisation]]** <span class="flow-desc">Loss, risk, ERM and its catch</span>
-12. **[[Machine Learning#Log Loss: ERM Is MLE|ERM = MLE]]** <span class="flow-desc">Log loss: risk = cross-entropy = KL + const</span>
-13. **[[Machine Learning#The Bayes Classifier|Bayes classifier]]** <span class="flow-desc">Best h needs densities: estimate them by MLE</span>
+11. **[[Machine Learning#Risk Minimisation|Risk minimisation]]** <span class="flow-desc">Loss, risk, <abbr data-full="empirical risk minimisation">ERM</abbr> and its catch</span>
+12. **[[Machine Learning#Log Loss: ERM Is MLE|ERM = MLE]]** <span class="flow-desc">Log loss: risk = cross-entropy = <abbr data-full="Kullback–Leibler">KL</abbr> + const</span>
+13. **[[Machine Learning#The Bayes Classifier|Bayes classifier]]** <span class="flow-desc">Best h needs densities: estimate them by <abbr data-full="maximum likelihood estimation">MLE</abbr></span>
     - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Bayes' Rule|Bayes' rule]] <span class="flow-desc">Posterior ∝ prior × likelihood</span>
     - <span class="flow-tag more">Expanded in</span> [[Risk Minimisation and Bayes Classifier#Bayes Optimal Predictors|Bayes optimal predictors]] <span class="flow-desc">Full proof and every generalisation</span>
        - [[Risk Minimisation and Bayes Classifier#Generalising: the Pointwise Principle|Pointwise principle]]
@@ -53,15 +53,28 @@ unlisted: true
        - [[Risk Minimisation and Bayes Classifier#Gaussian Class-Conditionals: a Quadratic Boundary|Gaussian classes]]
        - [[Risk Minimisation and Bayes Classifier#Minimax Classifier|Minimax classifier]]
        - [[Risk Minimisation and Bayes Classifier#Squared Loss: the Regression Function|Squared and other losses]]
-14. **[[Machine Learning#Mixture Models and EM|Mixture models]]** <span class="flow-desc">Multi-modal data; circular MLE</span>
+14. **[[Machine Learning#Mixture Models and EM|Mixture models]]** <span class="flow-desc">Multi-modal data; circular <abbr data-full="maximum likelihood estimation">MLE</abbr></span>
     - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Law of Total Probability|Total probability]] <span class="flow-desc">A mixture is a marginal</span>
-    - <span class="flow-tag more">Expanded in</span> [[Mixture Models and EM]] <span class="flow-desc">Gradient, ELBO, EM, GMM updates in full</span>
+    - <span class="flow-tag more">Expanded in</span> [[Mixture Models and EM]] <span class="flow-desc">Gradient, <abbr data-full="evidence lower bound">ELBO</abbr>, <abbr data-full="expectation–maximisation">EM</abbr>, <abbr data-full="Gaussian mixture model">GMM</abbr> updates in full</span>
        - [[Matrix Calculus]]
-15. **[[Machine Learning#Evidence Lower Bound|Latent variables, ELBO]]** <span class="flow-desc">Jensen bound; gap is a KL</span>
+15. **[[Machine Learning#Evidence Lower Bound|Latent variables, ELBO]]** <span class="flow-desc">Jensen bound; gap is a <abbr data-full="Kullback–Leibler">KL</abbr></span>
     - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Lower Bound on the Log of a Sum|Jensen: log of a sum]] <span class="flow-desc">Multiply by q/q, then Jensen</span>
-16. **[[Machine Learning#Expectation–Maximisation|EM]]** <span class="flow-desc">E and M steps; GMM updates</span>
+16. **[[Machine Learning#Expectation–Maximisation|EM]]** <span class="flow-desc">E and M steps; <abbr data-full="Gaussian mixture model">GMM</abbr> updates</span>
     - <span class="flow-tag uses">Limits</span> [[Curse of Dimensionality]] <span class="flow-desc">Where mixtures run out</span>
 
 </div>
+
+</div>
+
+
+<div class="notation-defs">
+
+- <span class="ndef" data-ndef="7"></span>$\Omega$ — Sample space: all outcomes
+- <span class="ndef" data-ndef="9"></span>$\mathbb F$ — $\sigma$-algebra of events on $\Omega$
+- <span class="ndef" data-ndef="16"></span>$\mathbb P$ — Probability measure on $\Omega$ (acts on events)
+- <span class="ndef" data-ndef="31"></span>$B$ — A Borel set: a subset of $\mathbb R$ or $\mathbb R^d$
+- <span class="ndef" data-ndef="32"></span>$X^{-1}(B)$ — Pre-image: all outcomes $X$ sends into $B$
+- <span class="ndef" data-ndef="33"></span>$\mathbb P$ — Probability measure on $\Omega$ (acts on events)
+- <span class="ndef" data-ndef="34"></span>$\mathbb P_X$ — Distribution of $X$: the push-forward, $\mathbb P_X(B)=\mathbb P(X^{-1}(B))$
 
 </div>

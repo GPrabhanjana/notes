@@ -23,6 +23,8 @@
     "changeset": "changeset",
     "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit --no-fund",
     "export": "node scripts/export.mjs",
+    "postexport": "node scripts/check-hover.mjs",
+    "check-hover": "node scripts/check-hover.mjs",
     "serve": "npx quartz build --serve"
   },
   "engines": {

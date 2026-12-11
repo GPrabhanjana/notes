@@ -371,6 +371,15 @@ aside.left.sidebar {
   transform: translateX(-102%);
   transition: transform 0.2s ease;
   visibility: hidden;
+  // at the drawer's top or bottom, don't scroll the page behind it
+  overscroll-behavior: contain;
+  // Quartz makes the note list its own scroll box that never passes scrolling on. Here it is
+  // never taller than itself, so it swallowed the mouse wheel: let the drawer do the scrolling.
+  .explorer-ul {
+    overflow: visible !important;
+    overscroll-behavior: auto !important;
+    max-height: none !important;
+  }
 }
 
 body.menu-open aside.left.sidebar {
@@ -417,6 +426,34 @@ body.menu-open .menu-scrim {
     border-color: var(--secondary);
   }
 }
+// Back and forward, beside the menu button
+.history-nav {
+  display: flex;
+  gap: 0.15rem;
+  margin-right: 0.2rem;
+}
+.history-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--darkgray);
+  cursor: pointer;
+  &:hover:not(:disabled) {
+    border-color: var(--lightgray);
+    color: var(--secondary);
+  }
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}
+
 body.menu-open .menu-toggle {
   span:nth-child(1) {
     transform: translateY(7px) rotate(45deg);
