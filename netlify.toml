@@ -1,7 +1,9 @@
 # Netlify builds the notes site from this repo on every push.
 # content/ already holds the exported notes (run `npm run export` locally first).
 [build]
-  command = "npx quartz build"
+  # run the CLI through node: the launcher has no executable bit (committed from Windows),
+  # so `npx quartz` fails on Netlify's Linux with "Permission denied"
+  command = "node quartz/bootstrap-cli.mjs build"
   publish = "public"
 
 [build.environment]
