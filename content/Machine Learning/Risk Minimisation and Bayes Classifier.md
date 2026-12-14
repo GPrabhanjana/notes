@@ -7,9 +7,9 @@ aliases: [Bayes Classifier, Bayes Risk, Bayes Optimal Predictors, Regression Fun
 
 ## Bayes Optimal Predictors
 
-The **risk** of a predictor ${\htmlData{tip=5}{h}}$ is its expected loss, ${\htmlData{tip=8}{R}}({\htmlData{tip=5}{h}})={\htmlData{tip=101}{\mathbb E}}\big[{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=5}{h}}({\htmlData{tip=1}{\mathbf X}}),{\htmlData{tip=3}{Y}})\big]$. A predictor that minimises ${\htmlData{tip=8}{R}}({\htmlData{tip=5}{h}})$ over **all** functions is **Bayes optimal**, and its risk, the **Bayes risk**, is a floor no learned predictor can go below.
+The **risk** of a predictor ${\htmlData{tip=5}{h}}$ is its expected loss, ${\htmlData{tip=8}{R}}({\htmlData{tip=5}{h}})={\htmlData{tip=120}{\mathbb E}}\big[{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=5}{h}}({\htmlData{tip=1}{\mathbf X}}),{\htmlData{tip=3}{Y}})\big]$. A predictor that minimises ${\htmlData{tip=8}{R}}({\htmlData{tip=5}{h}})$ over **all** functions is **Bayes optimal**, and its risk, the **Bayes risk**, is a floor no learned predictor can go below.
 
-For two classes and the zero-one loss the answer is the **Bayes classifier**: with priors ${\htmlData{tip=71}{P_k}}={\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=82}{k}})$ and ${\htmlData{tip=72}{g_k}}({\htmlData{tip=2}{\mathbf x}})={\htmlData{tip=71}{P_k}}\,{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}={\htmlData{tip=82}{k}}}({\htmlData{tip=2}{\mathbf x}})$,
+For two classes and the zero-one loss the answer is the **Bayes classifier**: with priors ${\htmlData{tip=71}{P_k}}={\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=82}{k}})$ and ${\htmlData{tip=72}{g_k}}({\htmlData{tip=2}{\mathbf x}})={\htmlData{tip=71}{P_k}}\,{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}={\htmlData{tip=82}{k}}}({\htmlData{tip=2}{\mathbf x}})$,
 
 $$
 {\htmlData{tip=16}{h_B}}({\htmlData{tip=2}{\mathbf x}})=
@@ -18,7 +18,7 @@ $$
 1 & \text{otherwise}
 \end{cases},
 \qquad
-{\htmlData{tip=8}{R}}({\htmlData{tip=16}{h_B}})=\int\min\big({\htmlData{tip=15}{g_0}}({\htmlData{tip=2}{\mathbf x}}),{\htmlData{tip=15}{g_1}}({\htmlData{tip=2}{\mathbf x}})\big)\,{\htmlData{tip=97}{d}}{\htmlData{tip=2}{\mathbf x}}
+{\htmlData{tip=8}{R}}({\htmlData{tip=16}{h_B}})=\int\min\big({\htmlData{tip=15}{g_0}}({\htmlData{tip=2}{\mathbf x}}),{\htmlData{tip=15}{g_1}}({\htmlData{tip=2}{\mathbf x}})\big)\,{\htmlData{tip=116}{d}}{\htmlData{tip=2}{\mathbf x}}
 $$
 
 It decides each point on its own, putting it where it costs less. Everything below generalises that idea.
@@ -32,18 +32,18 @@ The two-class rule decided each ${\htmlData{tip=2}{\mathbf x}}$ on its own. The 
 $$
 {\htmlData{tip=8}{R}}({\htmlData{tip=5}{h}})
 =
-\underset{{\htmlData{tip=1}{\mathbf X}},{\htmlData{tip=3}{Y}}}{{\htmlData{tip=101}{\mathbb E}}}\Big[{\htmlData{tip=7}{\mathcal L}}\big({\htmlData{tip=5}{h}}({\htmlData{tip=1}{\mathbf X}}),{\htmlData{tip=3}{Y}}\big)\Big]
+\underset{{\htmlData{tip=1}{\mathbf X}},{\htmlData{tip=3}{Y}}}{{\htmlData{tip=120}{\mathbb E}}}\Big[{\htmlData{tip=7}{\mathcal L}}\big({\htmlData{tip=5}{h}}({\htmlData{tip=1}{\mathbf X}}),{\htmlData{tip=3}{Y}}\big)\Big]
 =
-\underset{{\htmlData{tip=1}{\mathbf X}}}{{\htmlData{tip=101}{\mathbb E}}}\Big[\underbrace{\underset{{\htmlData{tip=3}{Y}}\mid{\htmlData{tip=1}{\mathbf X}}}{{\htmlData{tip=101}{\mathbb E}}}\big[{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=5}{h}}({\htmlData{tip=1}{\mathbf X}}),{\htmlData{tip=3}{Y}})\mid{\htmlData{tip=1}{\mathbf X}}\big]}_{\text{conditional risk}}\Big]
+\underset{{\htmlData{tip=1}{\mathbf X}}}{{\htmlData{tip=120}{\mathbb E}}}\Big[\underbrace{\underset{{\htmlData{tip=3}{Y}}\mid{\htmlData{tip=1}{\mathbf X}}}{{\htmlData{tip=120}{\mathbb E}}}\big[{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=5}{h}}({\htmlData{tip=1}{\mathbf X}}),{\htmlData{tip=3}{Y}})\mid{\htmlData{tip=1}{\mathbf X}}\big]}_{\text{conditional risk}}\Big]
 =
-\int {\htmlData{tip=8}{R}}\big({\htmlData{tip=5}{h}}({\htmlData{tip=2}{\mathbf x}})\mid{\htmlData{tip=2}{\mathbf x}}\big)\,{\htmlData{tip=54}{p_{\mathbf X}}}({\htmlData{tip=2}{\mathbf x}})\,{\htmlData{tip=97}{d}}{\htmlData{tip=2}{\mathbf x}}
+\int {\htmlData{tip=8}{R}}\big({\htmlData{tip=5}{h}}({\htmlData{tip=2}{\mathbf x}})\mid{\htmlData{tip=2}{\mathbf x}}\big)\,{\htmlData{tip=54}{p_{\mathbf X}}}({\htmlData{tip=2}{\mathbf x}})\,{\htmlData{tip=116}{d}}{\htmlData{tip=2}{\mathbf x}}
 $$
 
 **Step 2: define the conditional risk** of a decision ${\htmlData{tip=46}{\alpha}}$ at ${\htmlData{tip=2}{\mathbf x}}$, the expected loss if the predictor outputs ${\htmlData{tip=46}{\alpha}}$ there:
 
 $$
 \boxed{
-{\htmlData{tip=45}{R(\alpha\mid\mathbf x)}}\triangleq{\htmlData{tip=101}{\mathbb E}}\big[{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=46}{\alpha}},{\htmlData{tip=3}{Y}})\mid{\htmlData{tip=1}{\mathbf X}}={\htmlData{tip=2}{\mathbf x}}\big]
+{\htmlData{tip=45}{R(\alpha\mid\mathbf x)}}\triangleq{\htmlData{tip=120}{\mathbb E}}\big[{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=46}{\alpha}},{\htmlData{tip=3}{Y}})\mid{\htmlData{tip=1}{\mathbf X}}={\htmlData{tip=2}{\mathbf x}}\big]
 }
 $$
 
@@ -53,7 +53,7 @@ $$
 \boxed{
 {\htmlData{tip=9}{h^*}}({\htmlData{tip=2}{\mathbf x}})=\underset{{\htmlData{tip=46}{\alpha}}}{\operatorname{argmin}}\ {\htmlData{tip=45}{R(\alpha\mid\mathbf x)}},
 \qquad
-{\htmlData{tip=8}{R}}({\htmlData{tip=9}{h^*}})=\int\min_{\htmlData{tip=46}{\alpha}} {\htmlData{tip=45}{R(\alpha\mid\mathbf x)}}\,{\htmlData{tip=54}{p_{\mathbf X}}}({\htmlData{tip=2}{\mathbf x}})\,{\htmlData{tip=97}{d}}{\htmlData{tip=2}{\mathbf x}}
+{\htmlData{tip=8}{R}}({\htmlData{tip=9}{h^*}})=\int\min_{\htmlData{tip=46}{\alpha}} {\htmlData{tip=45}{R(\alpha\mid\mathbf x)}}\,{\htmlData{tip=54}{p_{\mathbf X}}}({\htmlData{tip=2}{\mathbf x}})\,{\htmlData{tip=116}{d}}{\htmlData{tip=2}{\mathbf x}}
 }
 $$
 
@@ -74,20 +74,20 @@ i.e. ${\htmlData{tip=8}{R}}({\htmlData{tip=9}{h^*}}({\htmlData{tip=2}{\mathbf x}
 $$
 {\htmlData{tip=8}{R}}({\htmlData{tip=12}{\alpha_i}}\mid{\htmlData{tip=2}{\mathbf x}})
 =
-\underset{{\htmlData{tip=3}{Y}}\mid{\htmlData{tip=1}{\mathbf X}}}{{\htmlData{tip=101}{\mathbb E}}}\big[{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=12}{\alpha_i}},{\htmlData{tip=3}{Y}})\mid{\htmlData{tip=1}{\mathbf X}}={\htmlData{tip=2}{\mathbf x}}\big]
+\underset{{\htmlData{tip=3}{Y}}\mid{\htmlData{tip=1}{\mathbf X}}}{{\htmlData{tip=120}{\mathbb E}}}\big[{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=12}{\alpha_i}},{\htmlData{tip=3}{Y}})\mid{\htmlData{tip=1}{\mathbf X}}={\htmlData{tip=2}{\mathbf x}}\big]
 =
-\sum_{{\htmlData{tip=25}{j}}=0}^{{\htmlData{tip=10}{K}}-1}{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=12}{\alpha_i}},{\htmlData{tip=11}{c_j}})\,{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_j}}\mid{\htmlData{tip=1}{\mathbf X}}={\htmlData{tip=2}{\mathbf x}})
+\sum_{{\htmlData{tip=25}{j}}=0}^{{\htmlData{tip=10}{K}}-1}{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=12}{\alpha_i}},{\htmlData{tip=11}{c_j}})\,{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_j}}\mid{\htmlData{tip=1}{\mathbf X}}={\htmlData{tip=2}{\mathbf x}})
 $$
 
-So the total risk is ${\htmlData{tip=8}{R}}({\htmlData{tip=5}{h}})=\int\sum_{\htmlData{tip=25}{{j}}}{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=5}{h}}({\htmlData{tip=2}{\mathbf x}}),{\htmlData{tip=11}{c_j}})\,{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_j}}\mid{\htmlData{tip=2}{\mathbf x}})\,{\htmlData{tip=54}{p_{\mathbf X}}}({\htmlData{tip=2}{\mathbf x}})\,{\htmlData{tip=97}{d}}{\htmlData{tip=2}{\mathbf x}}$.
+So the total risk is ${\htmlData{tip=8}{R}}({\htmlData{tip=5}{h}})=\int\sum_{\htmlData{tip=25}{{j}}}{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=5}{h}}({\htmlData{tip=2}{\mathbf x}}),{\htmlData{tip=11}{c_j}})\,{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_j}}\mid{\htmlData{tip=2}{\mathbf x}})\,{\htmlData{tip=54}{p_{\mathbf X}}}({\htmlData{tip=2}{\mathbf x}})\,{\htmlData{tip=116}{d}}{\htmlData{tip=2}{\mathbf x}}$.
 
 **Bayes classifier** (by [[#Generalising: the Pointwise Principle|Generalising: the Pointwise Principle]]): ${\htmlData{tip=16}{h_B}}({\htmlData{tip=2}{\mathbf x}})={\htmlData{tip=12}{\alpha_i}}$ if
 
 $$
 \boxed{
-\sum_{{\htmlData{tip=25}{j}}=0}^{{\htmlData{tip=10}{K}}-1}{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=12}{\alpha_i}},{\htmlData{tip=11}{c_j}})\,{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_j}}\mid{\htmlData{tip=2}{\mathbf x}})
+\sum_{{\htmlData{tip=25}{j}}=0}^{{\htmlData{tip=10}{K}}-1}{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=12}{\alpha_i}},{\htmlData{tip=11}{c_j}})\,{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_j}}\mid{\htmlData{tip=2}{\mathbf x}})
 \ \leq\
-\sum_{{\htmlData{tip=25}{j}}=0}^{{\htmlData{tip=10}{K}}-1}{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=12}{\alpha_t}},{\htmlData{tip=11}{c_j}})\,{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_j}}\mid{\htmlData{tip=2}{\mathbf x}})
+\sum_{{\htmlData{tip=25}{j}}=0}^{{\htmlData{tip=10}{K}}-1}{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=12}{\alpha_t}},{\htmlData{tip=11}{c_j}})\,{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_j}}\mid{\htmlData{tip=2}{\mathbf x}})
 \qquad\forall {\htmlData{tip=26}{t}}
 }
 $$
@@ -101,20 +101,20 @@ i.e. take the decision with the smallest expected cost. Ties can be broken arbit
 **Step 1: compare the two conditional risks.** ${\htmlData{tip=16}{h_B}}({\htmlData{tip=2}{\mathbf x}})={\htmlData{tip=12}{\alpha_0}}$ <abbr data-full="if and only if">iff</abbr> (if and only if)
 
 $$
-\underbrace{{\htmlData{tip=7}{\mathcal L}}(0,0)}_{0}{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}{=}0\mid{\htmlData{tip=2}{\mathbf x}})+{\htmlData{tip=7}{\mathcal L}}(0,1)\,{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}{=}1\mid{\htmlData{tip=2}{\mathbf x}})
+\underbrace{{\htmlData{tip=7}{\mathcal L}}(0,0)}_{0}{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}{=}0\mid{\htmlData{tip=2}{\mathbf x}})+{\htmlData{tip=7}{\mathcal L}}(0,1)\,{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}{=}1\mid{\htmlData{tip=2}{\mathbf x}})
 \ \leq\
-{\htmlData{tip=7}{\mathcal L}}(1,0)\,{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}{=}0\mid{\htmlData{tip=2}{\mathbf x}})+\underbrace{{\htmlData{tip=7}{\mathcal L}}(1,1)}_{0}{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}{=}1\mid{\htmlData{tip=2}{\mathbf x}})
+{\htmlData{tip=7}{\mathcal L}}(1,0)\,{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}{=}0\mid{\htmlData{tip=2}{\mathbf x}})+\underbrace{{\htmlData{tip=7}{\mathcal L}}(1,1)}_{0}{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}{=}1\mid{\htmlData{tip=2}{\mathbf x}})
 $$
 
 **Step 2: the zero terms drop**, leaving a posterior ratio against a cost ratio:
 
 $$
-{\htmlData{tip=7}{\mathcal L}}(0,1)\,{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}{=}1\mid{\htmlData{tip=2}{\mathbf x}})\leq{\htmlData{tip=7}{\mathcal L}}(1,0)\,{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}{=}0\mid{\htmlData{tip=2}{\mathbf x}})
+{\htmlData{tip=7}{\mathcal L}}(0,1)\,{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}{=}1\mid{\htmlData{tip=2}{\mathbf x}})\leq{\htmlData{tip=7}{\mathcal L}}(1,0)\,{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}{=}0\mid{\htmlData{tip=2}{\mathbf x}})
 \iff
-\frac{{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}=0\mid{\htmlData{tip=2}{\mathbf x}})}{{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}=1\mid{\htmlData{tip=2}{\mathbf x}})}\geq\frac{{\htmlData{tip=7}{\mathcal L}}(0,1)}{{\htmlData{tip=7}{\mathcal L}}(1,0)}
+\frac{{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}=0\mid{\htmlData{tip=2}{\mathbf x}})}{{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}=1\mid{\htmlData{tip=2}{\mathbf x}})}\geq\frac{{\htmlData{tip=7}{\mathcal L}}(0,1)}{{\htmlData{tip=7}{\mathcal L}}(1,0)}
 $$
 
-**Step 3: switch to class-conditionals** with Bayes' rule, ${\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}{=}{\htmlData{tip=25}{j}}\mid{\htmlData{tip=2}{\mathbf x}})={\htmlData{tip=13}{P_j}}\,{\htmlData{tip=14}{p_{\mathbf X\mid Y=j}}}({\htmlData{tip=2}{\mathbf x}})/{\htmlData{tip=54}{p_{\mathbf X}}}({\htmlData{tip=2}{\mathbf x}})$. The common denominator ${\htmlData{tip=54}{p_{\mathbf X}}}({\htmlData{tip=2}{\mathbf x}})>0$ cancels:
+**Step 3: switch to class-conditionals** with Bayes' rule, ${\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}{=}{\htmlData{tip=25}{j}}\mid{\htmlData{tip=2}{\mathbf x}})={\htmlData{tip=13}{P_j}}\,{\htmlData{tip=14}{p_{\mathbf X\mid Y=j}}}({\htmlData{tip=2}{\mathbf x}})/{\htmlData{tip=54}{p_{\mathbf X}}}({\htmlData{tip=2}{\mathbf x}})$. The common denominator ${\htmlData{tip=54}{p_{\mathbf X}}}({\htmlData{tip=2}{\mathbf x}})>0$ cancels:
 
 $$
 \boxed{
@@ -135,16 +135,16 @@ Compare the **likelihood ratio** with a threshold set by the priors and the cost
 **Step 1: the conditional risk is the error probability.** Only the wrong classes cost 1, and the posteriors sum to 1:
 
 $$
-{\htmlData{tip=8}{R}}({\htmlData{tip=12}{\alpha_i}}\mid{\htmlData{tip=2}{\mathbf x}})=\sum_{{\htmlData{tip=25}{j}}\neq {\htmlData{tip=24}{i}}}{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_j}}\mid{\htmlData{tip=2}{\mathbf x}})=1-{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_i}}\mid{\htmlData{tip=2}{\mathbf x}})
+{\htmlData{tip=8}{R}}({\htmlData{tip=12}{\alpha_i}}\mid{\htmlData{tip=2}{\mathbf x}})=\sum_{{\htmlData{tip=25}{j}}\neq {\htmlData{tip=24}{i}}}{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_j}}\mid{\htmlData{tip=2}{\mathbf x}})=1-{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_i}}\mid{\htmlData{tip=2}{\mathbf x}})
 $$
 
-**Step 2: minimise.** $1-{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_i}}\mid{\htmlData{tip=2}{\mathbf x}})\leq1-{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_j}}\mid{\htmlData{tip=2}{\mathbf x}})$ for all ${\htmlData{tip=25}{j}}$ is the same as ${\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_i}}\mid{\htmlData{tip=2}{\mathbf x}})\geq{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_j}}\mid{\htmlData{tip=2}{\mathbf x}})$ for all ${\htmlData{tip=25}{j}}$:
+**Step 2: minimise.** $1-{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_i}}\mid{\htmlData{tip=2}{\mathbf x}})\leq1-{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_j}}\mid{\htmlData{tip=2}{\mathbf x}})$ for all ${\htmlData{tip=25}{j}}$ is the same as ${\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_i}}\mid{\htmlData{tip=2}{\mathbf x}})\geq{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_j}}\mid{\htmlData{tip=2}{\mathbf x}})$ for all ${\htmlData{tip=25}{j}}$:
 
 $$
 \boxed{
 {\htmlData{tip=16}{h_B}}({\htmlData{tip=2}{\mathbf x}})
 =
-\underset{{\htmlData{tip=24}{i}}}{\operatorname{argmax}}\ {\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_i}}\mid{\htmlData{tip=1}{\mathbf X}}={\htmlData{tip=2}{\mathbf x}})
+\underset{{\htmlData{tip=24}{i}}}{\operatorname{argmax}}\ {\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_i}}\mid{\htmlData{tip=1}{\mathbf X}}={\htmlData{tip=2}{\mathbf x}})
 =
 \underset{{\htmlData{tip=24}{i}}}{\operatorname{argmax}}\ {\htmlData{tip=15}{g_i}}({\htmlData{tip=2}{\mathbf x}}),
 \qquad
@@ -152,15 +152,15 @@ $$
 }
 $$
 
-(the two argmaxes agree because Bayes' rule divides every posterior by the same ${\htmlData{tip=54}{p_{\mathbf X}}}({\htmlData{tip=2}{\mathbf x}})$). The zero-one risk is ${\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=5}{h}}({\htmlData{tip=1}{\mathbf X}})\neq {\htmlData{tip=3}{Y}})$, so the **Bayes classifier minimises the probability of misclassification**. It is also the two-class threshold rule with ${\htmlData{tip=7}{\mathcal L}}(0,1)={\htmlData{tip=7}{\mathcal L}}(1,0)=1$.
+(the two argmaxes agree because Bayes' rule divides every posterior by the same ${\htmlData{tip=54}{p_{\mathbf X}}}({\htmlData{tip=2}{\mathbf x}})$). The zero-one risk is ${\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=5}{h}}({\htmlData{tip=1}{\mathbf X}})\neq {\htmlData{tip=3}{Y}})$, so the **Bayes classifier minimises the probability of misclassification**. It is also the two-class threshold rule with ${\htmlData{tip=7}{\mathcal L}}(0,1)={\htmlData{tip=7}{\mathcal L}}(1,0)=1$.
 
-**Bayes risk.** Plug $\min_{\htmlData{tip=24}{i}} {\htmlData{tip=8}{R}}({\htmlData{tip=12}{\alpha_i}}\mid{\htmlData{tip=2}{\mathbf x}})=1-\max_{\htmlData{tip=24}{i}}{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_i}}\mid{\htmlData{tip=2}{\mathbf x}})$ into [[#Generalising: the Pointwise Principle|Generalising: the Pointwise Principle]]; ${\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_i}}\mid{\htmlData{tip=2}{\mathbf x}})\,{\htmlData{tip=54}{p_{\mathbf X}}}({\htmlData{tip=2}{\mathbf x}})={\htmlData{tip=15}{g_i}}({\htmlData{tip=2}{\mathbf x}})$ and $\int {\htmlData{tip=54}{p_{\mathbf X}}}=1$:
+**Bayes risk.** Plug $\min_{\htmlData{tip=24}{i}} {\htmlData{tip=8}{R}}({\htmlData{tip=12}{\alpha_i}}\mid{\htmlData{tip=2}{\mathbf x}})=1-\max_{\htmlData{tip=24}{i}}{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_i}}\mid{\htmlData{tip=2}{\mathbf x}})$ into [[#Generalising: the Pointwise Principle|Generalising: the Pointwise Principle]]; ${\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_i}}\mid{\htmlData{tip=2}{\mathbf x}})\,{\htmlData{tip=54}{p_{\mathbf X}}}({\htmlData{tip=2}{\mathbf x}})={\htmlData{tip=15}{g_i}}({\htmlData{tip=2}{\mathbf x}})$ and $\int {\htmlData{tip=54}{p_{\mathbf X}}}=1$:
 
 $$
 \boxed{
-{\htmlData{tip=8}{R}}({\htmlData{tip=16}{h_B}})=1-\int\max_{\htmlData{tip=24}{i}} {\htmlData{tip=15}{g_i}}({\htmlData{tip=2}{\mathbf x}})\,{\htmlData{tip=97}{d}}{\htmlData{tip=2}{\mathbf x}}
+{\htmlData{tip=8}{R}}({\htmlData{tip=16}{h_B}})=1-\int\max_{\htmlData{tip=24}{i}} {\htmlData{tip=15}{g_i}}({\htmlData{tip=2}{\mathbf x}})\,{\htmlData{tip=116}{d}}{\htmlData{tip=2}{\mathbf x}}
 \ \overset{{\htmlData{tip=10}{K}}=2}{=}\
-\int\min\big({\htmlData{tip=15}{g_0}}({\htmlData{tip=2}{\mathbf x}}),{\htmlData{tip=15}{g_1}}({\htmlData{tip=2}{\mathbf x}})\big)\,{\htmlData{tip=97}{d}}{\htmlData{tip=2}{\mathbf x}}
+\int\min\big({\htmlData{tip=15}{g_0}}({\htmlData{tip=2}{\mathbf x}}),{\htmlData{tip=15}{g_1}}({\htmlData{tip=2}{\mathbf x}})\big)\,{\htmlData{tip=116}{d}}{\htmlData{tip=2}{\mathbf x}}
 }
 $$
 
@@ -168,10 +168,10 @@ For two classes, ${\htmlData{tip=15}{g_0}}+{\htmlData{tip=15}{g_1}}={\htmlData{t
 
 #### Gaussian Class-Conditionals: a Quadratic Boundary
 
-**Setup:** two classes, scalar feature ${\htmlData{tip=47}{x}}\in{\htmlData{tip=100}{\mathbb R}}$, Gaussian class-conditionals
+**Setup:** two classes, scalar feature ${\htmlData{tip=47}{x}}\in{\htmlData{tip=119}{\mathbb R}}$, Gaussian class-conditionals
 
 $$
-{\htmlData{tip=14}{p}}_{{\htmlData{tip=0}{X}}\mid {\htmlData{tip=3}{Y}}={\htmlData{tip=24}{i}}}({\htmlData{tip=47}{x}})=\frac{1}{{\htmlData{tip=35}{\sigma_i}}\sqrt{2{\htmlData{tip=99}{\pi}}}}\exp\Big\{-\frac{({\htmlData{tip=47}{x}}-{\htmlData{tip=19}{\mu_i}})^2}{2{\htmlData{tip=20}{\sigma_i^2}}}\Big\},
+{\htmlData{tip=14}{p}}_{{\htmlData{tip=0}{X}}\mid {\htmlData{tip=3}{Y}}={\htmlData{tip=24}{i}}}({\htmlData{tip=47}{x}})=\frac{1}{{\htmlData{tip=35}{\sigma_i}}\sqrt{2{\htmlData{tip=118}{\pi}}}}\exp\Big\{-\frac{({\htmlData{tip=47}{x}}-{\htmlData{tip=19}{\mu_i}})^2}{2{\htmlData{tip=20}{\sigma_i^2}}}\Big\},
 \qquad {\htmlData{tip=24}{i}}=0,1
 $$
 
@@ -190,10 +190,10 @@ $$
 $$
 \ln {\htmlData{tip=14}{p}}_{{\htmlData{tip=0}{X}}\mid {\htmlData{tip=3}{Y}}={\htmlData{tip=24}{i}}}({\htmlData{tip=47}{x}})
 =
--\ln{\htmlData{tip=35}{\sigma_i}}-\tfrac12\ln(2{\htmlData{tip=99}{\pi}})-\frac{{\htmlData{tip=47}{x}}^2}{2{\htmlData{tip=20}{\sigma_i^2}}}+\frac{2{\htmlData{tip=47}{x}}{\htmlData{tip=19}{\mu_i}}}{2{\htmlData{tip=20}{\sigma_i^2}}}-\frac{{\htmlData{tip=19}{\mu_i}}^2}{2{\htmlData{tip=20}{\sigma_i^2}}}
+-\ln{\htmlData{tip=35}{\sigma_i}}-\tfrac12\ln(2{\htmlData{tip=118}{\pi}})-\frac{{\htmlData{tip=47}{x}}^2}{2{\htmlData{tip=20}{\sigma_i^2}}}+\frac{2{\htmlData{tip=47}{x}}{\htmlData{tip=19}{\mu_i}}}{2{\htmlData{tip=20}{\sigma_i^2}}}-\frac{{\htmlData{tip=19}{\mu_i}}^2}{2{\htmlData{tip=20}{\sigma_i^2}}}
 $$
 
-**Step 3: substitute and move everything to the left.** The $-\frac12\ln2{\htmlData{tip=99}{\pi}}$ terms cancel. Grouping by powers of ${\htmlData{tip=47}{x}}$:
+**Step 3: substitute and move everything to the left.** The $-\frac12\ln2{\htmlData{tip=118}{\pi}}$ terms cancel. Grouping by powers of ${\htmlData{tip=47}{x}}$:
 
 $$
 \boxed{
@@ -211,7 +211,7 @@ So ${\htmlData{tip=16}{h_B}}({\htmlData{tip=47}{x}})={\htmlData{tip=12}{\alpha_0
 **Special cases:**
 
 - **Equal variances** ${\htmlData{tip=35}{\sigma_0}}={\htmlData{tip=35}{\sigma_1}}={\htmlData{tip=36}{\sigma}}$: then ${\htmlData{tip=28}{w_2}}=0$ and the $\ln\frac{{\htmlData{tip=35}{\sigma_1}}}{{\htmlData{tip=35}{\sigma_0}}}$ term vanishes, so the rule is **linear**, a single threshold. With also equal priors and equal losses, ${\htmlData{tip=30}{w_0}}=\frac{{\htmlData{tip=19}{\mu_1}}^2-{\htmlData{tip=19}{\mu_0}}^2}{2{\htmlData{tip=36}{\sigma}}^2}$ and the threshold is the midpoint ${\htmlData{tip=47}{x}}=\frac{{\htmlData{tip=19}{\mu_0}}+{\htmlData{tip=19}{\mu_1}}}{2}$.
-- **${\htmlData{tip=4}{d}}$ dimensions**, ${\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}={\htmlData{tip=24}{i}}}={\htmlData{tip=60}{\mathcal N}}({\htmlData{tip=33}{\boldsymbol\mu_i}},{\htmlData{tip=34}{\Sigma_i}})$: the same three steps (log of [[Multivariate Gaussian#Multivariate Gaussian Density|Multivariate Gaussian Density]]) give ${\htmlData{tip=2}{\mathbf x}}^{\htmlData{tip=96}{T}} {\htmlData{tip=31}{W}}{\htmlData{tip=2}{\mathbf x}}+{\htmlData{tip=32}{\mathbf w_1}}^{\htmlData{tip=96}{T}}{\htmlData{tip=2}{\mathbf x}}+{\htmlData{tip=30}{w_0}}>0$ with ${\htmlData{tip=31}{W}}=\frac12({\htmlData{tip=34}{\Sigma_1}}^{-1}-{\htmlData{tip=34}{\Sigma_0}}^{-1})$: a quadratic surface. With ${\htmlData{tip=34}{\Sigma_0}}={\htmlData{tip=34}{\Sigma_1}}$, ${\htmlData{tip=31}{W}}=0$ and the boundary is a hyperplane (linear discriminant analysis).
+- **${\htmlData{tip=4}{d}}$ dimensions**, ${\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}={\htmlData{tip=24}{i}}}={\htmlData{tip=60}{\mathcal N}}({\htmlData{tip=33}{\boldsymbol\mu_i}},{\htmlData{tip=34}{\Sigma_i}})$: the same three steps (log of [[Multivariate Gaussian#Multivariate Gaussian Density|Multivariate Gaussian Density]]) give ${\htmlData{tip=2}{\mathbf x}}^{\htmlData{tip=115}{T}} {\htmlData{tip=31}{W}}{\htmlData{tip=2}{\mathbf x}}+{\htmlData{tip=32}{\mathbf w_1}}^{\htmlData{tip=115}{T}}{\htmlData{tip=2}{\mathbf x}}+{\htmlData{tip=30}{w_0}}>0$ with ${\htmlData{tip=31}{W}}=\frac12({\htmlData{tip=34}{\Sigma_1}}^{-1}-{\htmlData{tip=34}{\Sigma_0}}^{-1})$: a quadratic surface. With ${\htmlData{tip=34}{\Sigma_0}}={\htmlData{tip=34}{\Sigma_1}}$, ${\htmlData{tip=31}{W}}=0$ and the boundary is a hyperplane (linear discriminant analysis).
 
 ---
 
@@ -224,9 +224,9 @@ The Bayes classifier needs the priors ${\htmlData{tip=13}{P_0}},{\htmlData{tip=1
 $$
 {\htmlData{tip=8}{R}}({\htmlData{tip=5}{h}})
 =
-{\htmlData{tip=7}{\mathcal L}}(1,0)\,{\htmlData{tip=13}{P_0}}\int_{{\htmlData{tip=18}{S_1}}({\htmlData{tip=5}{h}})}{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}=0}\,{\htmlData{tip=97}{d}}{\htmlData{tip=2}{\mathbf x}}
+{\htmlData{tip=7}{\mathcal L}}(1,0)\,{\htmlData{tip=13}{P_0}}\int_{{\htmlData{tip=18}{S_1}}({\htmlData{tip=5}{h}})}{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}=0}\,{\htmlData{tip=116}{d}}{\htmlData{tip=2}{\mathbf x}}
 +
-{\htmlData{tip=7}{\mathcal L}}(0,1)\,{\htmlData{tip=13}{P_1}}\int_{{\htmlData{tip=18}{S_0}}({\htmlData{tip=5}{h}})}{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}=1}\,{\htmlData{tip=97}{d}}{\htmlData{tip=2}{\mathbf x}}
+{\htmlData{tip=7}{\mathcal L}}(0,1)\,{\htmlData{tip=13}{P_1}}\int_{{\htmlData{tip=18}{S_0}}({\htmlData{tip=5}{h}})}{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}=1}\,{\htmlData{tip=116}{d}}{\htmlData{tip=2}{\mathbf x}}
 $$
 
 **Step 2: substitute ${\htmlData{tip=13}{P_1}}=1-{\htmlData{tip=13}{P_0}}$** (two classes) and collect the terms with ${\htmlData{tip=13}{P_0}}$:
@@ -235,9 +235,9 @@ $$
 \boxed{
 {\htmlData{tip=8}{R}}({\htmlData{tip=5}{h}})
 =
-\underbrace{{\htmlData{tip=7}{\mathcal L}}(0,1)\int_{{\htmlData{tip=18}{S_0}}({\htmlData{tip=5}{h}})}{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}=1}\,{\htmlData{tip=97}{d}}{\htmlData{tip=2}{\mathbf x}}}_{\text{intercept}}
+\underbrace{{\htmlData{tip=7}{\mathcal L}}(0,1)\int_{{\htmlData{tip=18}{S_0}}({\htmlData{tip=5}{h}})}{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}=1}\,{\htmlData{tip=116}{d}}{\htmlData{tip=2}{\mathbf x}}}_{\text{intercept}}
 +
-{\htmlData{tip=13}{P_0}}\underbrace{\Big[{\htmlData{tip=7}{\mathcal L}}(1,0)\int_{{\htmlData{tip=18}{S_1}}({\htmlData{tip=5}{h}})}{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}=0}\,{\htmlData{tip=97}{d}}{\htmlData{tip=2}{\mathbf x}}-{\htmlData{tip=7}{\mathcal L}}(0,1)\int_{{\htmlData{tip=18}{S_0}}({\htmlData{tip=5}{h}})}{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}=1}\,{\htmlData{tip=97}{d}}{\htmlData{tip=2}{\mathbf x}}\Big]}_{\text{slope}}
+{\htmlData{tip=13}{P_0}}\underbrace{\Big[{\htmlData{tip=7}{\mathcal L}}(1,0)\int_{{\htmlData{tip=18}{S_1}}({\htmlData{tip=5}{h}})}{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}=0}\,{\htmlData{tip=116}{d}}{\htmlData{tip=2}{\mathbf x}}-{\htmlData{tip=7}{\mathcal L}}(0,1)\int_{{\htmlData{tip=18}{S_0}}({\htmlData{tip=5}{h}})}{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}=1}\,{\htmlData{tip=116}{d}}{\htmlData{tip=2}{\mathbf x}}\Big]}_{\text{slope}}
 }
 $$
 
@@ -249,14 +249,14 @@ For a **fixed** classifier the regions, and so both integrals, are fixed: **risk
 
 $$
 \boxed{
-{\htmlData{tip=7}{\mathcal L}}(1,0)\int_{{\htmlData{tip=18}{S_1}}({\htmlData{tip=5}{h}})}{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}=0}\,{\htmlData{tip=97}{d}}{\htmlData{tip=2}{\mathbf x}}
+{\htmlData{tip=7}{\mathcal L}}(1,0)\int_{{\htmlData{tip=18}{S_1}}({\htmlData{tip=5}{h}})}{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}=0}\,{\htmlData{tip=116}{d}}{\htmlData{tip=2}{\mathbf x}}
 =
-{\htmlData{tip=7}{\mathcal L}}(0,1)\int_{{\htmlData{tip=18}{S_0}}({\htmlData{tip=5}{h}})}{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}=1}\,{\htmlData{tip=97}{d}}{\htmlData{tip=2}{\mathbf x}}
+{\htmlData{tip=7}{\mathcal L}}(0,1)\int_{{\htmlData{tip=18}{S_0}}({\htmlData{tip=5}{h}})}{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}=1}\,{\htmlData{tip=116}{d}}{\htmlData{tip=2}{\mathbf x}}
 }
 \qquad(\text{minimax condition})
 $$
 
-Then ${\htmlData{tip=8}{R}}({\htmlData{tip=17}{h_{\text{minimax}}}})={\htmlData{tip=7}{\mathcal L}}(0,1)\int_{{\htmlData{tip=18}{S_0}}({\htmlData{tip=17}{h_{\text{minimax}}}})}{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}=1}\,{\htmlData{tip=97}{d}}{\htmlData{tip=2}{\mathbf x}}$, **independent of the prior**.
+Then ${\htmlData{tip=8}{R}}({\htmlData{tip=17}{h_{\text{minimax}}}})={\htmlData{tip=7}{\mathcal L}}(0,1)\int_{{\htmlData{tip=18}{S_0}}({\htmlData{tip=17}{h_{\text{minimax}}}})}{\htmlData{tip=14}{p}}_{{\htmlData{tip=1}{\mathbf X}}\mid {\htmlData{tip=3}{Y}}=1}\,{\htmlData{tip=116}{d}}{\htmlData{tip=2}{\mathbf x}}$, **independent of the prior**.
 
 **Why it is minimax:** every classifier's line lies on or above the concave curve ${\htmlData{tip=8}{R}}^*$, so its worst case over ${\htmlData{tip=13}{P_0}}$ is at least $\max_{{\htmlData{tip=13}{P_0}}}{\htmlData{tip=8}{R}}^*({\htmlData{tip=13}{P_0}})$. The flat line that touches ${\htmlData{tip=8}{R}}^*$ at its peak attains exactly that value at every prior, so it has the smallest worst-case risk.
 
@@ -271,7 +271,7 @@ Then ${\htmlData{tip=8}{R}}({\htmlData{tip=17}{h_{\text{minimax}}}})={\htmlData{
 **Step 1: minimax condition.** Equal costs cancel, leaving equal error probabilities for the two classes:
 
 $$
-\int_{\htmlData{tip=37}{\tau}}^{\infty}{\htmlData{tip=14}{p}}_{{\htmlData{tip=0}{X}}\mid {\htmlData{tip=3}{Y}}=0}({\htmlData{tip=47}{x}})\,{\htmlData{tip=97}{d}}{\htmlData{tip=47}{x}}=\int_{-\infty}^{\htmlData{tip=37}{{\tau}}}{\htmlData{tip=14}{p}}_{{\htmlData{tip=0}{X}}\mid {\htmlData{tip=3}{Y}}=1}({\htmlData{tip=47}{x}})\,{\htmlData{tip=97}{d}}{\htmlData{tip=47}{x}}
+\int_{\htmlData{tip=37}{\tau}}^{\infty}{\htmlData{tip=14}{p}}_{{\htmlData{tip=0}{X}}\mid {\htmlData{tip=3}{Y}}=0}({\htmlData{tip=47}{x}})\,{\htmlData{tip=116}{d}}{\htmlData{tip=47}{x}}=\int_{-\infty}^{\htmlData{tip=37}{{\tau}}}{\htmlData{tip=14}{p}}_{{\htmlData{tip=0}{X}}\mid {\htmlData{tip=3}{Y}}=1}({\htmlData{tip=47}{x}})\,{\htmlData{tip=116}{d}}{\htmlData{tip=47}{x}}
 $$
 
 **Step 2: standardise.** With ${\htmlData{tip=38}{z}}=\frac{{\htmlData{tip=47}{x}}-{\htmlData{tip=19}{\mu_0}}}{{\htmlData{tip=35}{\sigma_0}}}$ in the first integral and ${\htmlData{tip=38}{z}}=\frac{{\htmlData{tip=47}{x}}-{\htmlData{tip=19}{\mu_1}}}{{\htmlData{tip=35}{\sigma_1}}}$ in the second, both become standard normal integrals ([[Continuous Distributions#Normal|Normal]]):
@@ -307,26 +307,26 @@ Equivalently ${\htmlData{tip=37}{\tau}}={\htmlData{tip=19}{\mu_0}}+{\htmlData{ti
 
 ### Squared Loss: the Regression Function
 
-**Setup:** ${\htmlData{tip=3}{Y}}\in{\htmlData{tip=100}{\mathbb R}}$, loss ${\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=39}{\hat y}},{\htmlData{tip=40}{y}})=({\htmlData{tip=39}{\hat y}}-{\htmlData{tip=40}{y}})^2$.
+**Setup:** ${\htmlData{tip=3}{Y}}\in{\htmlData{tip=119}{\mathbb R}}$, loss ${\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=39}{\hat y}},{\htmlData{tip=40}{y}})=({\htmlData{tip=39}{\hat y}}-{\htmlData{tip=40}{y}})^2$.
 
 **Step 1: conditional risk.** Expand the square inside the conditional expectation:
 
 $$
-{\htmlData{tip=8}{R}}({\htmlData{tip=39}{\hat y}}\mid{\htmlData{tip=2}{\mathbf x}})={\htmlData{tip=101}{\mathbb E}}\big[({\htmlData{tip=39}{\hat y}}-{\htmlData{tip=3}{Y}})^2\mid{\htmlData{tip=2}{\mathbf x}}\big]={\htmlData{tip=39}{\hat y}}^2-2{\htmlData{tip=39}{\hat y}}\,{\htmlData{tip=101}{\mathbb E}}[{\htmlData{tip=3}{Y}}\mid{\htmlData{tip=2}{\mathbf x}}]+{\htmlData{tip=101}{\mathbb E}}[{\htmlData{tip=3}{Y}}^2\mid{\htmlData{tip=2}{\mathbf x}}]
+{\htmlData{tip=8}{R}}({\htmlData{tip=39}{\hat y}}\mid{\htmlData{tip=2}{\mathbf x}})={\htmlData{tip=120}{\mathbb E}}\big[({\htmlData{tip=39}{\hat y}}-{\htmlData{tip=3}{Y}})^2\mid{\htmlData{tip=2}{\mathbf x}}\big]={\htmlData{tip=39}{\hat y}}^2-2{\htmlData{tip=39}{\hat y}}\,{\htmlData{tip=120}{\mathbb E}}[{\htmlData{tip=3}{Y}}\mid{\htmlData{tip=2}{\mathbf x}}]+{\htmlData{tip=120}{\mathbb E}}[{\htmlData{tip=3}{Y}}^2\mid{\htmlData{tip=2}{\mathbf x}}]
 $$
 
-**Step 2: minimise over ${\htmlData{tip=39}{\hat y}}$.** It is a convex parabola in ${\htmlData{tip=39}{\hat y}}$; setting $\frac{{\htmlData{tip=97}{d}}}{{\htmlData{tip=97}{d}}{\htmlData{tip=39}{\hat y}}}=2{\htmlData{tip=39}{\hat y}}-2\,{\htmlData{tip=101}{\mathbb E}}[{\htmlData{tip=3}{Y}}\mid{\htmlData{tip=2}{\mathbf x}}]=0$ gives
+**Step 2: minimise over ${\htmlData{tip=39}{\hat y}}$.** It is a convex parabola in ${\htmlData{tip=39}{\hat y}}$; setting $\frac{{\htmlData{tip=116}{d}}}{{\htmlData{tip=116}{d}}{\htmlData{tip=39}{\hat y}}}=2{\htmlData{tip=39}{\hat y}}-2\,{\htmlData{tip=120}{\mathbb E}}[{\htmlData{tip=3}{Y}}\mid{\htmlData{tip=2}{\mathbf x}}]=0$ gives
 
 $$
 \boxed{
-{\htmlData{tip=9}{h^*}}({\htmlData{tip=2}{\mathbf x}})={\htmlData{tip=22}{m}}({\htmlData{tip=2}{\mathbf x}})\triangleq{\htmlData{tip=101}{\mathbb E}}[{\htmlData{tip=3}{Y}}\mid{\htmlData{tip=1}{\mathbf X}}={\htmlData{tip=2}{\mathbf x}}]
+{\htmlData{tip=9}{h^*}}({\htmlData{tip=2}{\mathbf x}})={\htmlData{tip=22}{m}}({\htmlData{tip=2}{\mathbf x}})\triangleq{\htmlData{tip=120}{\mathbb E}}[{\htmlData{tip=3}{Y}}\mid{\htmlData{tip=1}{\mathbf X}}={\htmlData{tip=2}{\mathbf x}}]
 }
 $$
 
 the **regression function**. The risk of any ${\htmlData{tip=5}{h}}$ splits as ([[Expectation and Moments#Best Mean-Square Predictor|Best Mean-Square Predictor]])
 
 $$
-{\htmlData{tip=8}{R}}({\htmlData{tip=5}{h}})={\htmlData{tip=101}{\mathbb E}}\Big[\big({\htmlData{tip=5}{h}}({\htmlData{tip=1}{\mathbf X}})-{\htmlData{tip=22}{m}}({\htmlData{tip=1}{\mathbf X}})\big)^2\Big]+\underbrace{{\htmlData{tip=101}{\mathbb E}}\big[\operatorname{Var}({\htmlData{tip=3}{Y}}\mid{\htmlData{tip=1}{\mathbf X}})\big]}_{\text{irreducible error}}
+{\htmlData{tip=8}{R}}({\htmlData{tip=5}{h}})={\htmlData{tip=120}{\mathbb E}}\Big[\big({\htmlData{tip=5}{h}}({\htmlData{tip=1}{\mathbf X}})-{\htmlData{tip=22}{m}}({\htmlData{tip=1}{\mathbf X}})\big)^2\Big]+\underbrace{{\htmlData{tip=120}{\mathbb E}}\big[\operatorname{Var}({\htmlData{tip=3}{Y}}\mid{\htmlData{tip=1}{\mathbf X}})\big]}_{\text{irreducible error}}
 $$
 
 - The second term is the Bayes risk for regression: the noise in ${\htmlData{tip=3}{Y}}$ that ${\htmlData{tip=1}{\mathbf X}}$ cannot explain. No predictor removes it.
@@ -334,14 +334,14 @@ $$
 
 ### Other Losses
 
-- **Absolute loss** $|{\htmlData{tip=39}{\hat y}}-{\htmlData{tip=40}{y}}|$: the best prediction is the **conditional median**. At a point ${\htmlData{tip=39}{\hat y}}$, moving right by a small ${\htmlData{tip=41}{\delta}}$ adds ${\htmlData{tip=41}{\delta}}$ to the loss for every ${\htmlData{tip=40}{y}}$ below ${\htmlData{tip=39}{\hat y}}$ and removes ${\htmlData{tip=41}{\delta}}$ for every ${\htmlData{tip=40}{y}}$ above, so the change is ${\htmlData{tip=41}{\delta}}\,[{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}<{\htmlData{tip=39}{\hat y}}\mid{\htmlData{tip=2}{\mathbf x}})-{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}>{\htmlData{tip=39}{\hat y}}\mid{\htmlData{tip=2}{\mathbf x}})]$. It stops helping to move exactly when half the conditional mass is on each side.
+- **Absolute loss** $|{\htmlData{tip=39}{\hat y}}-{\htmlData{tip=40}{y}}|$: the best prediction is the **conditional median**. At a point ${\htmlData{tip=39}{\hat y}}$, moving right by a small ${\htmlData{tip=41}{\delta}}$ adds ${\htmlData{tip=41}{\delta}}$ to the loss for every ${\htmlData{tip=40}{y}}$ below ${\htmlData{tip=39}{\hat y}}$ and removes ${\htmlData{tip=41}{\delta}}$ for every ${\htmlData{tip=40}{y}}$ above, so the change is ${\htmlData{tip=41}{\delta}}\,[{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}<{\htmlData{tip=39}{\hat y}}\mid{\htmlData{tip=2}{\mathbf x}})-{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}>{\htmlData{tip=39}{\hat y}}\mid{\htmlData{tip=2}{\mathbf x}})]$. It stops helping to move exactly when half the conditional mass is on each side.
 - **Log loss** for a predicted distribution ${\htmlData{tip=42}{q}}$, ${\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=42}{q}},{\htmlData{tip=40}{y}})=-\log {\htmlData{tip=42}{q}}({\htmlData{tip=40}{y}})$: the conditional risk is the cross-entropy ${\htmlData{tip=43}{H}}\big({\htmlData{tip=44}{p_{Y\mid\mathbf x}}},{\htmlData{tip=42}{q}}\big)$, minimised exactly at ${\htmlData{tip=42}{q}}={\htmlData{tip=44}{p_{Y\mid\mathbf x}}}$ by [[Entropy and KL Divergence#Gibbs' Inequality|Gibbs' Inequality]]. The best prediction is the **true conditional distribution** itself.
 
 ### Optimal Predictors Summary
 
 | Loss | Bayes optimal prediction at ${\htmlData{tip=2}{\mathbf x}}$ |
 | --- | --- |
-| Loss matrix ${\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=12}{\alpha_i}},{\htmlData{tip=11}{c_j}})$ | Decision with the smallest $\sum_{\htmlData{tip=25}{j}}{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=12}{\alpha_i}},{\htmlData{tip=11}{c_j}})\,{\htmlData{tip=102}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_j}}\mid{\htmlData{tip=2}{\mathbf x}})$ |
+| Loss matrix ${\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=12}{\alpha_i}},{\htmlData{tip=11}{c_j}})$ | Decision with the smallest $\sum_{\htmlData{tip=25}{j}}{\htmlData{tip=7}{\mathcal L}}({\htmlData{tip=12}{\alpha_i}},{\htmlData{tip=11}{c_j}})\,{\htmlData{tip=121}{\mathbb P}}({\htmlData{tip=3}{Y}}={\htmlData{tip=11}{c_j}}\mid{\htmlData{tip=2}{\mathbf x}})$ |
 | Two classes, costs ${\htmlData{tip=7}{\mathcal L}}(0,1),{\htmlData{tip=7}{\mathcal L}}(1,0)$ | Likelihood ratio vs $\frac{{\htmlData{tip=7}{\mathcal L}}(0,1){\htmlData{tip=13}{P_1}}}{{\htmlData{tip=7}{\mathcal L}}(1,0){\htmlData{tip=13}{P_0}}}$ |
 | Zero-one | Most probable class (posterior mode) |
 | Squared | Conditional mean |
@@ -353,7 +353,7 @@ $$
 
 Every row needs the conditional distribution of ${\htmlData{tip=3}{Y}}$ given ${\htmlData{tip=1}{\mathbf X}}$; each loss reads off a different summary of it. For classification that means:
 
-- the class priors ${\htmlData{tip=13}{P_j}}$, estimated from the labels $\{{\htmlData{tip=91}{y_i}}\}$;
+- the class priors ${\htmlData{tip=13}{P_j}}$, estimated from the labels $\{{\htmlData{tip=110}{y_i}}\}$;
 - the class-conditional densities ${\htmlData{tip=14}{p_{\mathbf X\mid Y=j}}}$, estimated from the datapoints with label ${\htmlData{tip=25}{j}}$ and evaluated at any ${\htmlData{tip=2}{\mathbf x}}$.
 
 Each is a [[Machine Learning#Density Estimation|density estimation]] problem, solved by Kullback–Leibler (<abbr data-full="Kullback–Leibler">KL</abbr>) minimisation, i.e. maximum likelihood. So the best **risk minimiser** is built from **divergence minimisers**.
@@ -416,12 +416,12 @@ Each is a [[Machine Learning#Density Estimation|density estimation]] problem, so
 - <span class="ndef" data-ndef="71"></span>$P_k$ — Prior of class $k$, $\mathbb P(Y=k)$
 - <span class="ndef" data-ndef="72"></span>$g_k$ — Prior × class-conditional density, $P_k\,p_{\mathbf X\mid Y=k}$. (Not a transformation $g$.)
 - <span class="ndef" data-ndef="82"></span>$k$ — A class label, $k\in\{1,\ldots,K\}$
-- <span class="ndef" data-ndef="91"></span>$y_i$ — Real-valued label of the $i$-th data point
-- <span class="ndef" data-ndef="96"></span>$T$ — Transpose
-- <span class="ndef" data-ndef="97"></span>$d$ — Differential: $dx$ marks the variable of integration or differentiation
-- <span class="ndef" data-ndef="99"></span>$\pi$ — $\pi\approx3.14159$
-- <span class="ndef" data-ndef="100"></span>$\mathbb R$ — The real numbers
-- <span class="ndef" data-ndef="101"></span>$\mathbb E$ — Expectation
-- <span class="ndef" data-ndef="102"></span>$\mathbb P$ — Probability measure
+- <span class="ndef" data-ndef="110"></span>$y_i$ — Real-valued label of the $i$-th data point
+- <span class="ndef" data-ndef="115"></span>$T$ — Transpose
+- <span class="ndef" data-ndef="116"></span>$d$ — Differential: $dx$ marks the variable of integration or differentiation
+- <span class="ndef" data-ndef="118"></span>$\pi$ — $\pi\approx3.14159$
+- <span class="ndef" data-ndef="119"></span>$\mathbb R$ — The real numbers
+- <span class="ndef" data-ndef="120"></span>$\mathbb E$ — Expectation
+- <span class="ndef" data-ndef="121"></span>$\mathbb P$ — Probability measure
 
 </div>

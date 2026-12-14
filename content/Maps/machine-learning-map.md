@@ -53,13 +53,13 @@ unlisted: true
        - [[Risk Minimisation and Bayes Classifier#Gaussian Class-Conditionals: a Quadratic Boundary|Gaussian classes]]
        - [[Risk Minimisation and Bayes Classifier#Minimax Classifier|Minimax classifier]]
        - [[Risk Minimisation and Bayes Classifier#Squared Loss: the Regression Function|Squared and other losses]]
-14. **[[Machine Learning#Mixture Models and EM|Mixture models]]** <span class="flow-desc">Multi-modal data; circular <abbr data-full="maximum likelihood estimation">MLE</abbr></span>
+14. **[[Machine Learning#Mixture Models and EM|Mixture models]]** <span class="flow-desc">Multi-modal data; the <abbr data-full="maximum likelihood estimation">MLE</abbr> is circular</span>
     - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Law of Total Probability|Total probability]] <span class="flow-desc">A mixture is a marginal</span>
-    - <span class="flow-tag more">Expanded in</span> [[Mixture Models and EM]] <span class="flow-desc">Gradient, <abbr data-full="evidence lower bound">ELBO</abbr>, <abbr data-full="expectation–maximisation">EM</abbr>, <abbr data-full="Gaussian mixture model">GMM</abbr> updates in full</span>
+    - <span class="flow-tag more">Expanded in</span> [[Mixture Models and EM]] <span class="flow-desc">Latent models, <abbr data-full="evidence lower bound">ELBO</abbr>, <abbr data-full="expectation–maximisation">EM</abbr> and every <abbr data-full="Gaussian mixture model">GMM</abbr> step in full</span>
        - [[Matrix Calculus]]
-15. **[[Machine Learning#Evidence Lower Bound|Latent variables, ELBO]]** <span class="flow-desc">Jensen bound; gap is a <abbr data-full="Kullback–Leibler">KL</abbr></span>
+15. **[[Machine Learning#Latent Variables|Latent variables, ELBO]]** <span class="flow-desc">Prior and posterior; Jensen bound; gap is a <abbr data-full="Kullback–Leibler">KL</abbr></span>
     - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Lower Bound on the Log of a Sum|Jensen: log of a sum]] <span class="flow-desc">Multiply by q/q, then Jensen</span>
-16. **[[Machine Learning#Expectation–Maximisation|EM]]** <span class="flow-desc">E and M steps; <abbr data-full="Gaussian mixture model">GMM</abbr> updates</span>
+16. **[[Machine Learning#Expectation–Maximisation|EM]]** <span class="flow-desc">Bound over q and θ; E and M steps; never lowers the likelihood</span>
     - <span class="flow-tag uses">Limits</span> [[Curse of Dimensionality]] <span class="flow-desc">Where mixtures run out</span>
 
 </div>

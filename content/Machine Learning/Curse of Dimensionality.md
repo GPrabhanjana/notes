@@ -9,8 +9,8 @@ aliases: []
 
 Two facts seem to solve classification completely:
 
-- **Gaussian mixture models (<abbr data-full="Gaussian mixture models">GMMs</abbr>)**, ${\htmlData{tip=13}{p_\theta}}({\htmlData{tip=18}{\mathbf x}})=\sum_{{\htmlData{tip=67}{j}}=1}^{\htmlData{tip=7}{{M}}}{\htmlData{tip=8}{\alpha_j}}\,{\htmlData{tip=35}{\mathcal N}}({\htmlData{tip=18}{\mathbf x}};{\htmlData{tip=9}{\boldsymbol\mu_j}},{\htmlData{tip=10}{\Sigma_j}})$, are **universal density approximators**: with enough components they can approximate any continuous density.
-- The **Bayes classifier**, ${\htmlData{tip=14}{h_B}}({\htmlData{tip=18}{\mathbf x}})=\operatorname{argmax}_{\htmlData{tip=15}{k}}\,{\htmlData{tip=81}{\mathbb P}}({\htmlData{tip=16}{Y}}={\htmlData{tip=15}{k}})\,{\htmlData{tip=13}{p}}_{{\htmlData{tip=17}{\mathbf X}}\mid {\htmlData{tip=16}{Y}}={\htmlData{tip=15}{k}}}({\htmlData{tip=18}{\mathbf x}})$, built from the true densities, has the lowest possible error ([[Risk Minimisation and Bayes Classifier#Bayes Optimal Predictors|Bayes Optimal Predictors]]).
+- **Gaussian mixture models (<abbr data-full="Gaussian mixture models">GMMs</abbr>)**, ${\htmlData{tip=13}{p_\theta}}({\htmlData{tip=18}{\mathbf x}})=\sum_{{\htmlData{tip=86}{j}}=1}^{\htmlData{tip=7}{{M}}}{\htmlData{tip=8}{\alpha_j}}\,{\htmlData{tip=35}{\mathcal N}}({\htmlData{tip=18}{\mathbf x}};{\htmlData{tip=9}{\boldsymbol\mu_j}},{\htmlData{tip=10}{\Sigma_j}})$, are **universal density approximators**: with enough components they can approximate any continuous density.
+- The **Bayes classifier**, ${\htmlData{tip=14}{h_B}}({\htmlData{tip=18}{\mathbf x}})=\operatorname{argmax}_{\htmlData{tip=15}{k}}\,{\htmlData{tip=100}{\mathbb P}}({\htmlData{tip=16}{Y}}={\htmlData{tip=15}{k}})\,{\htmlData{tip=13}{p}}_{{\htmlData{tip=17}{\mathbf X}}\mid {\htmlData{tip=16}{Y}}={\htmlData{tip=15}{k}}}({\htmlData{tip=18}{\mathbf x}})$, built from the true densities, has the lowest possible error ([[Risk Minimisation and Bayes Classifier#Bayes Optimal Predictors|Bayes Optimal Predictors]]).
 
 So why not estimate each class-conditional density ${\htmlData{tip=13}{p}}_{{\htmlData{tip=17}{\mathbf X}}\mid {\htmlData{tip=16}{Y}}={\htmlData{tip=15}{k}}}$ with a <abbr data-full="Gaussian mixture model">GMM</abbr>, plug the estimates into the Bayes classifier, and stop?
 
@@ -42,10 +42,10 @@ A <abbr data-full="Gaussian mixture model">GMM</abbr> with narrow components is 
 
 ## Counting Parameters
 
-Even a single full-covariance Gaussian in ${\htmlData{tip=79}{\mathbb R}}^{\htmlData{tip=0}{d}}$ has
+Even a single full-covariance Gaussian in ${\htmlData{tip=98}{\mathbb R}}^{\htmlData{tip=0}{d}}$ has
 
 $$
-\underbrace{{\htmlData{tip=76}{d}}}_{{\htmlData{tip=11}{\boldsymbol\mu}}}+\underbrace{\tfrac{{\htmlData{tip=0}{d}}({\htmlData{tip=0}{d}}+1)}{2}}_{{\htmlData{tip=12}{\Sigma}}\text{ (symmetric)}}
+\underbrace{{\htmlData{tip=95}{d}}}_{{\htmlData{tip=11}{\boldsymbol\mu}}}+\underbrace{\tfrac{{\htmlData{tip=0}{d}}({\htmlData{tip=0}{d}}+1)}{2}}_{{\htmlData{tip=12}{\Sigma}}\text{ (symmetric)}}
 $$
 
 parameters. A <abbr data-full="Gaussian mixture model">GMM</abbr> with ${\htmlData{tip=7}{M}}$ components has
@@ -60,7 +60,7 @@ $$
 > **Covariance ${\htmlData{tip=12}{\Sigma}}$:** a ${\htmlData{tip=0}{d}}\times {\htmlData{tip=0}{d}}$ matrix has ${\htmlData{tip=0}{d}}^2$ entries, but it is symmetric (${\htmlData{tip=10}{\Sigma_{kl}}}={\htmlData{tip=10}{\Sigma_{lk}}}$), so only the diagonal and one triangle are free:
 >
 > $$
-> \underbrace{{\htmlData{tip=76}{d}}}_{\text{diagonal}}+\underbrace{\frac{{\htmlData{tip=0}{d}}^2-{\htmlData{tip=0}{d}}}{2}}_{\text{one triangle}}=\frac{2{\htmlData{tip=0}{d}}+{\htmlData{tip=0}{d}}^2-{\htmlData{tip=0}{d}}}{2}=\frac{{\htmlData{tip=0}{d}}({\htmlData{tip=0}{d}}+1)}{2}
+> \underbrace{{\htmlData{tip=95}{d}}}_{\text{diagonal}}+\underbrace{\frac{{\htmlData{tip=0}{d}}^2-{\htmlData{tip=0}{d}}}{2}}_{\text{one triangle}}=\frac{2{\htmlData{tip=0}{d}}+{\htmlData{tip=0}{d}}^2-{\htmlData{tip=0}{d}}}{2}=\frac{{\htmlData{tip=0}{d}}({\htmlData{tip=0}{d}}+1)}{2}
 > $$
 >
 > **Weights ${\htmlData{tip=8}{\alpha_1}},\ldots,{\htmlData{tip=8}{\alpha_M}}$:** ${\htmlData{tip=7}{M}}$ numbers, but they must sum to 1, so the last one is fixed by the others. That leaves ${\htmlData{tip=7}{M}}-1$ free.
@@ -103,7 +103,7 @@ $$
 **Example:** ${\htmlData{tip=2}{\varepsilon}}=0.01$, ${\htmlData{tip=0}{d}}=1000$. Using $\ln(1-{\htmlData{tip=2}{\varepsilon}})\approx-{\htmlData{tip=2}{\varepsilon}}$ for small ${\htmlData{tip=2}{\varepsilon}}$:
 
 $$
-0.99^{1000}={\htmlData{tip=77}{e}}^{1000\ln0.99}\approx {\htmlData{tip=77}{e}}^{1000\times(-0.01)}={\htmlData{tip=77}{e}}^{-10}\approx0.000045
+0.99^{1000}={\htmlData{tip=96}{e}}^{1000\ln0.99}\approx {\htmlData{tip=96}{e}}^{1000\times(-0.01)}={\htmlData{tip=96}{e}}^{-10}\approx0.000045
 $$
 
 so the shell holds about $1-0.000045=99.995\%$ of the volume. Almost all the volume is in a thin skin near the boundary.
@@ -120,7 +120,7 @@ $$
 **Example:** to capture $1\%$ of the data in ${\htmlData{tip=0}{d}}=100$:
 
 $$
-{\htmlData{tip=6}{s}}=0.01^{1/100}={\htmlData{tip=77}{e}}^{\frac{\ln0.01}{100}}={\htmlData{tip=77}{e}}^{-0.046}\approx0.955
+{\htmlData{tip=6}{s}}=0.01^{1/100}={\htmlData{tip=96}{e}}^{\frac{\ln0.01}{100}}={\htmlData{tip=96}{e}}^{-0.046}\approx0.955
 $$
 
 The "small" cube must span $95.5\%$ of the range along every axis. A "local" neighbourhood is no longer local.
@@ -131,9 +131,9 @@ So density estimates that rely on nearby samples (histograms, narrow Gaussian bu
 
 ## The Way Out: Structure
 
-Real high-dimensional data are **not** spread over all of ${\htmlData{tip=79}{\mathbb R}}^{\htmlData{tip=0}{d}}$. Natural images occupy a tiny, highly structured region: pixels are strongly correlated, and most random pixel arrays are noise. The data concentrate near a much lower-dimensional set.
+Real high-dimensional data are **not** spread over all of ${\htmlData{tip=98}{\mathbb R}}^{\htmlData{tip=0}{d}}$. Natural images occupy a tiny, highly structured region: pixels are strongly correlated, and most random pixel arrays are noise. The data concentrate near a much lower-dimensional set.
 
-This motivates **latent variable models**: explain each ${\htmlData{tip=18}{\mathbf x}}\in{\htmlData{tip=79}{\mathbb R}}^{\htmlData{tip=0}{d}}$ with a hidden ${\htmlData{tip=19}{\mathbf z}}\in{\htmlData{tip=79}{\mathbb R}}^{\htmlData{tip=20}{m}}$, ${\htmlData{tip=20}{m}}<{\htmlData{tip=0}{d}}$. If a few latent factors generate the data, the problem lives in ${\htmlData{tip=20}{m}}$ dimensions rather than ${\htmlData{tip=0}{d}}$.
+This motivates **latent variable models**: explain each ${\htmlData{tip=18}{\mathbf x}}\in{\htmlData{tip=98}{\mathbb R}}^{\htmlData{tip=0}{d}}$ with a hidden ${\htmlData{tip=19}{\mathbf z}}\in{\htmlData{tip=98}{\mathbb R}}^{\htmlData{tip=20}{m}}$, ${\htmlData{tip=20}{m}}<{\htmlData{tip=0}{d}}$. If a few latent factors generate the data, the problem lives in ${\htmlData{tip=20}{m}}$ dimensions rather than ${\htmlData{tip=0}{d}}$.
 
 ---
 
@@ -163,10 +163,10 @@ This motivates **latent variable models**: explain each ${\htmlData{tip=18}{\mat
 - <span class="ndef" data-ndef="19"></span>$\mathbf z$ — Latent vector
 - <span class="ndef" data-ndef="20"></span>$m$ — Dimension of the latent space, $m<d$
 - <span class="ndef" data-ndef="35"></span>$\mathcal N$ — Gaussian density $\mathcal N(\mathbf x;\boldsymbol\mu,\Sigma)$
-- <span class="ndef" data-ndef="67"></span>$j$ — Index of a mixture component
-- <span class="ndef" data-ndef="76"></span>$d$ — Differential: $dx$ marks the variable of integration or differentiation
-- <span class="ndef" data-ndef="77"></span>$e$ — Euler's number, $e\approx2.718$
-- <span class="ndef" data-ndef="79"></span>$\mathbb R$ — The real numbers
-- <span class="ndef" data-ndef="81"></span>$\mathbb P$ — Probability measure
+- <span class="ndef" data-ndef="86"></span>$j$ — Index of a mixture component
+- <span class="ndef" data-ndef="95"></span>$d$ — Differential: $dx$ marks the variable of integration or differentiation
+- <span class="ndef" data-ndef="96"></span>$e$ — Euler's number, $e\approx2.718$
+- <span class="ndef" data-ndef="98"></span>$\mathbb R$ — The real numbers
+- <span class="ndef" data-ndef="100"></span>$\mathbb P$ — Probability measure
 
 </div>

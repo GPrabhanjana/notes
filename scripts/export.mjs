@@ -71,7 +71,7 @@ const DESCRIPTIONS = {
   "Risk Minimisation and Bayes Classifier":
     "Bayes-optimal predictors: the Bayes classifier for any loss, likelihood-ratio thresholds, quadratic Gaussian boundaries, minimax, and regression.",
   "Mixture Models and EM":
-    "Mixture models and latent variables: why maximum likelihood is hard for mixtures, the EM algorithm, and EM for Gaussian mixture models.",
+    "Latent variable models and Gaussian mixtures: why maximum likelihood is hard, the evidence lower bound, EM and its convergence, and EM for GMMs.",
   "Universal function approximation":
     "Learning a function from input-output data: the domain and range sets, the approximation goal, and the probabilistic framework behind supervised learning.",
   "Curse of Dimensionality":

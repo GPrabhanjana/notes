@@ -11,13 +11,13 @@ aliases: [ML Index, ML Foundations, Maximum Likelihood, MLE, Risk Minimisation, 
 
 ## Data as Random Variables
 
-A datapoint, such as an image of ${\htmlData{tip=11}{d}}$ pixels flattened into a list, is a vector ${\htmlData{tip=3}{\mathbf x}}\in{\htmlData{tip=9}{\mathcal X}}={\htmlData{tip=74}{\mathbb R}}^{\htmlData{tip=11}{d}}$: the value of a random vector ${\htmlData{tip=2}{\mathbf X}}:{\htmlData{tip=8}{\Omega}}\to{\htmlData{tip=9}{\mathcal X}}$. Its **label** is a second random variable on the same sample space, ${\htmlData{tip=4}{\mathbf Y}}:{\htmlData{tip=8}{\Omega}}\to{\htmlData{tip=10}{\mathcal Y}}$, with ${\htmlData{tip=10}{\mathcal Y}}={\htmlData{tip=74}{\mathbb R}}^{\htmlData{tip=52}{m}}$ or $\{1,\ldots,{\htmlData{tip=50}{K}}\}$. Sharing ${\htmlData{tip=8}{\Omega}}$ gives the pair a joint distribution ${\htmlData{tip=14}{\mathbb P_{\mathbf X,\mathbf Y}}}$, and once that is known, ${\htmlData{tip=8}{\Omega}}$ is no longer needed. A label need not be a separate annotation: in image inpainting it is the missing pixels of ${\htmlData{tip=3}{\mathbf x}}$ itself.
+A datapoint, such as an image of ${\htmlData{tip=11}{d}}$ pixels flattened into a list, is a vector ${\htmlData{tip=3}{\mathbf x}}\in{\htmlData{tip=9}{\mathcal X}}={\htmlData{tip=93}{\mathbb R}}^{\htmlData{tip=11}{d}}$: the value of a random vector ${\htmlData{tip=2}{\mathbf X}}:{\htmlData{tip=8}{\Omega}}\to{\htmlData{tip=9}{\mathcal X}}$. Its **label** is a second random variable on the same sample space, ${\htmlData{tip=4}{\mathbf Y}}:{\htmlData{tip=8}{\Omega}}\to{\htmlData{tip=10}{\mathcal Y}}$, with ${\htmlData{tip=10}{\mathcal Y}}={\htmlData{tip=93}{\mathbb R}}^{\htmlData{tip=52}{m}}$ or $\{1,\ldots,{\htmlData{tip=50}{K}}\}$. Sharing ${\htmlData{tip=8}{\Omega}}$ gives the pair a joint distribution ${\htmlData{tip=14}{\mathbb P_{\mathbf X,\mathbf Y}}}$, and once that is known, ${\htmlData{tip=8}{\Omega}}$ is no longer needed. A label need not be a separate annotation: in image inpainting it is the missing pixels of ${\htmlData{tip=3}{\mathbf x}}$ itself.
 
 Learning starts from ${\htmlData{tip=16}{N}}$ pairs drawn independently from the same distribution (<abbr data-full="independent and identically distributed">i.i.d.</abbr>):
 
 $$
 \boxed{
-{\htmlData{tip=15}{\mathcal D}}=\{({\htmlData{tip=63}{\mathbf x_i}},{\htmlData{tip=64}{\mathbf y_i}})\}_{{\htmlData{tip=61}{i}}=1}^{\htmlData{tip=16}{{N}}}
+{\htmlData{tip=15}{\mathcal D}}=\{({\htmlData{tip=82}{\mathbf x_i}},{\htmlData{tip=83}{\mathbf y_i}})\}_{{\htmlData{tip=80}{i}}=1}^{\htmlData{tip=16}{{N}}}
 \overset{\text{i.i.d.}}{\sim}
 {\htmlData{tip=14}{\mathbb P_{\mathbf X,\mathbf Y}}}
 }
@@ -33,8 +33,8 @@ ${\htmlData{tip=14}{\mathbb P_{\mathbf X,\mathbf Y}}}$ is unknown; only ${\htmlD
 
 | Approach           | Estimates                                                                                          | Used to                                  |
 | ------------------ | -------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| **Discriminative** | ${\htmlData{tip=76}{\mathbb P}}_{{\htmlData{tip=4}{\mathbf Y}}\mid{\htmlData{tip=2}{\mathbf X}}}$                                                               | Predict ${\htmlData{tip=4}{\mathbf Y}}$ from ${\htmlData{tip=2}{\mathbf X}}$     |
-| **Generative**     | ${\htmlData{tip=12}{\mathbb P_{\mathbf X}}}$, ${\htmlData{tip=14}{\mathbb P_{\mathbf X,\mathbf Y}}}$ or ${\htmlData{tip=76}{\mathbb P}}_{{\htmlData{tip=2}{\mathbf X}}\mid{\htmlData{tip=4}{\mathbf Y}}}$ | Generate ${\htmlData{tip=2}{\mathbf X}}$ (given ${\htmlData{tip=4}{\mathbf Y}}$) |
+| **Discriminative** | ${\htmlData{tip=95}{\mathbb P}}_{{\htmlData{tip=4}{\mathbf Y}}\mid{\htmlData{tip=2}{\mathbf X}}}$                                                               | Predict ${\htmlData{tip=4}{\mathbf Y}}$ from ${\htmlData{tip=2}{\mathbf X}}$     |
+| **Generative**     | ${\htmlData{tip=12}{\mathbb P_{\mathbf X}}}$, ${\htmlData{tip=14}{\mathbb P_{\mathbf X,\mathbf Y}}}$ or ${\htmlData{tip=95}{\mathbb P}}_{{\htmlData{tip=2}{\mathbf X}}\mid{\htmlData{tip=4}{\mathbf Y}}}$ | Generate ${\htmlData{tip=2}{\mathbf X}}$ (given ${\htmlData{tip=4}{\mathbf Y}}$) |
 
 The label space sets the task: **classification** when ${\htmlData{tip=10}{\mathcal Y}}=\{1,\ldots,{\htmlData{tip=50}{K}}\}$ is finite, **regression** when it is continuous.
 
@@ -48,9 +48,9 @@ The label space sets the task: **classification** when ${\htmlData{tip=10}{\math
 Take the unlabelled case. The dataset is ${\htmlData{tip=16}{N}}$ datapoints drawn <abbr data-full="independent and identically distributed">i.i.d.</abbr> from an unknown distribution ${\htmlData{tip=12}{\mathbb P_{\mathbf X}}}$ with density ${\htmlData{tip=13}{p_{\mathbf X}}}$:
 
 $$
-{\htmlData{tip=15}{\mathcal D}}=\{{\htmlData{tip=63}{\mathbf x_i}}\}_{{\htmlData{tip=61}{i}}=1}^{\htmlData{tip=16}{{N}}}\overset{\text{i.i.d.}}{\sim}{\htmlData{tip=12}{\mathbb P_{\mathbf X}}},
+{\htmlData{tip=15}{\mathcal D}}=\{{\htmlData{tip=82}{\mathbf x_i}}\}_{{\htmlData{tip=80}{i}}=1}^{\htmlData{tip=16}{{N}}}\overset{\text{i.i.d.}}{\sim}{\htmlData{tip=12}{\mathbb P_{\mathbf X}}},
 \qquad
-{\htmlData{tip=63}{\mathbf x_i}}\in{\htmlData{tip=9}{\mathcal X}}={\htmlData{tip=74}{\mathbb R}}^{\htmlData{tip=11}{d}}
+{\htmlData{tip=82}{\mathbf x_i}}\in{\htmlData{tip=9}{\mathcal X}}={\htmlData{tip=93}{\mathbb R}}^{\htmlData{tip=11}{d}}
 $$
 
 **Goal:** estimate ${\htmlData{tip=13}{p_{\mathbf X}}}$ from its samples alone. An estimate is built in three steps: a model, a divergence, an optimisation.
@@ -63,7 +63,7 @@ $$
 {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})={\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=3}{\mathbf x}};{\htmlData{tip=56}{\boldsymbol\mu}},{\htmlData{tip=57}{\Sigma}}),
 \qquad
 {\htmlData{tip=17}{\theta}}=\{{\htmlData{tip=56}{\boldsymbol\mu}},{\htmlData{tip=57}{\Sigma}}\},
-\quad {\htmlData{tip=56}{\boldsymbol\mu}}\in{\htmlData{tip=74}{\mathbb R}}^{\htmlData{tip=11}{d}},\ {\htmlData{tip=57}{\Sigma}}\in{\htmlData{tip=74}{\mathbb R}}^{{\htmlData{tip=11}{d}}\times {\htmlData{tip=11}{d}}}
+\quad {\htmlData{tip=56}{\boldsymbol\mu}}\in{\htmlData{tip=93}{\mathbb R}}^{\htmlData{tip=11}{d}},\ {\htmlData{tip=57}{\Sigma}}\in{\htmlData{tip=93}{\mathbb R}}^{{\htmlData{tip=11}{d}}\times {\htmlData{tip=11}{d}}}
 $$
 
 or a neural network, flexible enough to represent almost any density.
@@ -72,14 +72,14 @@ or a neural network, flexible enough to represent almost any density.
 
 A **divergence** ${\htmlData{tip=22}{D}}({\htmlData{tip=13}{p_{\mathbf X}}}\Vert {\htmlData{tip=18}{p_\theta}})\geq0$ measures the mismatch between the truth and the model. It is zero if and only if (<abbr data-full="if and only if">iff</abbr>) they are equal, but it need not be symmetric, so it is not a distance. The standard one is built from surprise:
 
-- **Information content** of an event ${\htmlData{tip=54}{A}}$: ${\htmlData{tip=20}{I(A)}}=-\log{\htmlData{tip=76}{\mathbb P}}({\htmlData{tip=54}{A}})$ (here ${\htmlData{tip=20}{I}}$ is not an identity matrix). Rare events are surprising; certain ones carry nothing; for independent events it adds.
-- **Entropy:** the average surprise of ${\htmlData{tip=2}{\mathbf X}}$ under its own distribution, ${\htmlData{tip=21}{H}}({\htmlData{tip=13}{p_{\mathbf X}}})=-\int {\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})\log {\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})\,{\htmlData{tip=71}{d}}{\htmlData{tip=3}{\mathbf x}}$.
-- **Cross-entropy:** the average surprise when data come from ${\htmlData{tip=13}{p_{\mathbf X}}}$ but are scored with the model, ${\htmlData{tip=21}{H}}({\htmlData{tip=13}{p_{\mathbf X}}},{\htmlData{tip=18}{p_\theta}})=-\int {\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})\,{\htmlData{tip=71}{d}}{\htmlData{tip=3}{\mathbf x}}$.
+- **Information content** of an event ${\htmlData{tip=54}{A}}$: ${\htmlData{tip=20}{I(A)}}=-\log{\htmlData{tip=95}{\mathbb P}}({\htmlData{tip=54}{A}})$ (here ${\htmlData{tip=20}{I}}$ is not an identity matrix). Rare events are surprising; certain ones carry nothing; for independent events it adds.
+- **Entropy:** the average surprise of ${\htmlData{tip=2}{\mathbf X}}$ under its own distribution, ${\htmlData{tip=21}{H}}({\htmlData{tip=13}{p_{\mathbf X}}})=-\int {\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})\log {\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})\,{\htmlData{tip=90}{d}}{\htmlData{tip=3}{\mathbf x}}$.
+- **Cross-entropy:** the average surprise when data come from ${\htmlData{tip=13}{p_{\mathbf X}}}$ but are scored with the model, ${\htmlData{tip=21}{H}}({\htmlData{tip=13}{p_{\mathbf X}}},{\htmlData{tip=18}{p_\theta}})=-\int {\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})\,{\htmlData{tip=90}{d}}{\htmlData{tip=3}{\mathbf x}}$.
 - **Kullback–Leibler (<abbr data-full="Kullback–Leibler">KL</abbr>) divergence:** the excess of one over the other,
 
 $$
 \boxed{
-{\htmlData{tip=22}{D_{KL}}}({\htmlData{tip=13}{p_{\mathbf X}}}\,\Vert\,{\htmlData{tip=18}{p_\theta}})={\htmlData{tip=21}{H}}({\htmlData{tip=13}{p_{\mathbf X}}},{\htmlData{tip=18}{p_\theta}})-{\htmlData{tip=21}{H}}({\htmlData{tip=13}{p_{\mathbf X}}})=\int_{{\htmlData{tip=9}{\mathcal X}}}{\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})\log\frac{{\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})}{{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})}\,{\htmlData{tip=71}{d}}{\htmlData{tip=3}{\mathbf x}}
+{\htmlData{tip=22}{D_{KL}}}({\htmlData{tip=13}{p_{\mathbf X}}}\,\Vert\,{\htmlData{tip=18}{p_\theta}})={\htmlData{tip=21}{H}}({\htmlData{tip=13}{p_{\mathbf X}}},{\htmlData{tip=18}{p_\theta}})-{\htmlData{tip=21}{H}}({\htmlData{tip=13}{p_{\mathbf X}}})=\int_{{\htmlData{tip=9}{\mathcal X}}}{\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})\log\frac{{\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})}{{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})}\,{\htmlData{tip=90}{d}}{\htmlData{tip=3}{\mathbf x}}
 }
 $$
 
@@ -113,8 +113,8 @@ $$
 =
 \underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmin}}
 \left[
-\underbrace{\int_{{\htmlData{tip=9}{\mathcal X}}}{\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})\log {\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})\,{\htmlData{tip=71}{d}}{\htmlData{tip=3}{\mathbf x}}}_{-{\htmlData{tip=21}{H}}({\htmlData{tip=13}{p_{\mathbf X}}})}
-\ \underbrace{-\int_{{\htmlData{tip=9}{\mathcal X}}}{\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})\,{\htmlData{tip=71}{d}}{\htmlData{tip=3}{\mathbf x}}}_{{\htmlData{tip=21}{H}}({\htmlData{tip=13}{p_{\mathbf X}}},\,{\htmlData{tip=18}{p_\theta}})}
+\underbrace{\int_{{\htmlData{tip=9}{\mathcal X}}}{\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})\log {\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})\,{\htmlData{tip=90}{d}}{\htmlData{tip=3}{\mathbf x}}}_{-{\htmlData{tip=21}{H}}({\htmlData{tip=13}{p_{\mathbf X}}})}
+\ \underbrace{-\int_{{\htmlData{tip=9}{\mathcal X}}}{\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})\,{\htmlData{tip=90}{d}}{\htmlData{tip=3}{\mathbf x}}}_{{\htmlData{tip=21}{H}}({\htmlData{tip=13}{p_{\mathbf X}}},\,{\htmlData{tip=18}{p_\theta}})}
 \right]
 $$
 
@@ -125,17 +125,17 @@ $$
 =
 \underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmin}}\ {\htmlData{tip=21}{H}}({\htmlData{tip=13}{p_{\mathbf X}}},{\htmlData{tip=18}{p_\theta}})
 =
-\underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmax}}\int_{{\htmlData{tip=9}{\mathcal X}}}{\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})\,{\htmlData{tip=71}{d}}{\htmlData{tip=3}{\mathbf x}}
+\underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmax}}\int_{{\htmlData{tip=9}{\mathcal X}}}{\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})\,{\htmlData{tip=90}{d}}{\htmlData{tip=3}{\mathbf x}}
 =
-\underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmax}}\ \underset{{\htmlData{tip=2}{\mathbf X}}\sim {\htmlData{tip=13}{p_{\mathbf X}}}}{{\htmlData{tip=75}{\mathbb E}}}\big[\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=2}{\mathbf X}})\big]
+\underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmax}}\ \underset{{\htmlData{tip=2}{\mathbf X}}\sim {\htmlData{tip=13}{p_{\mathbf X}}}}{{\htmlData{tip=94}{\mathbb E}}}\big[\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=2}{\mathbf X}})\big]
 $$
 
 The best model gives, on average, the highest log-probability to data from the truth.
 
-**Step 3: replace the expectation by a sample average.** The expectation still needs ${\htmlData{tip=13}{p_{\mathbf X}}}$. But $\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=63}{\mathbf x_1}}),\ldots,\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=63}{\mathbf x_N}})$ are <abbr data-full="independent and identically distributed">i.i.d.</abbr> copies of $\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=2}{\mathbf X}})$, so by the weak law of large numbers, for each fixed ${\htmlData{tip=17}{\theta}}$,
+**Step 3: replace the expectation by a sample average.** The expectation still needs ${\htmlData{tip=13}{p_{\mathbf X}}}$. But $\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=82}{\mathbf x_1}}),\ldots,\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=82}{\mathbf x_N}})$ are <abbr data-full="independent and identically distributed">i.i.d.</abbr> copies of $\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=2}{\mathbf X}})$, so by the weak law of large numbers, for each fixed ${\htmlData{tip=17}{\theta}}$,
 
 $$
-\frac1{\htmlData{tip=16}{N}}\sum_{{\htmlData{tip=61}{i}}=1}^{\htmlData{tip=16}{{N}}}\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=63}{\mathbf x_i}})\ \xrightarrow{\ \text{in probability}\ }\ \underset{{\htmlData{tip=2}{\mathbf X}}\sim {\htmlData{tip=13}{p_{\mathbf X}}}}{{\htmlData{tip=75}{\mathbb E}}}\big[\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=2}{\mathbf X}})\big]
+\frac1{\htmlData{tip=16}{N}}\sum_{{\htmlData{tip=80}{i}}=1}^{\htmlData{tip=16}{{N}}}\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=82}{\mathbf x_i}})\ \xrightarrow{\ \text{in probability}\ }\ \underset{{\htmlData{tip=2}{\mathbf X}}\sim {\htmlData{tip=13}{p_{\mathbf X}}}}{{\htmlData{tip=94}{\mathbb E}}}\big[\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=2}{\mathbf X}})\big]
 \qquad\text{as }{\htmlData{tip=16}{N}}\to\infty
 $$
 
@@ -145,13 +145,13 @@ $$
 \boxed{
 {\htmlData{tip=24}{\hat\theta_{\text{MLE}}}}
 =
-\underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmax}}\ \frac1{\htmlData{tip=16}{N}}\sum_{{\htmlData{tip=61}{i}}=1}^{\htmlData{tip=16}{{N}}}\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=63}{\mathbf x_i}})
+\underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmax}}\ \frac1{\htmlData{tip=16}{N}}\sum_{{\htmlData{tip=80}{i}}=1}^{\htmlData{tip=16}{{N}}}\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=82}{\mathbf x_i}})
 \ \approx\
 {\htmlData{tip=23}{\theta^*}}
 }
 $$
 
-- ${\htmlData{tip=18}{p_\theta}}({\htmlData{tip=63}{\mathbf x_i}})$ is the **likelihood** of ${\htmlData{tip=63}{\mathbf x_i}}$: how probable the model finds it.
+- ${\htmlData{tip=18}{p_\theta}}({\htmlData{tip=82}{\mathbf x_i}})$ is the **likelihood** of ${\htmlData{tip=82}{\mathbf x_i}}$: how probable the model finds it.
 - ${\htmlData{tip=23}{\theta^*}}$ needs ${\htmlData{tip=13}{p_{\mathbf X}}}$; ${\htmlData{tip=24}{\hat\theta_{\text{MLE}}}}$, the **maximum likelihood estimate (<abbr data-full="maximum likelihood estimation">MLE</abbr>)**, needs only the data.
 - The average is the cross-entropy with the data in place of the truth. This is why cross-entropy is used as a training loss.
 
@@ -162,9 +162,9 @@ $$
 The same estimator from a second view: the ${\htmlData{tip=17}{\theta}}$ under which the observed dataset is most probable. By independence, the **likelihood** of the dataset is a product, and its log is a sum:
 
 $$
-{\htmlData{tip=25}{L}}({\htmlData{tip=17}{\theta}})={\htmlData{tip=18}{p_\theta}}({\htmlData{tip=63}{\mathbf x_1}},\ldots,{\htmlData{tip=63}{\mathbf x_N}})=\prod_{{\htmlData{tip=61}{i}}=1}^{\htmlData{tip=16}{{N}}}{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=63}{\mathbf x_i}}),
+{\htmlData{tip=25}{L}}({\htmlData{tip=17}{\theta}})={\htmlData{tip=18}{p_\theta}}({\htmlData{tip=82}{\mathbf x_1}},\ldots,{\htmlData{tip=82}{\mathbf x_N}})=\prod_{{\htmlData{tip=80}{i}}=1}^{\htmlData{tip=16}{{N}}}{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=82}{\mathbf x_i}}),
 \qquad
-{\htmlData{tip=26}{\ell}}({\htmlData{tip=17}{\theta}})=\log {\htmlData{tip=25}{L}}({\htmlData{tip=17}{\theta}})=\sum_{{\htmlData{tip=61}{i}}=1}^{\htmlData{tip=16}{{N}}}\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=63}{\mathbf x_i}})
+{\htmlData{tip=26}{\ell}}({\htmlData{tip=17}{\theta}})=\log {\htmlData{tip=25}{L}}({\htmlData{tip=17}{\theta}})=\sum_{{\htmlData{tip=80}{i}}=1}^{\htmlData{tip=16}{{N}}}\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=82}{\mathbf x_i}})
 $$
 
 $\log$ is increasing and $\frac1{\htmlData{tip=16}{N}}>0$, so neither moves the maximum:
@@ -189,31 +189,31 @@ The flexibility lives in ${\htmlData{tip=27}{h_\theta}}$; the Gaussian makes the
 
 ### Regression via MLE
 
-**Setup:** ${\htmlData{tip=15}{\mathcal D}}=\{({\htmlData{tip=63}{\mathbf x_i}},{\htmlData{tip=65}{y_i}})\}_{{\htmlData{tip=61}{i}}=1}^{\htmlData{tip=16}{{N}}}\overset{\text{i.i.d.}}{\sim}{\htmlData{tip=76}{\mathbb P}}_{{\htmlData{tip=2}{\mathbf X}},{\htmlData{tip=5}{Y}}}$ with ${\htmlData{tip=65}{y_i}}\in{\htmlData{tip=74}{\mathbb R}}$. Model the label only, ${\htmlData{tip=18}{p_\theta}}({\htmlData{tip=7}{y}}\mid{\htmlData{tip=3}{\mathbf x}})={\htmlData{tip=19}{\mathcal N}}\big({\htmlData{tip=7}{y}};{\htmlData{tip=27}{h_\theta}}({\htmlData{tip=3}{\mathbf x}}),1\big)$.
+**Setup:** ${\htmlData{tip=15}{\mathcal D}}=\{({\htmlData{tip=82}{\mathbf x_i}},{\htmlData{tip=84}{y_i}})\}_{{\htmlData{tip=80}{i}}=1}^{\htmlData{tip=16}{{N}}}\overset{\text{i.i.d.}}{\sim}{\htmlData{tip=95}{\mathbb P}}_{{\htmlData{tip=2}{\mathbf X}},{\htmlData{tip=5}{Y}}}$ with ${\htmlData{tip=84}{y_i}}\in{\htmlData{tip=93}{\mathbb R}}$. Model the label only, ${\htmlData{tip=18}{p_\theta}}({\htmlData{tip=7}{y}}\mid{\htmlData{tip=3}{\mathbf x}})={\htmlData{tip=19}{\mathcal N}}\big({\htmlData{tip=7}{y}};{\htmlData{tip=27}{h_\theta}}({\htmlData{tip=3}{\mathbf x}}),1\big)$.
 
-**Step 1: conditional <abbr data-full="maximum likelihood estimation">MLE</abbr>.** Steps 1–3 above carry over with ${\htmlData{tip=18}{p_\theta}}({\htmlData{tip=65}{y_i}}\mid{\htmlData{tip=63}{\mathbf x_i}})$ in place of ${\htmlData{tip=18}{p_\theta}}({\htmlData{tip=63}{\mathbf x_i}})$. Written as a minimisation:
+**Step 1: conditional <abbr data-full="maximum likelihood estimation">MLE</abbr>.** Steps 1–3 above carry over with ${\htmlData{tip=18}{p_\theta}}({\htmlData{tip=84}{y_i}}\mid{\htmlData{tip=82}{\mathbf x_i}})$ in place of ${\htmlData{tip=18}{p_\theta}}({\htmlData{tip=82}{\mathbf x_i}})$. Written as a minimisation:
 
 $$
-{\htmlData{tip=24}{\hat\theta_{\text{MLE}}}}=\underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmin}}\ -\frac1{\htmlData{tip=16}{N}}\sum_{{\htmlData{tip=61}{i}}=1}^{\htmlData{tip=16}{{N}}}\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=65}{y_i}}\mid{\htmlData{tip=63}{\mathbf x_i}})
+{\htmlData{tip=24}{\hat\theta_{\text{MLE}}}}=\underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmin}}\ -\frac1{\htmlData{tip=16}{N}}\sum_{{\htmlData{tip=80}{i}}=1}^{\htmlData{tip=16}{{N}}}\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=84}{y_i}}\mid{\htmlData{tip=82}{\mathbf x_i}})
 $$
 
 **Step 2: take the log of the Gaussian.** The log of a product is a sum, and $\log$ undoes $\exp$:
 
 $$
-\log{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=7}{y}};{\htmlData{tip=55}{\mu}},1)=\log\frac{1}{\sqrt{2{\htmlData{tip=73}{\pi}}}}+\log {\htmlData{tip=72}{e}}^{-\frac12({\htmlData{tip=7}{y}}-{\htmlData{tip=55}{\mu}})^2}=-\frac12({\htmlData{tip=7}{y}}-{\htmlData{tip=55}{\mu}})^2-\frac12\log2{\htmlData{tip=73}{\pi}}
+\log{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=7}{y}};{\htmlData{tip=55}{\mu}},1)=\log\frac{1}{\sqrt{2{\htmlData{tip=92}{\pi}}}}+\log {\htmlData{tip=91}{e}}^{-\frac12({\htmlData{tip=7}{y}}-{\htmlData{tip=55}{\mu}})^2}=-\frac12({\htmlData{tip=7}{y}}-{\htmlData{tip=55}{\mu}})^2-\frac12\log2{\htmlData{tip=92}{\pi}}
 $$
 
 so with ${\htmlData{tip=55}{\mu}}={\htmlData{tip=27}{h_\theta}}({\htmlData{tip=3}{\mathbf x}})$,
 
 $$
--\frac1{\htmlData{tip=16}{N}}\sum_{{\htmlData{tip=61}{i}}=1}^{\htmlData{tip=16}{{N}}}\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=65}{y_i}}\mid{\htmlData{tip=63}{\mathbf x_i}})=\frac{1}{2{\htmlData{tip=16}{N}}}\sum_{{\htmlData{tip=61}{i}}=1}^{\htmlData{tip=16}{{N}}}\big({\htmlData{tip=65}{y_i}}-{\htmlData{tip=27}{h_\theta}}({\htmlData{tip=63}{\mathbf x_i}})\big)^2+\frac12\log2{\htmlData{tip=73}{\pi}}
+-\frac1{\htmlData{tip=16}{N}}\sum_{{\htmlData{tip=80}{i}}=1}^{\htmlData{tip=16}{{N}}}\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=84}{y_i}}\mid{\htmlData{tip=82}{\mathbf x_i}})=\frac{1}{2{\htmlData{tip=16}{N}}}\sum_{{\htmlData{tip=80}{i}}=1}^{\htmlData{tip=16}{{N}}}\big({\htmlData{tip=84}{y_i}}-{\htmlData{tip=27}{h_\theta}}({\htmlData{tip=82}{\mathbf x_i}})\big)^2+\frac12\log2{\htmlData{tip=92}{\pi}}
 $$
 
-**Step 3: drop what does not depend on ${\htmlData{tip=17}{\theta}}$:** the constant $\frac12\log2{\htmlData{tip=73}{\pi}}$ and the positive factor $\frac{1}{2{\htmlData{tip=16}{N}}}$.
+**Step 3: drop what does not depend on ${\htmlData{tip=17}{\theta}}$:** the constant $\frac12\log2{\htmlData{tip=92}{\pi}}$ and the positive factor $\frac{1}{2{\htmlData{tip=16}{N}}}$.
 
 $$
 \boxed{
-{\htmlData{tip=24}{\hat\theta_{\text{MLE}}}}=\underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmin}}\ \sum_{{\htmlData{tip=61}{i}}=1}^{\htmlData{tip=16}{{N}}}\big({\htmlData{tip=65}{y_i}}-{\htmlData{tip=27}{h_\theta}}({\htmlData{tip=63}{\mathbf x_i}})\big)^2
+{\htmlData{tip=24}{\hat\theta_{\text{MLE}}}}=\underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmin}}\ \sum_{{\htmlData{tip=80}{i}}=1}^{\htmlData{tip=16}{{N}}}\big({\htmlData{tip=84}{y_i}}-{\htmlData{tip=27}{h_\theta}}({\htmlData{tip=82}{\mathbf x_i}})\big)^2
 }
 $$
 
@@ -228,13 +228,13 @@ $$
 
 Regression via <abbr data-full="maximum likelihood estimation">MLE</abbr> started from a distribution and arrived at a loss. **Risk minimisation** starts from the loss and looks for a function directly, without modelling a distribution.
 
-**Setup:** ${\htmlData{tip=15}{\mathcal D}}=\{({\htmlData{tip=63}{\mathbf x_i}},{\htmlData{tip=64}{\mathbf y_i}})\}_{{\htmlData{tip=61}{i}}=1}^{\htmlData{tip=16}{{N}}}\overset{\text{i.i.d.}}{\sim}{\htmlData{tip=14}{\mathbb P_{\mathbf X,\mathbf Y}}}$, with ${\htmlData{tip=9}{\mathcal X}}={\htmlData{tip=74}{\mathbb R}}^{\htmlData{tip=11}{d}}$ and ${\htmlData{tip=10}{\mathcal Y}}={\htmlData{tip=74}{\mathbb R}}^{\htmlData{tip=52}{m}}$ or $\{1,\ldots,{\htmlData{tip=50}{K}}\}$.
+**Setup:** ${\htmlData{tip=15}{\mathcal D}}=\{({\htmlData{tip=82}{\mathbf x_i}},{\htmlData{tip=83}{\mathbf y_i}})\}_{{\htmlData{tip=80}{i}}=1}^{\htmlData{tip=16}{{N}}}\overset{\text{i.i.d.}}{\sim}{\htmlData{tip=14}{\mathbb P_{\mathbf X,\mathbf Y}}}$, with ${\htmlData{tip=9}{\mathcal X}}={\htmlData{tip=93}{\mathbb R}}^{\htmlData{tip=11}{d}}$ and ${\htmlData{tip=10}{\mathcal Y}}={\htmlData{tip=93}{\mathbb R}}^{\htmlData{tip=52}{m}}$ or $\{1,\ldots,{\htmlData{tip=50}{K}}\}$.
 
 **Goal:** a **hypothesis** ${\htmlData{tip=28}{h}}:{\htmlData{tip=9}{\mathcal X}}\to{\htmlData{tip=10}{\mathcal Y}}$ from a **hypothesis class** ${\htmlData{tip=29}{\mathcal H}}$, a set of candidate functions (at most, all of them).
 
 ### Loss Function
 
-A **loss** ${\htmlData{tip=30}{\mathcal L}}:{\htmlData{tip=10}{\mathcal Y}}\times{\htmlData{tip=10}{\mathcal Y}}\to{\htmlData{tip=74}{\mathbb R}}^+$ is the penalty ${\htmlData{tip=30}{\mathcal L}}\big({\htmlData{tip=28}{h}}({\htmlData{tip=3}{\mathbf x}}),{\htmlData{tip=6}{\mathbf y}}\big)$ for predicting ${\htmlData{tip=28}{h}}({\htmlData{tip=3}{\mathbf x}})$ when the truth is ${\htmlData{tip=6}{\mathbf y}}$:
+A **loss** ${\htmlData{tip=30}{\mathcal L}}:{\htmlData{tip=10}{\mathcal Y}}\times{\htmlData{tip=10}{\mathcal Y}}\to{\htmlData{tip=93}{\mathbb R}}^+$ is the penalty ${\htmlData{tip=30}{\mathcal L}}\big({\htmlData{tip=28}{h}}({\htmlData{tip=3}{\mathbf x}}),{\htmlData{tip=6}{\mathbf y}}\big)$ for predicting ${\htmlData{tip=28}{h}}({\htmlData{tip=3}{\mathbf x}})$ when the truth is ${\htmlData{tip=6}{\mathbf y}}$:
 
 - **Squared error** (regression): ${\htmlData{tip=30}{\mathcal L}}\big({\htmlData{tip=28}{h}}({\htmlData{tip=3}{\mathbf x}}),{\htmlData{tip=6}{\mathbf y}}\big)=\Vert {\htmlData{tip=28}{h}}({\htmlData{tip=3}{\mathbf x}})-{\htmlData{tip=6}{\mathbf y}}\Vert^2$.
 - **Zero-one** (classification): $0$ if ${\htmlData{tip=28}{h}}({\htmlData{tip=3}{\mathbf x}})={\htmlData{tip=7}{y}}$, $1$ otherwise.
@@ -246,7 +246,7 @@ The **risk** is the expected loss on a fresh datapoint, and the best predictor m
 
 $$
 \boxed{
-{\htmlData{tip=31}{R}}({\htmlData{tip=28}{h}})=\underset{({\htmlData{tip=2}{\mathbf X}},{\htmlData{tip=4}{\mathbf Y}})\sim{\htmlData{tip=14}{\mathbb P_{\mathbf X,\mathbf Y}}}}{{\htmlData{tip=75}{\mathbb E}}}\Big[{\htmlData{tip=30}{\mathcal L}}\big({\htmlData{tip=28}{h}}({\htmlData{tip=2}{\mathbf X}}),{\htmlData{tip=4}{\mathbf Y}}\big)\Big],
+{\htmlData{tip=31}{R}}({\htmlData{tip=28}{h}})=\underset{({\htmlData{tip=2}{\mathbf X}},{\htmlData{tip=4}{\mathbf Y}})\sim{\htmlData{tip=14}{\mathbb P_{\mathbf X,\mathbf Y}}}}{{\htmlData{tip=94}{\mathbb E}}}\Big[{\htmlData{tip=30}{\mathcal L}}\big({\htmlData{tip=28}{h}}({\htmlData{tip=2}{\mathbf X}}),{\htmlData{tip=4}{\mathbf Y}}\big)\Big],
 \qquad
 {\htmlData{tip=33}{h^*}}=\underset{{\htmlData{tip=28}{h}}\in{\htmlData{tip=29}{\mathcal H}}}{\operatorname{argmin}}\ {\htmlData{tip=31}{R}}({\htmlData{tip=28}{h}})
 }
@@ -257,7 +257,7 @@ $$
 Same obstacle as with ${\htmlData{tip=23}{\theta^*}}$: ${\htmlData{tip=31}{R}}({\htmlData{tip=28}{h}})$ needs the unknown distribution. Same fix: average over the data. This is **empirical risk minimisation (<abbr data-full="empirical risk minimisation">ERM</abbr>)**:
 
 $$
-{\htmlData{tip=32}{\hat R}}({\htmlData{tip=28}{h}})=\frac1{\htmlData{tip=16}{N}}\sum_{{\htmlData{tip=61}{i}}=1}^{\htmlData{tip=16}{{N}}}{\htmlData{tip=30}{\mathcal L}}\big({\htmlData{tip=28}{h}}({\htmlData{tip=63}{\mathbf x_i}}),{\htmlData{tip=64}{\mathbf y_i}}\big),
+{\htmlData{tip=32}{\hat R}}({\htmlData{tip=28}{h}})=\frac1{\htmlData{tip=16}{N}}\sum_{{\htmlData{tip=80}{i}}=1}^{\htmlData{tip=16}{{N}}}{\htmlData{tip=30}{\mathcal L}}\big({\htmlData{tip=28}{h}}({\htmlData{tip=82}{\mathbf x_i}}),{\htmlData{tip=83}{\mathbf y_i}}\big),
 \qquad
 \boxed{
 {\htmlData{tip=34}{\hat h}}=\underset{{\htmlData{tip=28}{h}}\in{\htmlData{tip=29}{\mathcal H}}}{\operatorname{argmin}}\ {\htmlData{tip=32}{\hat R}}({\htmlData{tip=28}{h}})
@@ -271,10 +271,10 @@ $$
 
 ### ERM for Regression
 
-Restrict ${\htmlData{tip=29}{\mathcal H}}$ to a parametric family, e.g. ${\htmlData{tip=27}{h_\theta}}({\htmlData{tip=3}{\mathbf x}})={\htmlData{tip=17}{\theta}}^{\htmlData{tip=70}{T}}{\htmlData{tip=3}{\mathbf x}}$. With squared error the empirical risk is the **mean squared error**,
+Restrict ${\htmlData{tip=29}{\mathcal H}}$ to a parametric family, e.g. ${\htmlData{tip=27}{h_\theta}}({\htmlData{tip=3}{\mathbf x}})={\htmlData{tip=17}{\theta}}^{\htmlData{tip=89}{T}}{\htmlData{tip=3}{\mathbf x}}$. With squared error the empirical risk is the **mean squared error**,
 
 $$
-{\htmlData{tip=35}{\hat\theta_{\text{ERM}}}}=\underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmin}}\ \frac1{\htmlData{tip=16}{N}}\sum_{{\htmlData{tip=61}{i}}=1}^{\htmlData{tip=16}{{N}}}\big({\htmlData{tip=27}{h_\theta}}({\htmlData{tip=63}{\mathbf x_i}})-{\htmlData{tip=65}{y_i}}\big)^2
+{\htmlData{tip=35}{\hat\theta_{\text{ERM}}}}=\underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmin}}\ \frac1{\htmlData{tip=16}{N}}\sum_{{\htmlData{tip=80}{i}}=1}^{\htmlData{tip=16}{{N}}}\big({\htmlData{tip=27}{h_\theta}}({\htmlData{tip=82}{\mathbf x_i}})-{\htmlData{tip=84}{y_i}}\big)^2
 $$
 
 which is the least-squares objective of regression via <abbr data-full="maximum likelihood estimation">MLE</abbr>:
@@ -296,7 +296,7 @@ The log loss makes this match general.
 **Step 1: empirical risk.** With ${\htmlData{tip=30}{\mathcal L}}=-\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=7}{y}}\mid{\htmlData{tip=3}{\mathbf x}})$,
 
 $$
-{\htmlData{tip=32}{\hat R}}({\htmlData{tip=18}{p_\theta}})=-\frac1{\htmlData{tip=16}{N}}\sum_{{\htmlData{tip=61}{i}}=1}^{\htmlData{tip=16}{{N}}}\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=65}{y_i}}\mid{\htmlData{tip=63}{\mathbf x_i}})
+{\htmlData{tip=32}{\hat R}}({\htmlData{tip=18}{p_\theta}})=-\frac1{\htmlData{tip=16}{N}}\sum_{{\htmlData{tip=80}{i}}=1}^{\htmlData{tip=16}{{N}}}\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=84}{y_i}}\mid{\htmlData{tip=82}{\mathbf x_i}})
 $$
 
 the negative average log-likelihood. So **<abbr data-full="empirical risk minimisation">ERM</abbr> with log loss is <abbr data-full="maximum likelihood estimation">MLE</abbr>**.
@@ -304,14 +304,14 @@ the negative average log-likelihood. So **<abbr data-full="empirical risk minimi
 **Step 2: risk.** Average over ${\htmlData{tip=5}{Y}}$ at each ${\htmlData{tip=3}{\mathbf x}}$ first, then over ${\htmlData{tip=2}{\mathbf X}}$. The inner average is a cross-entropy between the true conditional and the model's:
 
 $$
-{\htmlData{tip=31}{R}}({\htmlData{tip=18}{p_\theta}})=\underset{{\htmlData{tip=2}{\mathbf X}}}{{\htmlData{tip=75}{\mathbb E}}}\Big[{\htmlData{tip=21}{H}}\big({\htmlData{tip=13}{p}}_{{\htmlData{tip=5}{Y}}\mid{\htmlData{tip=2}{\mathbf X}}},\ {\htmlData{tip=18}{p_\theta}}(\cdot\mid{\htmlData{tip=2}{\mathbf X}})\big)\Big]
+{\htmlData{tip=31}{R}}({\htmlData{tip=18}{p_\theta}})=\underset{{\htmlData{tip=2}{\mathbf X}}}{{\htmlData{tip=94}{\mathbb E}}}\Big[{\htmlData{tip=21}{H}}\big({\htmlData{tip=13}{p}}_{{\htmlData{tip=5}{Y}}\mid{\htmlData{tip=2}{\mathbf X}}},\ {\htmlData{tip=18}{p_\theta}}(\cdot\mid{\htmlData{tip=2}{\mathbf X}})\big)\Big]
 $$
 
 **Step 3: cross-entropy = <abbr data-full="Kullback–Leibler">KL</abbr> + entropy.** The entropy of the truth has no ${\htmlData{tip=17}{\theta}}$, so as in Step 2 of <abbr data-full="maximum likelihood estimation">MLE</abbr> it drops out:
 
 $$
 \boxed{
-\underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmin}}\ {\htmlData{tip=31}{R}}({\htmlData{tip=18}{p_\theta}})=\underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmin}}\ \underset{{\htmlData{tip=2}{\mathbf X}}}{{\htmlData{tip=75}{\mathbb E}}}\Big[{\htmlData{tip=22}{D_{KL}}}\big({\htmlData{tip=13}{p}}_{{\htmlData{tip=5}{Y}}\mid{\htmlData{tip=2}{\mathbf X}}}\,\Vert\,{\htmlData{tip=18}{p_\theta}}(\cdot\mid{\htmlData{tip=2}{\mathbf X}})\big)\Big]
+\underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmin}}\ {\htmlData{tip=31}{R}}({\htmlData{tip=18}{p_\theta}})=\underset{{\htmlData{tip=17}{\theta}}}{\operatorname{argmin}}\ \underset{{\htmlData{tip=2}{\mathbf X}}}{{\htmlData{tip=94}{\mathbb E}}}\Big[{\htmlData{tip=22}{D_{KL}}}\big({\htmlData{tip=13}{p}}_{{\htmlData{tip=5}{Y}}\mid{\htmlData{tip=2}{\mathbf X}}}\,\Vert\,{\htmlData{tip=18}{p_\theta}}(\cdot\mid{\htmlData{tip=2}{\mathbf X}})\big)\Big]
 }
 $$
 
@@ -321,57 +321,57 @@ Risk minimisation with log loss is divergence minimisation, and its sample versi
 
 ## The Bayes Classifier
 
-<abbr data-full="empirical risk minimisation">ERM</abbr> works without the distribution. A separate question: if ${\htmlData{tip=76}{\mathbb P}}_{{\htmlData{tip=2}{\mathbf X}},{\htmlData{tip=5}{Y}}}$ were known, which ${\htmlData{tip=28}{h}}$ would have the smallest true risk? Take two classes, ${\htmlData{tip=7}{y}}\in\{0,1\}$, and the zero-one loss. Write ${\htmlData{tip=36}{P_k}}={\htmlData{tip=76}{\mathbb P}}({\htmlData{tip=5}{Y}}={\htmlData{tip=51}{k}})$ for the prior of class ${\htmlData{tip=51}{k}}$ and ${\htmlData{tip=37}{g_k}}({\htmlData{tip=3}{\mathbf x}})={\htmlData{tip=36}{P_k}}\,{\htmlData{tip=13}{p}}_{{\htmlData{tip=2}{\mathbf X}}\mid {\htmlData{tip=5}{Y}}={\htmlData{tip=51}{k}}}({\htmlData{tip=3}{\mathbf x}})$ (${\htmlData{tip=37}{g_k}}$ is a weighted density, not a transformation). Consider
+<abbr data-full="empirical risk minimisation">ERM</abbr> works without the distribution. A separate question: if ${\htmlData{tip=95}{\mathbb P}}_{{\htmlData{tip=2}{\mathbf X}},{\htmlData{tip=5}{Y}}}$ were known, which ${\htmlData{tip=28}{h}}$ would have the smallest true risk? Take two classes, ${\htmlData{tip=7}{y}}\in\{0,1\}$, and the zero-one loss. Write ${\htmlData{tip=36}{P_k}}={\htmlData{tip=95}{\mathbb P}}({\htmlData{tip=5}{Y}}={\htmlData{tip=51}{k}})$ for the prior of class ${\htmlData{tip=51}{k}}$ and ${\htmlData{tip=37}{g_k}}({\htmlData{tip=3}{\mathbf x}})={\htmlData{tip=36}{P_k}}\,{\htmlData{tip=13}{p}}_{{\htmlData{tip=2}{\mathbf X}}\mid {\htmlData{tip=5}{Y}}={\htmlData{tip=51}{k}}}({\htmlData{tip=3}{\mathbf x}})$ (${\htmlData{tip=37}{g_k}}$ is a weighted density, not a transformation). Consider
 
 $$
 \boxed{
 {\htmlData{tip=38}{h_B}}({\htmlData{tip=3}{\mathbf x}})=
 \begin{cases}
-0 & \text{if } {\htmlData{tip=76}{\mathbb P}}({\htmlData{tip=5}{Y}}=0\mid{\htmlData{tip=3}{\mathbf x}})>{\htmlData{tip=76}{\mathbb P}}({\htmlData{tip=5}{Y}}=1\mid{\htmlData{tip=3}{\mathbf x}})\\
+0 & \text{if } {\htmlData{tip=95}{\mathbb P}}({\htmlData{tip=5}{Y}}=0\mid{\htmlData{tip=3}{\mathbf x}})>{\htmlData{tip=95}{\mathbb P}}({\htmlData{tip=5}{Y}}=1\mid{\htmlData{tip=3}{\mathbf x}})\\
 1 & \text{otherwise}
 \end{cases}
 }
 $$
 
-the **Bayes classifier**: pick the more probable class. By Bayes' rule, ${\htmlData{tip=76}{\mathbb P}}({\htmlData{tip=5}{Y}}={\htmlData{tip=51}{k}}\mid{\htmlData{tip=3}{\mathbf x}})={\htmlData{tip=37}{g_k}}({\htmlData{tip=3}{\mathbf x}})/{\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})$, and the denominator is shared, so ${\htmlData{tip=38}{h_B}}$ says 1 exactly when ${\htmlData{tip=37}{g_1}}({\htmlData{tip=3}{\mathbf x}})\geq {\htmlData{tip=37}{g_0}}({\htmlData{tip=3}{\mathbf x}})$.
+the **Bayes classifier**: pick the more probable class. By Bayes' rule, ${\htmlData{tip=95}{\mathbb P}}({\htmlData{tip=5}{Y}}={\htmlData{tip=51}{k}}\mid{\htmlData{tip=3}{\mathbf x}})={\htmlData{tip=37}{g_k}}({\htmlData{tip=3}{\mathbf x}})/{\htmlData{tip=13}{p_{\mathbf X}}}({\htmlData{tip=3}{\mathbf x}})$, and the denominator is shared, so ${\htmlData{tip=38}{h_B}}$ says 1 exactly when ${\htmlData{tip=37}{g_1}}({\htmlData{tip=3}{\mathbf x}})\geq {\htmlData{tip=37}{g_0}}({\htmlData{tip=3}{\mathbf x}})$.
 
 **Claim:** ${\htmlData{tip=31}{R}}({\htmlData{tip=38}{h_B}})\leq {\htmlData{tip=31}{R}}({\htmlData{tip=28}{h}})$ for every ${\htmlData{tip=28}{h}}\in{\htmlData{tip=29}{\mathcal H}}$.
 
 > [!proof]- Proof via decision regions (6 steps)
-> **Step 1: decision regions.** ${\htmlData{tip=39}{S_k(h)}}=\{{\htmlData{tip=3}{\mathbf x}}\in{\htmlData{tip=74}{\mathbb R}}^{\htmlData{tip=11}{d}}:{\htmlData{tip=28}{h}}({\htmlData{tip=3}{\mathbf x}})={\htmlData{tip=51}{k}}\}$, the points ${\htmlData{tip=28}{h}}$ labels ${\htmlData{tip=51}{k}}$. Every ${\htmlData{tip=3}{\mathbf x}}$ gets one label, so ${\htmlData{tip=39}{S_0}}({\htmlData{tip=28}{h}})\cap {\htmlData{tip=39}{S_1}}({\htmlData{tip=28}{h}})=\varnothing$ and ${\htmlData{tip=39}{S_0}}({\htmlData{tip=28}{h}})\cup {\htmlData{tip=39}{S_1}}({\htmlData{tip=28}{h}})={\htmlData{tip=74}{\mathbb R}}^{\htmlData{tip=11}{d}}$. These are regions of the whole space, because the true risk averages over every ${\htmlData{tip=3}{\mathbf x}}$.
+> **Step 1: decision regions.** ${\htmlData{tip=39}{S_k(h)}}=\{{\htmlData{tip=3}{\mathbf x}}\in{\htmlData{tip=93}{\mathbb R}}^{\htmlData{tip=11}{d}}:{\htmlData{tip=28}{h}}({\htmlData{tip=3}{\mathbf x}})={\htmlData{tip=51}{k}}\}$, the points ${\htmlData{tip=28}{h}}$ labels ${\htmlData{tip=51}{k}}$. Every ${\htmlData{tip=3}{\mathbf x}}$ gets one label, so ${\htmlData{tip=39}{S_0}}({\htmlData{tip=28}{h}})\cap {\htmlData{tip=39}{S_1}}({\htmlData{tip=28}{h}})=\varnothing$ and ${\htmlData{tip=39}{S_0}}({\htmlData{tip=28}{h}})\cup {\htmlData{tip=39}{S_1}}({\htmlData{tip=28}{h}})={\htmlData{tip=93}{\mathbb R}}^{\htmlData{tip=11}{d}}$. These are regions of the whole space, because the true risk averages over every ${\htmlData{tip=3}{\mathbf x}}$.
 >
 > **Step 2: risk is a probability.** The zero-one loss is the indicator $\mathbf 1\{{\htmlData{tip=28}{h}}({\htmlData{tip=2}{\mathbf X}})\neq {\htmlData{tip=5}{Y}}\}$, a Bernoulli variable, and the expectation of an indicator is the probability of its event:
 >
 > $$
-> {\htmlData{tip=31}{R}}({\htmlData{tip=28}{h}})={\htmlData{tip=76}{\mathbb P}}\big({\htmlData{tip=28}{h}}({\htmlData{tip=2}{\mathbf X}})\neq {\htmlData{tip=5}{Y}}\big)={\htmlData{tip=76}{\mathbb P}}\big({\htmlData{tip=2}{\mathbf X}}\in {\htmlData{tip=39}{S_1}}({\htmlData{tip=28}{h}}),\,{\htmlData{tip=5}{Y}}=0\big)+{\htmlData{tip=76}{\mathbb P}}\big({\htmlData{tip=2}{\mathbf X}}\in {\htmlData{tip=39}{S_0}}({\htmlData{tip=28}{h}}),\,{\htmlData{tip=5}{Y}}=1\big)
+> {\htmlData{tip=31}{R}}({\htmlData{tip=28}{h}})={\htmlData{tip=95}{\mathbb P}}\big({\htmlData{tip=28}{h}}({\htmlData{tip=2}{\mathbf X}})\neq {\htmlData{tip=5}{Y}}\big)={\htmlData{tip=95}{\mathbb P}}\big({\htmlData{tip=2}{\mathbf X}}\in {\htmlData{tip=39}{S_1}}({\htmlData{tip=28}{h}}),\,{\htmlData{tip=5}{Y}}=0\big)+{\htmlData{tip=95}{\mathbb P}}\big({\htmlData{tip=2}{\mathbf X}}\in {\htmlData{tip=39}{S_0}}({\htmlData{tip=28}{h}}),\,{\htmlData{tip=5}{Y}}=1\big)
 > $$
 >
-> **Step 3: condition on the label.** ${\htmlData{tip=76}{\mathbb P}}({\htmlData{tip=54}{A}},\,{\htmlData{tip=5}{Y}}={\htmlData{tip=51}{k}})={\htmlData{tip=76}{\mathbb P}}({\htmlData{tip=5}{Y}}={\htmlData{tip=51}{k}})\,{\htmlData{tip=76}{\mathbb P}}({\htmlData{tip=54}{A}}\mid {\htmlData{tip=5}{Y}}={\htmlData{tip=51}{k}})$, and a conditional probability is an integral of the class-conditional density:
+> **Step 3: condition on the label.** ${\htmlData{tip=95}{\mathbb P}}({\htmlData{tip=54}{A}},\,{\htmlData{tip=5}{Y}}={\htmlData{tip=51}{k}})={\htmlData{tip=95}{\mathbb P}}({\htmlData{tip=5}{Y}}={\htmlData{tip=51}{k}})\,{\htmlData{tip=95}{\mathbb P}}({\htmlData{tip=54}{A}}\mid {\htmlData{tip=5}{Y}}={\htmlData{tip=51}{k}})$, and a conditional probability is an integral of the class-conditional density:
 >
 > $$
-> {\htmlData{tip=31}{R}}({\htmlData{tip=28}{h}})={\htmlData{tip=36}{P_0}}\int_{{\htmlData{tip=39}{S_1}}({\htmlData{tip=28}{h}})}{\htmlData{tip=13}{p}}_{{\htmlData{tip=2}{\mathbf X}}\mid {\htmlData{tip=5}{Y}}=0}({\htmlData{tip=3}{\mathbf x}})\,{\htmlData{tip=71}{d}}{\htmlData{tip=3}{\mathbf x}}+{\htmlData{tip=36}{P_1}}\int_{{\htmlData{tip=39}{S_0}}({\htmlData{tip=28}{h}})}{\htmlData{tip=13}{p}}_{{\htmlData{tip=2}{\mathbf X}}\mid {\htmlData{tip=5}{Y}}=1}({\htmlData{tip=3}{\mathbf x}})\,{\htmlData{tip=71}{d}}{\htmlData{tip=3}{\mathbf x}}=\int_{{\htmlData{tip=39}{S_1}}({\htmlData{tip=28}{h}})}{\htmlData{tip=37}{g_0}}\,{\htmlData{tip=71}{d}}{\htmlData{tip=3}{\mathbf x}}+\int_{{\htmlData{tip=39}{S_0}}({\htmlData{tip=28}{h}})}{\htmlData{tip=37}{g_1}}\,{\htmlData{tip=71}{d}}{\htmlData{tip=3}{\mathbf x}}
+> {\htmlData{tip=31}{R}}({\htmlData{tip=28}{h}})={\htmlData{tip=36}{P_0}}\int_{{\htmlData{tip=39}{S_1}}({\htmlData{tip=28}{h}})}{\htmlData{tip=13}{p}}_{{\htmlData{tip=2}{\mathbf X}}\mid {\htmlData{tip=5}{Y}}=0}({\htmlData{tip=3}{\mathbf x}})\,{\htmlData{tip=90}{d}}{\htmlData{tip=3}{\mathbf x}}+{\htmlData{tip=36}{P_1}}\int_{{\htmlData{tip=39}{S_0}}({\htmlData{tip=28}{h}})}{\htmlData{tip=13}{p}}_{{\htmlData{tip=2}{\mathbf X}}\mid {\htmlData{tip=5}{Y}}=1}({\htmlData{tip=3}{\mathbf x}})\,{\htmlData{tip=90}{d}}{\htmlData{tip=3}{\mathbf x}}=\int_{{\htmlData{tip=39}{S_1}}({\htmlData{tip=28}{h}})}{\htmlData{tip=37}{g_0}}\,{\htmlData{tip=90}{d}}{\htmlData{tip=3}{\mathbf x}}+\int_{{\htmlData{tip=39}{S_0}}({\htmlData{tip=28}{h}})}{\htmlData{tip=37}{g_1}}\,{\htmlData{tip=90}{d}}{\htmlData{tip=3}{\mathbf x}}
 > $$
 >
-> **Step 4: one integrand per point.** The regions partition ${\htmlData{tip=74}{\mathbb R}}^{\htmlData{tip=11}{d}}$, so each ${\htmlData{tip=3}{\mathbf x}}$ is in exactly one integral: labelled 1 it costs ${\htmlData{tip=37}{g_0}}({\htmlData{tip=3}{\mathbf x}})$, labelled 0 it costs ${\htmlData{tip=37}{g_1}}({\htmlData{tip=3}{\mathbf x}})$. Either way the cost is at least $\min\big({\htmlData{tip=37}{g_0}}({\htmlData{tip=3}{\mathbf x}}),{\htmlData{tip=37}{g_1}}({\htmlData{tip=3}{\mathbf x}})\big)$.
+> **Step 4: one integrand per point.** The regions partition ${\htmlData{tip=93}{\mathbb R}}^{\htmlData{tip=11}{d}}$, so each ${\htmlData{tip=3}{\mathbf x}}$ is in exactly one integral: labelled 1 it costs ${\htmlData{tip=37}{g_0}}({\htmlData{tip=3}{\mathbf x}})$, labelled 0 it costs ${\htmlData{tip=37}{g_1}}({\htmlData{tip=3}{\mathbf x}})$. Either way the cost is at least $\min\big({\htmlData{tip=37}{g_0}}({\htmlData{tip=3}{\mathbf x}}),{\htmlData{tip=37}{g_1}}({\htmlData{tip=3}{\mathbf x}})\big)$.
 >
 > **Step 5: ${\htmlData{tip=38}{h_B}}$ always pays the minimum.** ${\htmlData{tip=38}{h_B}}$ says 1 exactly when ${\htmlData{tip=37}{g_1}}\geq {\htmlData{tip=37}{g_0}}$, and then pays ${\htmlData{tip=37}{g_0}}$, the smaller; it says 0 when ${\htmlData{tip=37}{g_0}}>{\htmlData{tip=37}{g_1}}$, and then pays ${\htmlData{tip=37}{g_1}}$.
 >
 > **Step 6: integrate.**
 >
 > $$
-> {\htmlData{tip=31}{R}}({\htmlData{tip=38}{h_B}})=\int_{{\htmlData{tip=74}{\mathbb R}}^{\htmlData{tip=11}{d}}}\min\big({\htmlData{tip=37}{g_0}}({\htmlData{tip=3}{\mathbf x}}),{\htmlData{tip=37}{g_1}}({\htmlData{tip=3}{\mathbf x}})\big)\,{\htmlData{tip=71}{d}}{\htmlData{tip=3}{\mathbf x}}\ \leq\ {\htmlData{tip=31}{R}}({\htmlData{tip=28}{h}})\qquad\forall {\htmlData{tip=28}{h}}\in{\htmlData{tip=29}{\mathcal H}}
+> {\htmlData{tip=31}{R}}({\htmlData{tip=38}{h_B}})=\int_{{\htmlData{tip=93}{\mathbb R}}^{\htmlData{tip=11}{d}}}\min\big({\htmlData{tip=37}{g_0}}({\htmlData{tip=3}{\mathbf x}}),{\htmlData{tip=37}{g_1}}({\htmlData{tip=3}{\mathbf x}})\big)\,{\htmlData{tip=90}{d}}{\htmlData{tip=3}{\mathbf x}}\ \leq\ {\htmlData{tip=31}{R}}({\htmlData{tip=28}{h}})\qquad\forall {\htmlData{tip=28}{h}}\in{\htmlData{tip=29}{\mathcal H}}
 > $$
 >
 > $\blacksquare$
 
-So ${\htmlData{tip=38}{h_B}}$ minimises the probability of misclassification. Its risk, the **Bayes risk** $\int\min({\htmlData{tip=37}{g_0}},{\htmlData{tip=37}{g_1}})\,{\htmlData{tip=71}{d}}{\htmlData{tip=3}{\mathbf x}}$, is a floor no classifier can beat: zero only if the classes never overlap; where they overlap, ${\htmlData{tip=38}{h_B}}$ gives up the smaller mass.
+So ${\htmlData{tip=38}{h_B}}$ minimises the probability of misclassification. Its risk, the **Bayes risk** $\int\min({\htmlData{tip=37}{g_0}},{\htmlData{tip=37}{g_1}})\,{\htmlData{tip=90}{d}}{\htmlData{tip=3}{\mathbf x}}$, is a floor no classifier can beat: zero only if the classes never overlap; where they overlap, ${\htmlData{tip=38}{h_B}}$ gives up the smaller mass.
 
 ### Back to Density Estimation
 
 ${\htmlData{tip=38}{h_B}}$ is built from densities: the priors ${\htmlData{tip=36}{P_k}}$ and the class-conditionals ${\htmlData{tip=13}{p}}_{{\htmlData{tip=2}{\mathbf X}}\mid {\htmlData{tip=5}{Y}}={\htmlData{tip=51}{k}}}$. Each can be estimated by <abbr data-full="maximum likelihood estimation">MLE</abbr>, the priors by class frequencies and each class-conditional by fitting ${\htmlData{tip=13}{p}}_{{\htmlData{tip=17}{\theta_k}}}$ to that class's points. Plugging the estimates in gives a classifier:
 
 $$
-{\htmlData{tip=67}{\hat h_B}}({\htmlData{tip=3}{\mathbf x}})=\underset{{\htmlData{tip=51}{k}}}{\operatorname{argmax}}\ {\htmlData{tip=68}{\hat P_k}}\,{\htmlData{tip=13}{p}}_{{\htmlData{tip=69}{\hat\theta_k}}}({\htmlData{tip=3}{\mathbf x}})
+{\htmlData{tip=86}{\hat h_B}}({\htmlData{tip=3}{\mathbf x}})=\underset{{\htmlData{tip=51}{k}}}{\operatorname{argmax}}\ {\htmlData{tip=87}{\hat P_k}}\,{\htmlData{tip=13}{p}}_{{\htmlData{tip=88}{\hat\theta_k}}}({\htmlData{tip=3}{\mathbf x}})
 $$
 
 The best risk minimiser is made of divergence minimisers, and it is only as good as the density estimates. A single Gaussian per class is often not good enough.
@@ -387,81 +387,168 @@ Real data are often multi-modal, with several peaks. A single Gaussian fitted by
 
 $$
 \boxed{
-{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})=\sum_{{\htmlData{tip=62}{j}}=1}^{\htmlData{tip=40}{{M}}}{\htmlData{tip=41}{\alpha_j}}\,{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=3}{\mathbf x}};{\htmlData{tip=42}{\boldsymbol\mu_j}},{\htmlData{tip=43}{\Sigma_j}}),
+{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})=\sum_{{\htmlData{tip=81}{j}}=1}^{\htmlData{tip=40}{{M}}}{\htmlData{tip=41}{\alpha_j}}\,{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=3}{\mathbf x}};{\htmlData{tip=42}{\boldsymbol\mu_j}},{\htmlData{tip=43}{\Sigma_j}}),
 \qquad
-{\htmlData{tip=41}{\alpha_j}}\geq0,\ \ \sum_{\htmlData{tip=62}{j}}{\htmlData{tip=41}{\alpha_j}}=1
+{\htmlData{tip=41}{\alpha_j}}\geq0,\ \ \sum_{\htmlData{tip=81}{j}}{\htmlData{tip=41}{\alpha_j}}=1
 }
 $$
 
-Here ${\htmlData{tip=40}{M}}$ is the number of components (not a moment generating function) and ${\htmlData{tip=41}{\alpha_j}}$ the **mixing weights** (not the gamma shape parameter). With enough components a <abbr data-full="Gaussian mixture model">GMM</abbr> can approximate any continuous density.
+Here ${\htmlData{tip=40}{M}}$ is the number of components (not a moment generating function) and ${\htmlData{tip=41}{\alpha_j}}$ the **mixing weights** (not the gamma shape parameter). The constraints on ${\htmlData{tip=41}{\alpha_j}}$ make ${\htmlData{tip=18}{p_\theta}}$ integrate to 1. With enough components a <abbr data-full="Gaussian mixture model">GMM</abbr> can approximate any continuous density.
+
+> **<abbr data-full="Gaussian mixture models">GMMs</abbr> are universal density approximators, and the Bayes classifier is optimal. Why not stop here?**
+> The **curse of dimensionality**: in high dimensions the number of components, and of samples needed to fit them, grows exponentially with ${\htmlData{tip=11}{d}}$. See [[Curse of Dimensionality]].
 
 ### Why the MLE Is Hard
 
-The log-likelihood $\sum_{\htmlData{tip=61}{i}}\log\sum_{\htmlData{tip=62}{j}}{\htmlData{tip=41}{\alpha_j}}\,{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=63}{\mathbf x_i}};{\htmlData{tip=42}{\boldsymbol\mu_j}},{\htmlData{tip=43}{\Sigma_j}})$ has a log of a sum, so the log no longer cancels the exponentials as it did for one Gaussian. Setting the gradient to zero writes each mean ${\htmlData{tip=42}{\boldsymbol\mu_j}}$ as an average of the data weighted by **responsibilities** ${\htmlData{tip=47}{\gamma_{ij}}}$, how much component ${\htmlData{tip=62}{j}}$ explains point ${\htmlData{tip=61}{i}}$ (${\htmlData{tip=47}{\gamma}}$ here is not a skewness). But the ${\htmlData{tip=47}{\gamma_{ij}}}$ depend on all the parameters, so the equation is circular. If we knew which component produced each point, the problem would split into ${\htmlData{tip=40}{M}}$ separate Gaussian fits.
+The log-likelihood
+
+$$
+{\htmlData{tip=26}{\ell}}({\htmlData{tip=17}{\theta}})=\sum_{{\htmlData{tip=80}{i}}=1}^{\htmlData{tip=16}{{N}}}\log\sum_{{\htmlData{tip=81}{j}}=1}^{\htmlData{tip=40}{{M}}}{\htmlData{tip=41}{\alpha_j}}\,{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=82}{\mathbf x_i}};{\htmlData{tip=42}{\boldsymbol\mu_j}},{\htmlData{tip=43}{\Sigma_j}})
+$$
+
+has a **log of a sum**, so the log no longer cancels the exponentials as it did for one Gaussian. Setting the gradient in ${\htmlData{tip=42}{\boldsymbol\mu_j}}$ to zero gives
+
+$$
+{\htmlData{tip=42}{\boldsymbol\mu_j}}=\frac{\sum_{\htmlData{tip=80}{i}}{\htmlData{tip=47}{\gamma_{ij}}}\,{\htmlData{tip=82}{\mathbf x_i}}}{\sum_{\htmlData{tip=80}{i}}{\htmlData{tip=47}{\gamma_{ij}}}},
+\qquad
+{\htmlData{tip=47}{\gamma_{ij}}}=\frac{{\htmlData{tip=41}{\alpha_j}}\,{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=82}{\mathbf x_i}};{\htmlData{tip=42}{\boldsymbol\mu_j}},{\htmlData{tip=43}{\Sigma_j}})}{\sum_{{\htmlData{tip=66}{l}}=1}^{\htmlData{tip=40}{{M}}}{\htmlData{tip=67}{\alpha_l}}\,{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=82}{\mathbf x_i}};{\htmlData{tip=68}{\boldsymbol\mu_l}},{\htmlData{tip=69}{\Sigma_l}})}
+$$
+
+a mean of the data weighted by **responsibilities** ${\htmlData{tip=47}{\gamma_{ij}}}$, how much component ${\htmlData{tip=81}{j}}$ explains point ${\htmlData{tip=80}{i}}$ (${\htmlData{tip=47}{\gamma}}$ here is not a skewness). But the ${\htmlData{tip=47}{\gamma_{ij}}}$ depend on all the parameters, so the equation is circular. If we knew which component produced each point, the problem would split into ${\htmlData{tip=40}{M}}$ separate Gaussian fits.
 
 ### Latent Variables
 
-So make the component an unobserved (**latent**) variable ${\htmlData{tip=45}{z}}$, with ${\htmlData{tip=76}{\mathbb P}}({\htmlData{tip=45}{z}}={\htmlData{tip=62}{j}})={\htmlData{tip=41}{\alpha_j}}$ and ${\htmlData{tip=3}{\mathbf x}}\mid {\htmlData{tip=45}{z}}={\htmlData{tip=62}{j}}\sim{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=42}{\boldsymbol\mu_j}},{\htmlData{tip=43}{\Sigma_j}})$. Summing ${\htmlData{tip=45}{z}}$ out gives back the <abbr data-full="Gaussian mixture model">GMM</abbr>, and the responsibilities are the posterior of ${\htmlData{tip=45}{z}}$ by Bayes' rule:
+**Idea:** give the missing information a name. A **latent** (hidden) variable is a random variable that is part of the model but never observed. For every datapoint ${\htmlData{tip=82}{\mathbf x_i}}$ the model adds an unobserved ${\htmlData{tip=85}{\mathbf z_i}}$, discrete (which group) or continuous (a lower-dimensional summary), and dependent on ${\htmlData{tip=82}{\mathbf x_i}}$, or it would say nothing about it.
 
-$$
-{\htmlData{tip=47}{\gamma_{ij}}}={\htmlData{tip=76}{\mathbb P}}({\htmlData{tip=45}{z_i}}={\htmlData{tip=62}{j}}\mid{\htmlData{tip=63}{\mathbf x_i}})=\frac{{\htmlData{tip=41}{\alpha_j}}\,{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=63}{\mathbf x_i}};{\htmlData{tip=42}{\boldsymbol\mu_j}},{\htmlData{tip=43}{\Sigma_j}})}{\sum_{\htmlData{tip=78}{l}}{\htmlData{tip=41}{\alpha_l}}\,{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=63}{\mathbf x_i}};{\htmlData{tip=42}{\boldsymbol\mu_l}},{\htmlData{tip=43}{\Sigma_l}})}
-$$
-
-### Evidence Lower Bound
-
-A log of a sum is hard; a sum of logs is easy. Multiply each term by $\frac{{\htmlData{tip=46}{q}}({\htmlData{tip=44}{\mathbf z}})}{{\htmlData{tip=46}{q}}({\htmlData{tip=44}{\mathbf z}})}=1$ for any distribution ${\htmlData{tip=46}{q}}$, so the sum becomes an expectation under ${\htmlData{tip=46}{q}}$, then apply Jensen's inequality ($\log$ is concave):
-
-$$
-\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})=\log{\htmlData{tip=75}{\mathbb E}}_{\htmlData{tip=46}{{q}}}\Big[\frac{{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}},{\htmlData{tip=44}{\mathbf z}})}{{\htmlData{tip=46}{q}}({\htmlData{tip=44}{\mathbf z}})}\Big]
-\ \geq\
-{\htmlData{tip=75}{\mathbb E}}_{\htmlData{tip=46}{q}}\Big[\log\frac{{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}},{\htmlData{tip=44}{\mathbf z}})}{{\htmlData{tip=46}{q}}({\htmlData{tip=44}{\mathbf z}})}\Big]
-\triangleq {\htmlData{tip=49}{F_\theta(q)}}
-$$
-
-This is the **evidence lower bound (<abbr data-full="evidence lower bound">ELBO</abbr>)**. Its gap is a <abbr data-full="Kullback–Leibler">KL</abbr> divergence,
+**The model is the joint**, built in the order a point would be generated: draw ${\htmlData{tip=44}{\mathbf z}}$ from the **prior** ${\htmlData{tip=18}{p_\theta}}({\htmlData{tip=44}{\mathbf z}})$, then ${\htmlData{tip=3}{\mathbf x}}$ from the **conditional** ${\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}}\mid{\htmlData{tip=44}{\mathbf z}})$:
 
 $$
 \boxed{
-\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})-{\htmlData{tip=49}{F_\theta(q)}}={\htmlData{tip=22}{D_{KL}}}\big({\htmlData{tip=46}{q}}({\htmlData{tip=44}{\mathbf z}})\,\Vert\,{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=44}{\mathbf z}}\mid{\htmlData{tip=3}{\mathbf x}})\big)\ \geq0
+{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}},{\htmlData{tip=44}{\mathbf z}})={\htmlData{tip=18}{p_\theta}}({\htmlData{tip=44}{\mathbf z}})\,{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}}\mid{\htmlData{tip=44}{\mathbf z}})
 }
 $$
 
-so the bound is tight exactly when ${\htmlData{tip=46}{q}}$ is the posterior.
+Two more densities follow from it:
+
+1. **Marginal**, or **evidence**: only ${\htmlData{tip=3}{\mathbf x}}$ is observed, so the likelihood needs the density of ${\htmlData{tip=3}{\mathbf x}}$ alone. Sum out ${\htmlData{tip=44}{\mathbf z}}$ (law of total probability; an integral if ${\htmlData{tip=44}{\mathbf z}}$ is continuous):
+
+$$
+{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})=\sum_{{\htmlData{tip=44}{\mathbf z}}}{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}},{\htmlData{tip=44}{\mathbf z}})
+$$
+
+2. **Posterior**: what an observed ${\htmlData{tip=3}{\mathbf x}}$ says about ${\htmlData{tip=44}{\mathbf z}}$. By Bayes' rule, the joint divided by the marginal:
+
+$$
+\boxed{
+{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=44}{\mathbf z}}\mid{\htmlData{tip=3}{\mathbf x}})=\frac{{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=44}{\mathbf z}})\,{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}}\mid{\htmlData{tip=44}{\mathbf z}})}{{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})}
+}
+$$
+
+For a discrete ${\htmlData{tip=44}{\mathbf z}}$ with few values, the denominator is a short sum, so the posterior can be computed.
+
+**Why it helps:** if ${\htmlData{tip=44}{\mathbf z}}$ were observed, $\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}},{\htmlData{tip=44}{\mathbf z}})=\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=44}{\mathbf z}})+\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}}\mid{\htmlData{tip=44}{\mathbf z}})$ would be a **sum of logs**, each simple. Only ${\htmlData{tip=3}{\mathbf x}}$ is observed, so $\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})=\log\sum_{{\htmlData{tip=44}{\mathbf z}}}{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}},{\htmlData{tip=44}{\mathbf z}})$ is a **log of a sum**. The rest of this section turns the second into the first.
+
+**The <abbr data-full="Gaussian mixture model">GMM</abbr> as a latent variable model.** Let ${\htmlData{tip=45}{z}}\in\{1,\ldots,{\htmlData{tip=40}{M}}\}$ be the component that produced the point:
+
+$$
+{\htmlData{tip=45}{z}}\sim\operatorname{Categorical}({\htmlData{tip=41}{\alpha_1}},\ldots,{\htmlData{tip=41}{\alpha_M}}),
+\quad
+{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=45}{z}}={\htmlData{tip=81}{j}})={\htmlData{tip=41}{\alpha_j}};
+\qquad
+{\htmlData{tip=3}{\mathbf x}}\mid {\htmlData{tip=45}{z}}={\htmlData{tip=81}{j}}\ \sim\ {\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=42}{\boldsymbol\mu_j}},{\htmlData{tip=43}{\Sigma_j}})
+$$
+
+$$
+{\htmlData{tip=17}{\theta}}=\{{\htmlData{tip=41}{\alpha_1}},\ldots,{\htmlData{tip=41}{\alpha_M}},\ {\htmlData{tip=42}{\boldsymbol\mu_1}},\ldots,{\htmlData{tip=42}{\boldsymbol\mu_M}},\ {\htmlData{tip=43}{\Sigma_1}},\ldots,{\htmlData{tip=43}{\Sigma_M}}\}
+$$
+
+$$
+0\leq{\htmlData{tip=41}{\alpha_j}}\leq1,\ \ {\htmlData{tip=42}{\boldsymbol\mu_j}}\in{\htmlData{tip=93}{\mathbb R}}^{\htmlData{tip=11}{d}},\ \ {\htmlData{tip=43}{\Sigma_j}}\in{\htmlData{tip=93}{\mathbb R}}^{{\htmlData{tip=11}{d}}\times {\htmlData{tip=11}{d}}}
+$$
+
+To produce a point: roll an ${\htmlData{tip=40}{M}}$-sided die with face probabilities ${\htmlData{tip=41}{\alpha_j}}$, then draw ${\htmlData{tip=3}{\mathbf x}}$ from that face's Gaussian.
+
+1. **Joint:** ${\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}},{\htmlData{tip=45}{z}}={\htmlData{tip=81}{j}})={\htmlData{tip=18}{p_\theta}}({\htmlData{tip=45}{z}}={\htmlData{tip=81}{j}})\,{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}}\mid {\htmlData{tip=45}{z}}={\htmlData{tip=81}{j}})={\htmlData{tip=41}{\alpha_j}}\,{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=3}{\mathbf x}};{\htmlData{tip=42}{\boldsymbol\mu_j}},{\htmlData{tip=43}{\Sigma_j}})$.
+2. **Marginal:** summing the joint over ${\htmlData{tip=81}{j}}$ gives $\sum_{\htmlData{tip=81}{j}}{\htmlData{tip=41}{\alpha_j}}\,{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=3}{\mathbf x}};{\htmlData{tip=42}{\boldsymbol\mu_j}},{\htmlData{tip=43}{\Sigma_j}})$, exactly the <abbr data-full="Gaussian mixture model">GMM</abbr>.
+3. **Posterior:** Bayes' rule, with the marginal as the denominator,
+
+$$
+\boxed{
+{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=45}{z}}={\htmlData{tip=81}{j}}\mid{\htmlData{tip=82}{\mathbf x_i}})=\frac{{\htmlData{tip=41}{\alpha_j}}\,{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=82}{\mathbf x_i}};{\htmlData{tip=42}{\boldsymbol\mu_j}},{\htmlData{tip=43}{\Sigma_j}})}{\sum_{{\htmlData{tip=66}{l}}=1}^{\htmlData{tip=40}{{M}}}{\htmlData{tip=67}{\alpha_l}}\,{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=82}{\mathbf x_i}};{\htmlData{tip=68}{\boldsymbol\mu_l}},{\htmlData{tip=69}{\Sigma_l}})}={\htmlData{tip=47}{\gamma_{ij}}}
+}
+$$
+
+The responsibilities are the posterior of the latent. A sum of ${\htmlData{tip=40}{M}}$ terms, so it is computable.
+
+### Evidence Lower Bound
+
+Work with one datapoint, ${\htmlData{tip=26}{\ell}}({\htmlData{tip=17}{\theta}})=\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}})=\log\sum_{{\htmlData{tip=44}{\mathbf z}}}{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}},{\htmlData{tip=44}{\mathbf z}})$. (For the dataset, sum over ${\htmlData{tip=80}{i}}$.) Multiply each term by $\frac{{\htmlData{tip=46}{q}}({\htmlData{tip=44}{\mathbf z}})}{{\htmlData{tip=46}{q}}({\htmlData{tip=44}{\mathbf z}})}=1$, for any distribution ${\htmlData{tip=46}{q}}$ over ${\htmlData{tip=44}{\mathbf z}}$, so the sum becomes an expectation under ${\htmlData{tip=46}{q}}$. Then apply Jensen's inequality ($\log$ is concave, so $\log{\htmlData{tip=94}{\mathbb E}}\geq{\htmlData{tip=94}{\mathbb E}}\log$):
+
+$$
+\boxed{
+{\htmlData{tip=26}{\ell}}({\htmlData{tip=17}{\theta}})=\log{\htmlData{tip=94}{\mathbb E}}_{{\htmlData{tip=46}{q}}({\htmlData{tip=44}{\mathbf z}})}\Big[\frac{{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}},{\htmlData{tip=44}{\mathbf z}})}{{\htmlData{tip=46}{q}}({\htmlData{tip=44}{\mathbf z}})}\Big]
+\ \geq\
+{\htmlData{tip=94}{\mathbb E}}_{{\htmlData{tip=46}{q}}({\htmlData{tip=44}{\mathbf z}})}\Big[\log\frac{{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}},{\htmlData{tip=44}{\mathbf z}})}{{\htmlData{tip=46}{q}}({\htmlData{tip=44}{\mathbf z}})}\Big]\triangleq {\htmlData{tip=49}{F_\theta(q)}}
+}
+$$
+
+${\htmlData{tip=49}{F_\theta(q)}}$ is computable, because it has "sum of logs" type terms: the log acts on the joint, $\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=44}{\mathbf z}})+\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}}\mid{\htmlData{tip=44}{\mathbf z}})-\log {\htmlData{tip=46}{q}}({\htmlData{tip=44}{\mathbf z}})$. It is a lower bound on the log-likelihood, or evidence: the **evidence lower bound (<abbr data-full="evidence lower bound">ELBO</abbr>)**.
+
+**When is it tight?** The gap is a Kullback–Leibler (<abbr data-full="Kullback–Leibler">KL</abbr>) divergence:
+
+$$
+\boxed{
+{\htmlData{tip=26}{\ell}}({\htmlData{tip=17}{\theta}})-{\htmlData{tip=49}{F_\theta(q)}}={\htmlData{tip=22}{D_{KL}}}\big({\htmlData{tip=46}{q}}({\htmlData{tip=44}{\mathbf z}})\,\Vert\,{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=44}{\mathbf z}}\mid{\htmlData{tip=3}{\mathbf x}})\big)\ \geq0
+}
+$$
+
+It is 0 <abbr data-full="if and only if">iff</abbr> ${\htmlData{tip=46}{q}}$ equals the posterior, ${\htmlData{tip=64}{q^*}}({\htmlData{tip=44}{\mathbf z}})={\htmlData{tip=18}{p_\theta}}({\htmlData{tip=44}{\mathbf z}}\mid{\htmlData{tip=3}{\mathbf x}})$. **So the bound is made tight by computing the posterior.** If it is computable, as for a <abbr data-full="Gaussian mixture model">GMM</abbr>, use it; else, optimise ${\htmlData{tip=46}{q}}({\htmlData{tip=44}{\mathbf z}})$ over a simpler family. For a dataset, each point gets its own ${\htmlData{tip=65}{q_i}}$, its own posterior.
 
 ### Expectation–Maximisation
 
-**Expectation–maximisation (<abbr data-full="expectation–maximisation">EM</abbr>)** climbs the bound by alternating between its two arguments:
-
-1. **E-step:** ${\htmlData{tip=60}{q^t}}({\htmlData{tip=44}{\mathbf z}})={\htmlData{tip=13}{p}}_{{\htmlData{tip=59}{\theta^t}}}({\htmlData{tip=44}{\mathbf z}}\mid{\htmlData{tip=3}{\mathbf x}})$, which closes the gap at ${\htmlData{tip=59}{\theta^t}}$.
-2. **M-step:** ${\htmlData{tip=17}{\theta}}^{{\htmlData{tip=58}{t}}+1}=\operatorname{argmax}_{\htmlData{tip=17}{\theta}}\ {\htmlData{tip=75}{\mathbb E}}_{{\htmlData{tip=60}{q^t}}}\big[\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}},{\htmlData{tip=44}{\mathbf z}})\big]$. The log now acts on the joint, with no sum inside, so this is an ordinary weighted <abbr data-full="maximum likelihood estimation">MLE</abbr>.
-
-The likelihood never decreases: the bound holds for every ${\htmlData{tip=46}{q}}$, the M-step maximises it, and the E-step made it tight.
+**Formulation:** replace the hard problem by one over the bound, with two arguments:
 
 $$
-{\htmlData{tip=26}{\ell}}({\htmlData{tip=17}{\theta}}^{{\htmlData{tip=58}{t}}+1})\ \geq\ {\htmlData{tip=49}{F}}_{{\htmlData{tip=17}{\theta}}^{{\htmlData{tip=58}{t}}+1}}({\htmlData{tip=60}{q^t}})\ \geq\ {\htmlData{tip=49}{F}}_{{\htmlData{tip=59}{\theta^t}}}({\htmlData{tip=60}{q^t}})\ =\ {\htmlData{tip=26}{\ell}}({\htmlData{tip=59}{\theta^t}})
+\underbrace{\max_{\htmlData{tip=17}{{\theta}}}\ {\htmlData{tip=26}{\ell}}({\htmlData{tip=17}{\theta}})}_{\text{original}}
+\qquad\longrightarrow\qquad
+\underbrace{\max_{{\htmlData{tip=17}{\theta}},\,{\htmlData{tip=46}{q}}}\ {\htmlData{tip=49}{F_\theta(q)}}}_{\text{modified}}
 $$
 
-For a <abbr data-full="Gaussian mixture model">GMM</abbr> the E-step computes the ${\htmlData{tip=47}{\gamma_{ij}}}$, and the M-step gives weighted versions of the closed-form estimates above, with ${\htmlData{tip=48}{N_j}}=\sum_{\htmlData{tip=61}{i}}{\htmlData{tip=47}{\gamma_{ij}}}$:
+**Expectation–maximisation (<abbr data-full="expectation–maximisation">EM</abbr>)** maximises over the two arguments in turn. ${\htmlData{tip=46}{q}}$ and ${\htmlData{tip=49}{F_\theta(q)}}$ can be evaluated at different values of ${\htmlData{tip=17}{\theta}}$: compute ${\htmlData{tip=46}{q}}$ as the posterior at the current ${\htmlData{tip=59}{\theta^t}}$ and freeze it, and leave the ${\htmlData{tip=17}{\theta}}$ inside ${\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}},{\htmlData{tip=44}{\mathbf z}})$ free.
+
+**Algorithm:** initialise ${\htmlData{tip=60}{\theta^0}}$. For ${\htmlData{tip=58}{t}}=0,1,2,\ldots$ until convergence:
+
+1. **E-step:** compute the posterior ${\htmlData{tip=63}{q^{t+1}}}({\htmlData{tip=44}{\mathbf z}})={\htmlData{tip=62}{p_{\theta^t}}}({\htmlData{tip=44}{\mathbf z}}\mid{\htmlData{tip=3}{\mathbf x}})$, which makes the bound tight at ${\htmlData{tip=59}{\theta^t}}$, and form ${\htmlData{tip=49}{F_\theta}}({\htmlData{tip=63}{q^{t+1}}})={\htmlData{tip=94}{\mathbb E}}_{{\htmlData{tip=63}{q^{t+1}}}}\Big[\log\frac{{\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}},{\htmlData{tip=44}{\mathbf z}})}{{\htmlData{tip=63}{q^{t+1}}}({\htmlData{tip=44}{\mathbf z}})}\Big]$.
+2. **M-step:** ${\htmlData{tip=61}{\theta^{t+1}}}=\operatorname{argmax}_{\htmlData{tip=17}{\theta}}\ {\htmlData{tip=49}{F_\theta}}({\htmlData{tip=63}{q^{t+1}}})$. The $-\log {\htmlData{tip=63}{q^{t+1}}}$ part has no ${\htmlData{tip=17}{\theta}}$, so this maximises ${\htmlData{tip=94}{\mathbb E}}_{{\htmlData{tip=63}{q^{t+1}}}}\big[\log {\htmlData{tip=18}{p_\theta}}({\htmlData{tip=3}{\mathbf x}},{\htmlData{tip=44}{\mathbf z}})\big]$: the log acts on the joint, with no sum inside.
+
+**Guarantee:** the bound is tight at ${\htmlData{tip=59}{\theta^t}}$, the M-step raises it, and it never exceeds ${\htmlData{tip=26}{\ell}}$, so the likelihood never decreases:
+
+$$
+\boxed{
+{\htmlData{tip=26}{\ell}}({\htmlData{tip=61}{\theta^{t+1}}})\ \geq\ {\htmlData{tip=49}{F}}_{{\htmlData{tip=61}{\theta^{t+1}}}}({\htmlData{tip=63}{q^{t+1}}})\ \geq\ {\htmlData{tip=49}{F}}_{{\htmlData{tip=59}{\theta^t}}}({\htmlData{tip=63}{q^{t+1}}})\ =\ {\htmlData{tip=26}{\ell}}({\htmlData{tip=59}{\theta^t}})
+}
+$$
+
+<abbr data-full="expectation–maximisation">EM</abbr> climbs to a local maximum, which depends on ${\htmlData{tip=60}{\theta^0}}$.
+
+**For a <abbr data-full="Gaussian mixture model">GMM</abbr>**, the E-step computes the responsibilities at the current parameters,
+
+$$
+{\htmlData{tip=70}{\gamma_{ij}^t}}={\htmlData{tip=62}{p_{\theta^t}}}({\htmlData{tip=45}{z}}={\htmlData{tip=81}{j}}\mid{\htmlData{tip=82}{\mathbf x_i}})=\frac{{\htmlData{tip=71}{\alpha_j^t}}\,{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=82}{\mathbf x_i}};{\htmlData{tip=72}{\boldsymbol\mu_j^t}},{\htmlData{tip=73}{\Sigma_j^t}})}{\sum_{{\htmlData{tip=66}{l}}=1}^{\htmlData{tip=40}{{M}}}{\htmlData{tip=74}{\alpha_l^t}}\,{\htmlData{tip=19}{\mathcal N}}({\htmlData{tip=82}{\mathbf x_i}};{\htmlData{tip=75}{\boldsymbol\mu_l^t}},{\htmlData{tip=76}{\Sigma_l^t}})}
+$$
+
+and the M-step has a closed form, with ${\htmlData{tip=48}{N_j}}=\sum_{\htmlData{tip=80}{i}}{\htmlData{tip=70}{\gamma_{ij}^t}}$:
 
 | Parameter   | Update                                                                                                  | Weighted version of  |
 | ----------- | ------------------------------------------------------------------------------------------------------- | -------------------- |
-| Weights     | ${\htmlData{tip=41}{\alpha_j}}={\htmlData{tip=48}{N_j}}/{\htmlData{tip=16}{N}}$                                                                                        | relative frequency   |
-| Means       | ${\htmlData{tip=42}{\boldsymbol\mu_j}}=\frac{1}{{\htmlData{tip=48}{N_j}}}\sum_{\htmlData{tip=61}{i}}{\htmlData{tip=47}{\gamma_{ij}}}{\htmlData{tip=63}{\mathbf x_i}}$                                           | sample mean          |
-| Covariances | ${\htmlData{tip=43}{\Sigma_j}}=\frac{1}{{\htmlData{tip=48}{N_j}}}\sum_{\htmlData{tip=61}{i}}{\htmlData{tip=47}{\gamma_{ij}}}({\htmlData{tip=63}{\mathbf x_i}}-{\htmlData{tip=42}{\boldsymbol\mu_j}})({\htmlData{tip=63}{\mathbf x_i}}-{\htmlData{tip=42}{\boldsymbol\mu_j}})^{\htmlData{tip=70}{T}}$ | sample covariance    |
+| Weights     | ${\htmlData{tip=77}{\alpha_j^{t+1}}}={\htmlData{tip=48}{N_j}}/{\htmlData{tip=16}{N}}$                                                                                        | relative frequency   |
+| Means       | ${\htmlData{tip=78}{\boldsymbol\mu_j^{t+1}}}=\frac{1}{{\htmlData{tip=48}{N_j}}}\sum_{\htmlData{tip=80}{i}}{\htmlData{tip=70}{\gamma_{ij}^t}}{\htmlData{tip=82}{\mathbf x_i}}$                                           | sample mean          |
+| Covariances | ${\htmlData{tip=79}{\Sigma_j^{t+1}}}=\frac{1}{{\htmlData{tip=48}{N_j}}}\sum_{\htmlData{tip=80}{i}}{\htmlData{tip=70}{\gamma_{ij}^t}}({\htmlData{tip=82}{\mathbf x_i}}-{\htmlData{tip=78}{\boldsymbol\mu_j^{t+1}}})({\htmlData{tip=82}{\mathbf x_i}}-{\htmlData{tip=78}{\boldsymbol\mu_j^{t+1}}})^{\htmlData{tip=89}{T}}$ | sample covariance    |
 
-<abbr data-full="expectation–maximisation">EM</abbr> solves the circular equation by going round the circle one step at a time.
+The mean update is the circular equation from [[#Why the MLE Is Hard|Why the MLE Is Hard]], with the responsibilities frozen at ${\htmlData{tip=59}{\theta^t}}$. <abbr data-full="expectation–maximisation">EM</abbr> solves it by going round the circle one step at a time.
 
 > [!info] Expanded in [[Mixture Models and EM]]
-> The mixture gradient, the <abbr data-full="evidence lower bound">ELBO</abbr> and its <abbr data-full="Kullback–Leibler">KL</abbr> gap, why <abbr data-full="expectation–maximisation">EM</abbr> never lowers the likelihood, and each <abbr data-full="Gaussian mixture model">GMM</abbr> update derived.
-
----
-
-## The Curse of Dimensionality
-
-Mixtures handle several peaks, but in high dimensions the number of components, parameters and samples needed grows exponentially with ${\htmlData{tip=11}{d}}$.
-
-> [!info] Expanded in [[Curse of Dimensionality]]
-> How cell and parameter counts explode with dimension, why points end up far apart, and what helps.
+> Full derivations: the <abbr data-full="Kullback–Leibler">KL</abbr> gap, the convergence proof, and <abbr data-full="expectation–maximisation">EM</abbr> for the <abbr data-full="Gaussian mixture model">GMM</abbr> worked one datapoint at a time, with every update derived.
 
 
 <div class="notation-defs">
@@ -524,22 +611,41 @@ Mixtures handle several peaks, but in high dimensions the number of components, 
 - <span class="ndef" data-ndef="57"></span>$\Sigma$ — Covariance matrix of a Gaussian model
 - <span class="ndef" data-ndef="58"></span>$t$ — Iteration number of EM
 - <span class="ndef" data-ndef="59"></span>$\theta^t$ — Parameters after $t$ EM iterations
-- <span class="ndef" data-ndef="60"></span>$q^t$ — The $q$ chosen in the E-step of iteration $t$
-- <span class="ndef" data-ndef="61"></span>$i$ — Index of a data point
-- <span class="ndef" data-ndef="62"></span>$j$ — Index of a mixture component
-- <span class="ndef" data-ndef="63"></span>$\mathbf x_i$ — The $i$-th data point
-- <span class="ndef" data-ndef="64"></span>$\mathbf y_i$ — Label of the $i$-th data point
-- <span class="ndef" data-ndef="65"></span>$y_i$ — Real-valued label of the $i$-th data point
-- <span class="ndef" data-ndef="67"></span>$\hat h_B$ — Plug-in Bayes classifier, built from estimated priors and densities
-- <span class="ndef" data-ndef="68"></span>$\hat P_k$ — Estimate of the prior $P_k$
-- <span class="ndef" data-ndef="69"></span>$\hat\theta_k$ — Parameters fitted to class $k$
-- <span class="ndef" data-ndef="70"></span>$T$ — Transpose
-- <span class="ndef" data-ndef="71"></span>$d$ — Differential: $dx$ marks the variable of integration or differentiation
-- <span class="ndef" data-ndef="72"></span>$e$ — Euler's number, $e\approx2.718$
-- <span class="ndef" data-ndef="73"></span>$\pi$ — $\pi\approx3.14159$
-- <span class="ndef" data-ndef="74"></span>$\mathbb R$ — The real numbers
-- <span class="ndef" data-ndef="75"></span>$\mathbb E$ — Expectation
-- <span class="ndef" data-ndef="76"></span>$\mathbb P$ — Probability measure
-- <span class="ndef" data-ndef="78"></span>$l$ — An index
+- <span class="ndef" data-ndef="60"></span>$\theta^0$ — Initial parameters of EM
+- <span class="ndef" data-ndef="61"></span>$\theta^{t+1}$ — Parameters after $t+1$ EM iterations, the output of the M-step
+- <span class="ndef" data-ndef="62"></span>$p_{\theta^t}$ — Model density at the current parameters $\theta^t$
+- <span class="ndef" data-ndef="63"></span>$q^{t+1}$ — The $q$ computed in the E-step from $\theta^t$: the posterior $p_{\theta^t}(\mathbf z\mid\mathbf x)$
+- <span class="ndef" data-ndef="64"></span>$q^*$ — The $q$ that makes the bound tight
+- <span class="ndef" data-ndef="65"></span>$q_i$ — The $q$ for the $i$-th data point
+- <span class="ndef" data-ndef="66"></span>$l$ — A second index over components, in sums such as $\sum_l\alpha_l$
+- <span class="ndef" data-ndef="67"></span>$\alpha_l$ — Weight of mixture component $l$
+- <span class="ndef" data-ndef="68"></span>$\boldsymbol\mu_l$ — Mean of component $l$
+- <span class="ndef" data-ndef="69"></span>$\Sigma_l$ — Covariance of component $l$
+- <span class="ndef" data-ndef="70"></span>$\gamma_{ij}^t$ — Responsibility computed from $\theta^t$
+- <span class="ndef" data-ndef="71"></span>$\alpha_j^t$ — Weight of component $j$ after $t$ iterations
+- <span class="ndef" data-ndef="72"></span>$\boldsymbol\mu_j^t$ — Mean of component $j$ after $t$ iterations
+- <span class="ndef" data-ndef="73"></span>$\Sigma_j^t$ — Covariance of component $j$ after $t$ iterations
+- <span class="ndef" data-ndef="74"></span>$\alpha_l^t$ — Weight of component $l$ after $t$ iterations
+- <span class="ndef" data-ndef="75"></span>$\boldsymbol\mu_l^t$ — Mean of component $l$ after $t$ iterations
+- <span class="ndef" data-ndef="76"></span>$\Sigma_l^t$ — Covariance of component $l$ after $t$ iterations
+- <span class="ndef" data-ndef="77"></span>$\alpha_j^{t+1}$ — Updated weight of component $j$
+- <span class="ndef" data-ndef="78"></span>$\boldsymbol\mu_j^{t+1}$ — Updated mean of component $j$
+- <span class="ndef" data-ndef="79"></span>$\Sigma_j^{t+1}$ — Updated covariance of component $j$
+- <span class="ndef" data-ndef="80"></span>$i$ — Index of a data point
+- <span class="ndef" data-ndef="81"></span>$j$ — Index of a mixture component
+- <span class="ndef" data-ndef="82"></span>$\mathbf x_i$ — The $i$-th data point
+- <span class="ndef" data-ndef="83"></span>$\mathbf y_i$ — Label of the $i$-th data point
+- <span class="ndef" data-ndef="84"></span>$y_i$ — Real-valued label of the $i$-th data point
+- <span class="ndef" data-ndef="85"></span>$\mathbf z_i$ — Latent variable of the $i$-th data point
+- <span class="ndef" data-ndef="86"></span>$\hat h_B$ — Plug-in Bayes classifier, built from estimated priors and densities
+- <span class="ndef" data-ndef="87"></span>$\hat P_k$ — Estimate of the prior $P_k$
+- <span class="ndef" data-ndef="88"></span>$\hat\theta_k$ — Parameters fitted to class $k$
+- <span class="ndef" data-ndef="89"></span>$T$ — Transpose
+- <span class="ndef" data-ndef="90"></span>$d$ — Differential: $dx$ marks the variable of integration or differentiation
+- <span class="ndef" data-ndef="91"></span>$e$ — Euler's number, $e\approx2.718$
+- <span class="ndef" data-ndef="92"></span>$\pi$ — $\pi\approx3.14159$
+- <span class="ndef" data-ndef="93"></span>$\mathbb R$ — The real numbers
+- <span class="ndef" data-ndef="94"></span>$\mathbb E$ — Expectation
+- <span class="ndef" data-ndef="95"></span>$\mathbb P$ — Probability measure
 
 </div>
