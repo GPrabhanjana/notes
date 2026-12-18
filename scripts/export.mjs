@@ -65,6 +65,7 @@ const READING_ORDER = [
   "Density Estimation and MLE",
   "Risk Minimisation and Bayes Classifier",
   "Mixture Models and EM",
+  "Latent Variables and EM",
   "Bayesian Estimation and MAP",
   "Non-Parametric Density Estimation",
   "Universal function approximation",
@@ -105,7 +106,9 @@ const DESCRIPTIONS = {
   "Risk Minimisation and Bayes Classifier":
     "Bayes-optimal predictors: the Bayes classifier for any loss, likelihood-ratio thresholds, quadratic Gaussian boundaries, minimax, and regression.",
   "Mixture Models and EM":
-    "Latent variable models and Gaussian mixtures: why maximum likelihood is hard, the evidence lower bound, EM and its convergence, EM for GMMs, and K-means as its hard-assignment limit.",
+    "Gaussian mixture models: why maximum likelihood has no closed form, the GMM as a latent variable model, every EM update for a GMM derived, and K-means as its hard-assignment limit.",
+  "Latent Variables and EM":
+    "Latent variable models in general: joint, marginal and posterior, the evidence lower bound and its KL gap, the EM algorithm and the proof that it never lowers the likelihood.",
   "Bayesian Estimation and MAP":
     "Parameters as random variables: prior, posterior and the MAP estimate, conjugate priors, and the Beta prior for a coin with its MAP derivation.",
   "Non-Parametric Density Estimation":

@@ -1,6 +1,6 @@
 ---
 description: "Parameters as random variables: prior, posterior and the MAP estimate, conjugate priors, and the Beta prior for a coin with its MAP derivation."
-modified: 2026-01-16
+modified: 2026-01-17
 lastmod: 2026-12-18
 tags: [machine-learning]
 aliases: [MAP, MAP Estimate, Maximum A Posteriori, Maximum A Posteriori Estimate, Bayesian Estimation, Bayesian Methods for Density Estimation, Conjugate Prior, Prior, Posterior]

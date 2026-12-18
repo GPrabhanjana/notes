@@ -1,6 +1,6 @@
 ---
 description: "Estimating a density without a model: counting points in a small region, Parzen windows, smooth Gaussian windows and the choice of width."
-modified: 2026-01-17
+modified: 2026-01-18
 lastmod: 2026-12-18
 tags: [machine-learning]
 aliases: [Non-Parametric, Nonparametric Density Estimation, Parzen Window, Parzen Windows, Parzen Window Estimate, Kernel Density Estimation, KDE, Nearest-Neighbour Density Estimate]

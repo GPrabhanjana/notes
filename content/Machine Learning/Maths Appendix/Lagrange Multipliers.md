@@ -1,6 +1,6 @@
 ---
 description: "Constrained optimisation with Lagrange multipliers, inequality constraints and the KKT conditions, worked through for probabilities estimated from counts."
-modified: 2026-01-22
+modified: 2026-01-23
 lastmod: 2026-12-10
 tags: [optimisation]
 aliases: [Lagrangian, KKT Conditions, Karush-Kuhn-Tucker]

@@ -84,7 +84,7 @@ lastmod: 2026-12-11
 - <span class="ndef" data-ndef="552"></span>$\chi$ — As $\chi^2_\nu$: the chi-squared distribution with $\nu$ degrees of freedom
 - <span class="ndef" data-ndef="553"></span>$X$ — Random variable (RV)
 - <span class="ndef" data-ndef="564"></span>$g$ — A transformation
-- <span class="ndef" data-ndef="612"></span>$d$ — Dimension of $\mathbb R^d$
+- <span class="ndef" data-ndef="612"></span>$d$ — Dimension of the data space $\mathbb R^d$
 - <span class="ndef" data-ndef="865"></span>$\mathcal N(\boldsymbol\mu,\Sigma)$ — Multivariate normal (Gaussian) distribution
 - <span class="ndef" data-ndef="888"></span>$\mathbb R$ — The real numbers
 

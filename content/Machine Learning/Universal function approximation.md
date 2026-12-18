@@ -1,6 +1,6 @@
 ---
 description: "Learning a function from input-output data: the domain and range sets, the approximation goal, and the probabilistic framework behind supervised learning."
-modified: 2026-01-18
+modified: 2026-01-19
 lastmod: 2026-12-10
 tags: [machine-learning]
 aliases: [Universal Function Approximation, UFA]

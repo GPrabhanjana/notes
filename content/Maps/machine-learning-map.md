@@ -58,10 +58,11 @@ lastmod: 2026-12-18
        - [[Risk Minimisation and Bayes Classifier#Squared Loss: the Regression Function|Squared and other losses]]
 14. **[[Machine Learning#Mixture Models and EM|Mixture models]]** <span class="flow-desc">Multi-modal data; the <abbr data-full="maximum likelihood estimation">MLE</abbr> is circular</span>
     - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Law of Total Probability|Total probability]] <span class="flow-desc">A mixture is a marginal</span>
-    - <span class="flow-tag more">Expanded in</span> [[Mixture Models and EM]] <span class="flow-desc">Latent models, <abbr data-full="evidence lower bound">ELBO</abbr>, <abbr data-full="expectation–maximisation">EM</abbr>, every <abbr data-full="Gaussian mixture model">GMM</abbr> step, K-means</span>
+    - <span class="flow-tag more">Expanded in</span> [[Mixture Models and EM]] <span class="flow-desc"><abbr data-full="Gaussian mixture models">GMMs</abbr>, every <abbr data-full="expectation–maximisation">EM</abbr> step for a <abbr data-full="Gaussian mixture model">GMM</abbr>, K-means</span>
        - [[Matrix Calculus]]
 15. **[[Machine Learning#Latent Variables|Latent variables, ELBO]]** <span class="flow-desc">Prior and posterior; Jensen bound; gap is a <abbr data-full="Kullback–Leibler">KL</abbr></span>
     - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Lower Bound on the Log of a Sum|Jensen: log of a sum]] <span class="flow-desc">Multiply by q/q, then Jensen</span>
+    - <span class="flow-tag more">Expanded in</span> [[Latent Variables and EM]] <span class="flow-desc">Latent models, <abbr data-full="evidence lower bound">ELBO</abbr> and <abbr data-full="Kullback–Leibler">KL</abbr> gap, <abbr data-full="expectation–maximisation">EM</abbr> and its convergence proof</span>
 16. **[[Machine Learning#Expectation–Maximisation|EM]]** <span class="flow-desc">Bound over q and θ; E and M steps; K-means as the hard limit</span>
     - <span class="flow-tag uses">Limits</span> [[Curse of Dimensionality]] <span class="flow-desc">Where mixtures run out</span>
 17. **[[Machine Learning#Bayesian Estimation|Bayesian estimation]]** <span class="flow-desc">Prior × likelihood; MAP = mode of the posterior</span>
