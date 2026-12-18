@@ -1,6 +1,6 @@
 ---
 description: "Information content, entropy, cross-entropy and KL divergence with their properties, Gibbs' inequality, entropy bounds, and forward versus reverse KL."
-modified: 2026-01-18
+modified: 2026-01-20
 lastmod: 2026-12-10
 tags: [information-theory, theorem]
 aliases: [KL Divergence Properties, KL Divergence, Kullback-Leibler Divergence, Entropy, Cross-Entropy, Information Content, Surprisal, Gibbs' Inequality, Forward vs Reverse KL]

@@ -65,6 +65,8 @@ const READING_ORDER = [
   "Density Estimation and MLE",
   "Risk Minimisation and Bayes Classifier",
   "Mixture Models and EM",
+  "Bayesian Estimation and MAP",
+  "Non-Parametric Density Estimation",
   "Universal function approximation",
   "Curse of Dimensionality",
   "Entropy and KL Divergence",
@@ -103,7 +105,11 @@ const DESCRIPTIONS = {
   "Risk Minimisation and Bayes Classifier":
     "Bayes-optimal predictors: the Bayes classifier for any loss, likelihood-ratio thresholds, quadratic Gaussian boundaries, minimax, and regression.",
   "Mixture Models and EM":
-    "Latent variable models and Gaussian mixtures: why maximum likelihood is hard, the evidence lower bound, EM and its convergence, and EM for GMMs.",
+    "Latent variable models and Gaussian mixtures: why maximum likelihood is hard, the evidence lower bound, EM and its convergence, EM for GMMs, and K-means as its hard-assignment limit.",
+  "Bayesian Estimation and MAP":
+    "Parameters as random variables: prior, posterior and the MAP estimate, conjugate priors, and the Beta prior for a coin with its MAP derivation.",
+  "Non-Parametric Density Estimation":
+    "Estimating a density without a model: counting points in a small region, Parzen windows, smooth Gaussian windows and the choice of width.",
   "Universal function approximation":
     "Learning a function from input-output data: the domain and range sets, the approximation goal, and the probabilistic framework behind supervised learning.",
   "Curse of Dimensionality":

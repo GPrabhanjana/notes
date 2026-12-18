@@ -3,7 +3,7 @@ title: Machine Learning
 description: From data as random variables to density estimation, maximum likelihood as KL minimisation, risk and the Bayes classifier, mixtures and EM.
 unlisted: true
 sitemap: true
-lastmod: 2026-12-14
+lastmod: 2026-12-18
 ---
 
 <div class="flow-intro">
@@ -57,12 +57,17 @@ lastmod: 2026-12-14
        - [[Risk Minimisation and Bayes Classifier#Squared Loss: the Regression Function|Squared and other losses]]
 14. **[[Machine Learning#Mixture Models and EM|Mixture models]]** <span class="flow-desc">Multi-modal data; the <abbr data-full="maximum likelihood estimation">MLE</abbr> is circular</span>
     - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Law of Total Probability|Total probability]] <span class="flow-desc">A mixture is a marginal</span>
-    - <span class="flow-tag more">Expanded in</span> [[Mixture Models and EM]] <span class="flow-desc">Latent models, <abbr data-full="evidence lower bound">ELBO</abbr>, <abbr data-full="expectation–maximisation">EM</abbr> and every <abbr data-full="Gaussian mixture model">GMM</abbr> step in full</span>
+    - <span class="flow-tag more">Expanded in</span> [[Mixture Models and EM]] <span class="flow-desc">Latent models, <abbr data-full="evidence lower bound">ELBO</abbr>, <abbr data-full="expectation–maximisation">EM</abbr>, every <abbr data-full="Gaussian mixture model">GMM</abbr> step, K-means</span>
        - [[Matrix Calculus]]
 15. **[[Machine Learning#Latent Variables|Latent variables, ELBO]]** <span class="flow-desc">Prior and posterior; Jensen bound; gap is a <abbr data-full="Kullback–Leibler">KL</abbr></span>
     - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Lower Bound on the Log of a Sum|Jensen: log of a sum]] <span class="flow-desc">Multiply by q/q, then Jensen</span>
-16. **[[Machine Learning#Expectation–Maximisation|EM]]** <span class="flow-desc">Bound over q and θ; E and M steps; never lowers the likelihood</span>
+16. **[[Machine Learning#Expectation–Maximisation|EM]]** <span class="flow-desc">Bound over q and θ; E and M steps; K-means as the hard limit</span>
     - <span class="flow-tag uses">Limits</span> [[Curse of Dimensionality]] <span class="flow-desc">Where mixtures run out</span>
+17. **[[Machine Learning#Bayesian Estimation|Bayesian estimation]]** <span class="flow-desc">Prior × likelihood; MAP = mode of the posterior</span>
+    - <span class="flow-tag uses">Builds on</span> [[Continuous Distributions#Beta|Beta distribution]] <span class="flow-desc">Conjugate prior for a coin</span>
+    - <span class="flow-tag more">Expanded in</span> [[Bayesian Estimation and MAP]] <span class="flow-desc">Beta–Bernoulli posterior, MAP derivative, pseudo-counts</span>
+18. **[[Machine Learning#Non-Parametric Density Estimation|Non-parametric estimation]]** <span class="flow-desc">Count points near x; Parzen windows</span>
+    - <span class="flow-tag more">Expanded in</span> [[Non-Parametric Density Estimation]] <span class="flow-desc">Why counting works, Parzen as a density, window width</span>
 
 </div>
 

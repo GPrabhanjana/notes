@@ -35,19 +35,19 @@ lastmod: 2026-12-11
 <p class="flow-label">Probability Distributions</p>
 
 7. **[[Probability Distributions#Writing a Distribution Down|PMF and density]]** <span class="flow-desc">Writing a distribution down</span>
-8. **[[Probability Distributions#Summarising a Distribution|Mean, variance, MGF]]** <span class="flow-desc">${\htmlData{tip=42}{M_X(t)}}={\htmlData{tip=40}{\mathbb E}}[{\htmlData{tip=252}{e}}^{{\htmlData{tip=53}{t}}{\htmlData{tip=35}{X}}}]$ stores every moment</span>
+8. **[[Probability Distributions#Summarising a Distribution|Mean, variance, MGF]]** <span class="flow-desc">${\htmlData{tip=42}{M_X(t)}}={\htmlData{tip=40}{\mathbb E}}[{\htmlData{tip=281}{e}}^{{\htmlData{tip=53}{t}}{\htmlData{tip=35}{X}}}]$ stores every moment</span>
    - <span class="flow-tag more">Expanded in</span> [[Expectation and Moments#Moment Generating Functions|MGF in full]] <span class="flow-desc">Rules proved, cumulants, where it fails</span>
 9. **[[Probability Distributions#Discrete Families|Discrete families]]** <span class="flow-desc">Bernoulli, binomial, geometric, Poisson</span>
    - <span class="flow-tag more">Expanded in</span> [[Discrete Distributions]] <span class="flow-desc">Each <abbr data-full="probability mass function">PMF</abbr>, mean, variance, <abbr data-full="moment generating function">MGF</abbr> derived</span>
       - [[Discrete Distributions#Geometric Memoryless Property|Memoryless waiting]]
-10. **[[Probability Distributions#Continuous Families|Continuous families]]** <span class="flow-desc">Exponential, gamma, beta, normal, ${\htmlData{tip=495}{\chi}}^2$, Student's t</span>
+10. **[[Probability Distributions#Continuous Families|Continuous families]]** <span class="flow-desc">Exponential, gamma, beta, normal, ${\htmlData{tip=552}{\chi}}^2$, Student's t</span>
     - <span class="flow-tag uses">Builds on</span> [[Gaussian and Gamma Integrals]] <span class="flow-desc">Normalising constants</span>
     - <span class="flow-tag more">Expanded in</span> [[Continuous Distributions]] <span class="flow-desc">Each density, mean, variance, <abbr data-full="moment generating function">MGF</abbr> derived</span>
        - [[Continuous Distributions#Standard Normal MGF|Normal MGF]]
-11. **[[Probability Distributions#Transformations|Transformations]]** <span class="flow-desc">Distribution of ${\htmlData{tip=507}{g}}({\htmlData{tip=496}{X}})$; sums</span>
+11. **[[Probability Distributions#Transformations|Transformations]]** <span class="flow-desc">Distribution of ${\htmlData{tip=564}{g}}({\htmlData{tip=553}{X}})$; sums</span>
     - <span class="flow-tag more">Expanded in</span> [[Transformations of Random Variables]] <span class="flow-desc"><abbr data-full="cumulative distribution function">CDF</abbr> method, Jacobian, convolution</span>
        - [[Transformations of Random Variables#Inverse Transform Sampling|Inverse transform sampling]]
-12. **[[Probability Distributions#Multivariate Gaussian|Multivariate Gaussian]]** <span class="flow-desc">${\htmlData{tip=780}{\mathcal N(\boldsymbol\mu,\Sigma)}}$ on ${\htmlData{tip=804}{\mathbb R}}^{\htmlData{tip=555}{d}}$</span>
+12. **[[Probability Distributions#Multivariate Gaussian|Multivariate Gaussian]]** <span class="flow-desc">${\htmlData{tip=865}{\mathcal N(\boldsymbol\mu,\Sigma)}}$ on ${\htmlData{tip=888}{\mathbb R}}^{\htmlData{tip=612}{d}}$</span>
     - <span class="flow-tag more">Expanded in</span> [[Multivariate Gaussian]] <span class="flow-desc">Construction, marginals, conditioning</span>
        - [[Multivariate Gaussian#Gaussian Conditioning|Gaussian conditioning]]
 
@@ -80,12 +80,12 @@ lastmod: 2026-12-11
 - <span class="ndef" data-ndef="40"></span>$\mathbb E$ — Expectation (mean)
 - <span class="ndef" data-ndef="42"></span>$M_X(t)$ — Moment generating function (MGF), $\mathbb E[e^{tX}]$
 - <span class="ndef" data-ndef="53"></span>$t$ — Argument of the MGF
-- <span class="ndef" data-ndef="252"></span>$e$ — Euler's number, $e\approx2.718$
-- <span class="ndef" data-ndef="495"></span>$\chi$ — As $\chi^2_\nu$: the chi-squared distribution with $\nu$ degrees of freedom
-- <span class="ndef" data-ndef="496"></span>$X$ — Random variable (RV)
-- <span class="ndef" data-ndef="507"></span>$g$ — A transformation
-- <span class="ndef" data-ndef="555"></span>$d$ — Dimension of $\mathbb R^d$
-- <span class="ndef" data-ndef="780"></span>$\mathcal N(\boldsymbol\mu,\Sigma)$ — Multivariate normal (Gaussian) distribution
-- <span class="ndef" data-ndef="804"></span>$\mathbb R$ — The real numbers
+- <span class="ndef" data-ndef="281"></span>$e$ — Euler's number, $e\approx2.718$
+- <span class="ndef" data-ndef="552"></span>$\chi$ — As $\chi^2_\nu$: the chi-squared distribution with $\nu$ degrees of freedom
+- <span class="ndef" data-ndef="553"></span>$X$ — Random variable (RV)
+- <span class="ndef" data-ndef="564"></span>$g$ — A transformation
+- <span class="ndef" data-ndef="612"></span>$d$ — Dimension of $\mathbb R^d$
+- <span class="ndef" data-ndef="865"></span>$\mathcal N(\boldsymbol\mu,\Sigma)$ — Multivariate normal (Gaussian) distribution
+- <span class="ndef" data-ndef="888"></span>$\mathbb R$ — The real numbers
 
 </div>

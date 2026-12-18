@@ -20,7 +20,7 @@ $$
 
 Below, the maximisation is carried out for two models.
 
-**Does ${\htmlData{tip=8}{\hat\theta_{\text{MLE}}}}\to{\htmlData{tip=7}{\theta^*}}$?** The weak law of large numbers makes ${\htmlData{tip=9}{\ell}}({\htmlData{tip=5}{\theta}})$ converge to ${\htmlData{tip=104}{\mathbb E}}[\log {\htmlData{tip=6}{p_\theta}}({\htmlData{tip=22}{\mathbf X}})]$ for each fixed ${\htmlData{tip=5}{\theta}}$. The maximiser is chosen using the same data, so its convergence needs more: uniform convergence over ${\htmlData{tip=5}{\theta}}$, or regularity conditions on the model ([[Limit Theorems#Pointwise Is Not Enough|Pointwise Is Not Enough]]). Under such conditions the <abbr data-full="maximum likelihood estimation">MLE</abbr> is consistent.
+**Does ${\htmlData{tip=8}{\hat\theta_{\text{MLE}}}}\to{\htmlData{tip=7}{\theta^*}}$?** The weak law of large numbers makes ${\htmlData{tip=9}{\ell}}({\htmlData{tip=5}{\theta}})$ converge to ${\htmlData{tip=129}{\mathbb E}}[\log {\htmlData{tip=6}{p_\theta}}({\htmlData{tip=22}{\mathbf X}})]$ for each fixed ${\htmlData{tip=5}{\theta}}$. The maximiser is chosen using the same data, so its convergence needs more: uniform convergence over ${\htmlData{tip=5}{\theta}}$, or regularity conditions on the model ([[Limit Theorems#Pointwise Is Not Enough|Pointwise Is Not Enough]]). Under such conditions the <abbr data-full="maximum likelihood estimation">MLE</abbr> is consistent.
 
 ---
 
@@ -33,11 +33,11 @@ Below, the maximisation is carried out for two models.
 $$
 {\htmlData{tip=6}{p_\theta}}({\htmlData{tip=21}{\mathbf v}})={\htmlData{tip=38}{\mathcal N}}({\htmlData{tip=21}{\mathbf v}};{\htmlData{tip=5}{\theta}},{\htmlData{tip=11}{I}}),
 \qquad
-{\htmlData{tip=21}{\mathbf v}},{\htmlData{tip=5}{\theta}}\in{\htmlData{tip=103}{\mathbb R}}^{\htmlData{tip=3}{d}}
+{\htmlData{tip=21}{\mathbf v}},{\htmlData{tip=5}{\theta}}\in{\htmlData{tip=128}{\mathbb R}}^{\htmlData{tip=3}{d}}
 $$
 
 $$
-{\htmlData{tip=6}{p_\theta}}({\htmlData{tip=21}{\mathbf v}})=\frac{1}{(2{\htmlData{tip=102}{\pi}})^{{\htmlData{tip=3}{d}}/2}\,|{\htmlData{tip=11}{I}}|^{1/2}}\exp\Big\{-\frac12({\htmlData{tip=21}{\mathbf v}}-{\htmlData{tip=5}{\theta}})^{\htmlData{tip=99}{T}}{\htmlData{tip=11}{I}}^{-1}({\htmlData{tip=21}{\mathbf v}}-{\htmlData{tip=5}{\theta}})\Big\}
+{\htmlData{tip=6}{p_\theta}}({\htmlData{tip=21}{\mathbf v}})=\frac{1}{(2{\htmlData{tip=127}{\pi}})^{{\htmlData{tip=3}{d}}/2}\,|{\htmlData{tip=11}{I}}|^{1/2}}\exp\Big\{-\frac12({\htmlData{tip=21}{\mathbf v}}-{\htmlData{tip=5}{\theta}})^{\htmlData{tip=124}{T}}{\htmlData{tip=11}{I}}^{-1}({\htmlData{tip=21}{\mathbf v}}-{\htmlData{tip=5}{\theta}})\Big\}
 $$
 
 > [!proof]- Derivation (5 steps)
@@ -46,9 +46,9 @@ $$
 > $$
 > \log {\htmlData{tip=6}{p_\theta}}({\htmlData{tip=21}{\mathbf v}})
 > =
-> -\frac {\htmlData{tip=3}{d}}2\log2{\htmlData{tip=102}{\pi}}-\frac12({\htmlData{tip=21}{\mathbf v}}-{\htmlData{tip=5}{\theta}})^{\htmlData{tip=99}{T}}({\htmlData{tip=21}{\mathbf v}}-{\htmlData{tip=5}{\theta}})
+> -\frac {\htmlData{tip=3}{d}}2\log2{\htmlData{tip=127}{\pi}}-\frac12({\htmlData{tip=21}{\mathbf v}}-{\htmlData{tip=5}{\theta}})^{\htmlData{tip=124}{T}}({\htmlData{tip=21}{\mathbf v}}-{\htmlData{tip=5}{\theta}})
 > =
-> -\frac {\htmlData{tip=3}{d}}2\log2{\htmlData{tip=102}{\pi}}-\frac12\Vert{\htmlData{tip=21}{\mathbf v}}-{\htmlData{tip=5}{\theta}}\Vert^2
+> -\frac {\htmlData{tip=3}{d}}2\log2{\htmlData{tip=127}{\pi}}-\frac12\Vert{\htmlData{tip=21}{\mathbf v}}-{\htmlData{tip=5}{\theta}}\Vert^2
 > $$
 >
 > The $\log$ cancels the $\exp$, which leaves a quadratic in ${\htmlData{tip=5}{\theta}}$.
@@ -60,10 +60,10 @@ $$
 > =
 > \frac1{\htmlData{tip=2}{N}}\sum_{{\htmlData{tip=24}{i}}=1}^{\htmlData{tip=2}{{N}}}\log {\htmlData{tip=6}{p_\theta}}({\htmlData{tip=10}{\mathbf v_i}})
 > =
-> -\frac {\htmlData{tip=3}{d}}2\log2{\htmlData{tip=102}{\pi}}-\frac{1}{2{\htmlData{tip=2}{N}}}\sum_{{\htmlData{tip=24}{i}}=1}^{\htmlData{tip=2}{{N}}}\Vert{\htmlData{tip=10}{\mathbf v_i}}-{\htmlData{tip=5}{\theta}}\Vert^2
+> -\frac {\htmlData{tip=3}{d}}2\log2{\htmlData{tip=127}{\pi}}-\frac{1}{2{\htmlData{tip=2}{N}}}\sum_{{\htmlData{tip=24}{i}}=1}^{\htmlData{tip=2}{{N}}}\Vert{\htmlData{tip=10}{\mathbf v_i}}-{\htmlData{tip=5}{\theta}}\Vert^2
 > $$
 >
-> The first term, $-\frac {\htmlData{tip=3}{d}}2\log2{\htmlData{tip=102}{\pi}}$, does not depend on ${\htmlData{tip=5}{\theta}}$. Adding a constant does not move the maximum, so it can be dropped. What remains is $-\frac{1}{2{\htmlData{tip=2}{N}}}$ times the total squared distance, so maximising ${\htmlData{tip=9}{\ell}}$ is the same as **minimising** the total squared distance from ${\htmlData{tip=5}{\theta}}$ to the data:
+> The first term, $-\frac {\htmlData{tip=3}{d}}2\log2{\htmlData{tip=127}{\pi}}$, does not depend on ${\htmlData{tip=5}{\theta}}$. Adding a constant does not move the maximum, so it can be dropped. What remains is $-\frac{1}{2{\htmlData{tip=2}{N}}}$ times the total squared distance, so maximising ${\htmlData{tip=9}{\ell}}$ is the same as **minimising** the total squared distance from ${\htmlData{tip=5}{\theta}}$ to the data:
 >
 > $$
 > \underset{{\htmlData{tip=5}{\theta}}}{\operatorname{argmax}}\ {\htmlData{tip=9}{\ell}}({\htmlData{tip=5}{\theta}})
@@ -106,12 +106,12 @@ The maximum likelihood estimate of a Gaussian mean is the **sample mean**. By th
 **Setup:**
 
 $$
-{\htmlData{tip=1}{\mathcal D}}=\{{\htmlData{tip=12}{v_1}},\ldots,{\htmlData{tip=12}{v_N}}\}\overset{\text{i.i.d.}}{\sim}{\htmlData{tip=105}{\mathbb P}}_{\htmlData{tip=13}{V}},
+{\htmlData{tip=1}{\mathcal D}}=\{{\htmlData{tip=12}{v_1}},\ldots,{\htmlData{tip=12}{v_N}}\}\overset{\text{i.i.d.}}{\sim}{\htmlData{tip=130}{\mathbb P}}_{\htmlData{tip=13}{V}},
 \qquad
 {\htmlData{tip=12}{v_i}}\in\{{\htmlData{tip=15}{a_1}},\ldots,{\htmlData{tip=15}{a_K}}\}\ \text{with probabilities}\ \{{\htmlData{tip=16}{p_1}},\ldots,{\htmlData{tip=16}{p_K}}\}
 $$
 
-i.e. ${\htmlData{tip=13}{V}}$ is categorical with ${\htmlData{tip=105}{\mathbb P}}({\htmlData{tip=13}{V}}={\htmlData{tip=15}{a_j}})={\htmlData{tip=16}{p_j}}$. **Parameters:** ${\htmlData{tip=5}{\theta}}=\{{\htmlData{tip=16}{p_1}},\ldots,{\htmlData{tip=16}{p_K}}\}$.
+i.e. ${\htmlData{tip=13}{V}}$ is categorical with ${\htmlData{tip=130}{\mathbb P}}({\htmlData{tip=13}{V}}={\htmlData{tip=15}{a_j}})={\htmlData{tip=16}{p_j}}$. **Parameters:** ${\htmlData{tip=5}{\theta}}=\{{\htmlData{tip=16}{p_1}},\ldots,{\htmlData{tip=16}{p_K}}\}$.
 
 **Step 1: probability mass function (<abbr data-full="probability mass function">PMF</abbr>) as one formula.** To take logs and derivatives, the <abbr data-full="probability mass function">PMF</abbr> must be one formula in ${\htmlData{tip=5}{\theta}}$. Use the one-hot encoding ([[Discrete Distributions#Categorical|Categorical]]): ${\htmlData{tip=17}{\mathbf z_i}}\in\{0,1\}^{\htmlData{tip=14}{K}}$ has ${\htmlData{tip=18}{z_i^j}}=1$ exactly when ${\htmlData{tip=12}{v_i}}={\htmlData{tip=15}{a_j}}$. Then
 
@@ -187,10 +187,10 @@ The maximum likelihood estimate for a discrete random variable (<abbr data-full=
 - <span class="ndef" data-ndef="38"></span>$\mathcal N$ — Gaussian density $\mathcal N(\mathbf x;\boldsymbol\mu,\Sigma)$
 - <span class="ndef" data-ndef="40"></span>$H$ — Entropy $H(p_{\mathbf X})$; with two arguments, cross-entropy $H(p_{\mathbf X},p_\theta)$
 - <span class="ndef" data-ndef="41"></span>$D_{KL}$ — Kullback–Leibler (KL) divergence
-- <span class="ndef" data-ndef="99"></span>$T$ — Transpose
-- <span class="ndef" data-ndef="102"></span>$\pi$ — $\pi\approx3.14159$
-- <span class="ndef" data-ndef="103"></span>$\mathbb R$ — The real numbers
-- <span class="ndef" data-ndef="104"></span>$\mathbb E$ — Expectation
-- <span class="ndef" data-ndef="105"></span>$\mathbb P$ — Probability measure
+- <span class="ndef" data-ndef="124"></span>$T$ — Transpose
+- <span class="ndef" data-ndef="127"></span>$\pi$ — $\pi\approx3.14159$
+- <span class="ndef" data-ndef="128"></span>$\mathbb R$ — The real numbers
+- <span class="ndef" data-ndef="129"></span>$\mathbb E$ — Expectation
+- <span class="ndef" data-ndef="130"></span>$\mathbb P$ — Probability measure
 
 </div>
