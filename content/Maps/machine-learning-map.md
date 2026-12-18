@@ -44,6 +44,7 @@ lastmod: 2026-12-18
        - [[Limit Theorems]]
     - <span class="flow-tag more">Expanded in</span> [[Density Estimation and MLE]] <span class="flow-desc">Gaussian mean, categorical frequencies</span>
 11. **[[Machine Learning#Risk Minimisation|Risk minimisation]]** <span class="flow-desc">Loss, risk, <abbr data-full="empirical risk minimisation">ERM</abbr> and its catch</span>
+    - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Sample Averages|Sample averages (WLLN)]] <span class="flow-desc">Expectation ≈ average</span>
 12. **[[Machine Learning#Log Loss: ERM Is MLE|ERM = MLE]]** <span class="flow-desc">Log loss: risk = cross-entropy = <abbr data-full="Kullback–Leibler">KL</abbr> + const</span>
 13. **[[Machine Learning#The Bayes Classifier|Bayes classifier]]** <span class="flow-desc">Best h needs densities: estimate them by <abbr data-full="maximum likelihood estimation">MLE</abbr></span>
     - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Bayes' Rule|Bayes' rule]] <span class="flow-desc">Posterior ∝ prior × likelihood</span>
@@ -66,8 +67,10 @@ lastmod: 2026-12-18
 17. **[[Machine Learning#Bayesian Estimation|Bayesian estimation]]** <span class="flow-desc">Prior × likelihood; MAP = mode of the posterior</span>
     - <span class="flow-tag uses">Builds on</span> [[Continuous Distributions#Beta|Beta distribution]] <span class="flow-desc">Conjugate prior for a coin</span>
     - <span class="flow-tag more">Expanded in</span> [[Bayesian Estimation and MAP]] <span class="flow-desc">Beta–Bernoulli posterior, MAP derivative, pseudo-counts</span>
+    - <span class="flow-tag uses">Builds on</span> [[Probability Tools#Bayes' Rule|Bayes' rule]] <span class="flow-desc">Posterior ∝ prior × likelihood</span>
 18. **[[Machine Learning#Non-Parametric Density Estimation|Non-parametric estimation]]** <span class="flow-desc">Count points near x; Parzen windows</span>
     - <span class="flow-tag more">Expanded in</span> [[Non-Parametric Density Estimation]] <span class="flow-desc">Why counting works, Parzen as a density, window width</span>
+    - <span class="flow-tag uses">Limits</span> [[Curse of Dimensionality]] <span class="flow-desc">Where mixtures run out</span>
 
 </div>
 

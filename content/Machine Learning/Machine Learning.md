@@ -1,7 +1,7 @@
 ---
 description: "Machine learning as probability: density estimation, maximum likelihood as KL minimisation, risk minimisation, the Bayes classifier, mixtures and EM."
 modified: 2026-01-12
-lastmod: 2026-12-14
+lastmod: 2026-12-18
 tags: [machine-learning, running-notes]
 aliases: [ML Index, ML Foundations, Maximum Likelihood, MLE, Risk Minimisation, Empirical Risk Minimisation, ERM, Running Notes, ML Running Notes, The Learning Problem, Fundamental Problem of ML, Discriminative vs Generative]
 ---
@@ -568,6 +568,8 @@ $$
 
 ## Bayesian Estimation
 
+Back to the recipe of [[#Density Estimation|Density Estimation]]: a model, a divergence, an optimisation. Everything so far kept the model ${\htmlData{tip=18}{p_\theta}}$ and solved the optimisation by [[#Maximum Likelihood|Maximum Likelihood]]. Bayesian estimation keeps the model and changes what is optimised.
+
 The <abbr data-full="maximum likelihood estimation">MLE</abbr> treats ${\htmlData{tip=17}{\theta}}$ as a fixed unknown and uses only the data. With little data it can be far off: a coin that gives ${\htmlData{tip=15}{\mathcal D}}=\{1,1,1,0\}$ has ${\htmlData{tip=24}{\hat\theta_{\text{MLE}}}}=\frac34$, even when there is good reason to believe the coin is close to fair.
 
 **Idea:** treat ${\htmlData{tip=17}{\theta}}$ itself as a random variable, with a **prior** ${\htmlData{tip=93}{p(\theta)}}$ that encodes the belief before any data are seen. (The prior's randomness comes from a different experiment from the one that generates the data.) Bayes' rule updates the prior with the likelihood:
@@ -628,7 +630,7 @@ The prior acts like ${\htmlData{tip=101}{\alpha}}-1$ extra ones and ${\htmlData{
 
 ## Non-Parametric Density Estimation
 
-Parametric methods fix a form ${\htmlData{tip=18}{p_\theta}}$ and fit ${\htmlData{tip=17}{\theta}}$. **Non-parametric** methods estimate the density at a point ${\htmlData{tip=3}{\mathbf x}}$ directly from the data near ${\htmlData{tip=3}{\mathbf x}}$, with no assumed form.
+Every estimate so far, maximum likelihood and MAP alike, starts from the first step of [[#Density Estimation|Density Estimation]]: choose a model ${\htmlData{tip=18}{p_\theta}}$, then fit ${\htmlData{tip=17}{\theta}}$. If the model is wrong, as a single Gaussian is for multi-modal data, no amount of data fixes it. **Non-parametric** methods drop the model step: they estimate the density at a point ${\htmlData{tip=3}{\mathbf x}}$ directly from the data near ${\htmlData{tip=3}{\mathbf x}}$, with no assumed form.
 
 **Idea.** Take a small region ${\htmlData{tip=105}{\mathcal R}}$ around ${\htmlData{tip=3}{\mathbf x}}$, with volume ${\htmlData{tip=106}{V}}$.
 

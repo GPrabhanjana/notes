@@ -687,6 +687,20 @@ function mapPage(s) {
       }
     }
   }
+  // a background note or limit already listed under one step is listed again, without its
+  // sub-list, under any other step the canvas links it to directly
+  const extra = new Map() // step id -> [{ id, kind }]
+  for (const e of edges) {
+    for (const [step, other, kind] of [
+      [e.fromNode, e.toNode, e.label === "limit" ? "limit" : null],
+      [e.toNode, e.fromNode, "uses"],
+    ]) {
+      if (!kind || !spine.has(step) || spine.has(other) || owner.get(other)?.parent === step) continue
+      const list = extra.get(step) ?? []
+      if (!list.some((x) => x.id === other)) list.push({ id: other, kind })
+      extra.set(step, list)
+    }
+  }
   const children = (id) => texts.filter((n) => owner.get(n.id)?.parent === id).sort(byPos)
   const parts = (n) => {
     const [link, ...rest] = n.text.split("\n")
@@ -719,6 +733,11 @@ function mapPage(s) {
               ? `<span class="flow-tag more">Expanded in</span>`
               : `<span class="flow-tag uses">${kind === "limit" ? "Limits" : kind}</span>`
         body += `${pad}- ${tag} ${kd.link}${kd.desc ? ` <span class="flow-desc">${kd.desc}</span>` : ""}${sub(k.id, pad)}\n`
+      }
+      for (const { id, kind } of (extra.get(n.id) ?? []).sort((a, b) => byPos(byId[a.id], byId[b.id]))) {
+        const kd = parts(byId[id])
+        const tag = `<span class="flow-tag uses">${kind === "limit" ? "Limits" : "Builds on"}</span>`
+        body += `${pad}- ${tag} ${kd.link}${kd.desc ? ` <span class="flow-desc">${kd.desc}</span>` : ""}\n`
       }
     }
     body += `\n</div>\n\n`

@@ -1,7 +1,7 @@
 ---
 description: "Latent variable models and Gaussian mixtures: why maximum likelihood is hard, the evidence lower bound, EM and its convergence, EM for GMMs, and K-means as its hard-assignment limit."
 modified: 2026-01-15
-lastmod: 2026-12-14
+lastmod: 2026-12-18
 tags: [machine-learning]
 aliases: [Mixture Models, K-Means, K-Means Clustering, GMM, Gaussian Mixture Model, Mixture Density, Latent Variable Models and EM, EM, ELBO, Expectation-Maximisation, Evidence Lower Bound, Latent Variable Model]
 ---
