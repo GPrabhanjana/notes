@@ -532,6 +532,9 @@ $$
 
 <abbr data-full="expectation–maximisation">EM</abbr> climbs to a local maximum, which depends on ${\htmlData{tip=60}{\theta^0}}$.
 
+> [!info] Expanded in [[Latent Variables and EM]]
+> Every step derived: the marginal and posterior, the <abbr data-full="evidence lower bound">ELBO</abbr> by Jensen, the gap as a <abbr data-full="Kullback–Leibler">KL</abbr> divergence, and the proof that <abbr data-full="expectation–maximisation">EM</abbr> never lowers the likelihood.
+
 **For a <abbr data-full="Gaussian mixture model">GMM</abbr>**, the E-step computes the responsibilities at the current parameters,
 
 $$
@@ -562,7 +565,7 @@ $$
 <abbr data-full="expectation–maximisation">EM</abbr> for a <abbr data-full="Gaussian mixture model">GMM</abbr> is its soft version: fractional assignments and clusters of any shape.
 
 > [!info] Expanded in [[Mixture Models and EM]]
-> The <abbr data-full="Gaussian mixture model">GMM</abbr> worked in full: <abbr data-full="expectation–maximisation">EM</abbr> one datapoint at a time with every update derived, and the K-means limit. The general theory (the <abbr data-full="Kullback–Leibler">KL</abbr> gap, the convergence proof) is one level further down, in [[Latent Variables and EM]].
+> The <abbr data-full="Gaussian mixture model">GMM</abbr> worked in full: <abbr data-full="expectation–maximisation">EM</abbr> one datapoint at a time with every update derived, and the K-means limit.
 
 ---
 
