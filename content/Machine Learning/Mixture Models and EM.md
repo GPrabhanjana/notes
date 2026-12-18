@@ -1,6 +1,7 @@
 ---
 description: "Latent variable models and Gaussian mixtures: why maximum likelihood is hard, the evidence lower bound, EM and its convergence, and EM for GMMs."
 modified: 2026-01-15
+lastmod: 2026-12-14
 tags: [machine-learning]
 aliases: [Mixture Models, GMM, Gaussian Mixture Model, Mixture Density, Latent Variable Models and EM, EM, ELBO, Expectation-Maximisation, Evidence Lower Bound, Latent Variable Model]
 ---

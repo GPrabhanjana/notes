@@ -2,9 +2,41 @@
 // The vault is only read, never written. Run: npm run export
 import fs from "node:fs"
 import path from "node:path"
+import { execFileSync } from "node:child_process"
 
 const VAULT = process.env.VAULT ?? "D:/D drive/Purgatory"
 const OUT = path.resolve("content")
+
+// When a vault file last changed (YYYY-MM-DD): its last commit in the vault's git history
+// (the obsidian-git backups), else its file time. Goes into the sitemap as `lastmod`.
+function lastChanged(rel) {
+  try {
+    const out = execFileSync("git", ["-C", VAULT, "log", "-1", "--format=%cs", "--", rel], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim()
+    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) return out
+  } catch {}
+  return fs.statSync(path.join(VAULT, rel)).mtime.toISOString().slice(0, 10)
+}
+
+// vault path of a note by its title, for the notes a map links to
+let notePaths
+function notePath(title) {
+  if (!notePaths) {
+    notePaths = new Map()
+    const walk = (rel) => {
+      for (const e of fs.readdirSync(path.join(VAULT, rel), { withFileTypes: true })) {
+        if (e.name.startsWith(".")) continue
+        const r = path.posix.join(rel, e.name)
+        if (e.isDirectory()) walk(r)
+        else if (e.name.endsWith(".md")) notePaths.set(e.name.slice(0, -3), r)
+      }
+    }
+    walk("")
+  }
+  return notePaths.get(title)
+}
 
 // What gets published: whole subject folders, plus the maths notes each subject uses.
 // A maths note lives once, in a "Maths Appendix" folder inside the subject that uses it.
@@ -468,6 +500,8 @@ function copyFile(rel, dstRel, glossary = new Map()) {
   // the page already shows the note's title, so drop a matching first heading
   const title = path.basename(rel, ".md")
   let body = md.replace(new RegExp(`^# ${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\n`, "mi"), "")
+  // the real last change, for the sitemap (`modified` below only sets the menu order)
+  body = body.replace(/^---\n/, `---\nlastmod: ${lastChanged(rel)}\n`)
   // menu order: notes are listed by date, so give them dates in reading order
   const rank = READING_ORDER.indexOf(title)
   if (rank >= 0) {
@@ -605,6 +639,18 @@ ${cards}
 
 // A page per subject: a Start button, then the map as a vertical flow.
 // Steps are the canvas nodes inside groups; every other node hangs off the step it connects to.
+// A map page changes when its canvas or any note it links to changes.
+function mapLastChanged(s) {
+  const canvas = fs.readFileSync(path.join(VAULT, s.map), "utf8")
+  const titles = new Set([...canvas.matchAll(/\[\[([^\]|#]+)/g)].map((m) => m[1].trim()))
+  const dates = [lastChanged(s.map)]
+  for (const t of titles) {
+    const rel = notePath(t)
+    if (rel) dates.push(lastChanged(rel))
+  }
+  return dates.sort().at(-1)
+}
+
 function mapPage(s) {
   const canvas = JSON.parse(fs.readFileSync(path.join(VAULT, s.map), "utf8"))
   const texts = canvas.nodes.filter((n) => n.type === "text")
@@ -676,6 +722,8 @@ function mapPage(s) {
 title: ${s.title}
 description: ${s.blurb}
 unlisted: true
+sitemap: true
+lastmod: ${mapLastChanged(s)}
 ---
 
 <div class="flow-intro">

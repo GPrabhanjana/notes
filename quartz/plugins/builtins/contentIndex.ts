@@ -224,14 +224,50 @@ async function write(ctx: BuildCtx, slug: string, ext: string, content: string):
   return pathToPage
 }
 
-function generateSiteMap(cfg: GlobalConfiguration, idx: ContentIndexMap): string {
+/** A frontmatter `lastmod` (YYYY-MM-DD or ISO), if the page sets a valid one. */
+function frontmatterLastmod(frontmatter: Record<string, unknown> | undefined): Date | undefined {
+  const raw = frontmatter?.lastmod
+  if (raw === undefined || raw === null || raw === "") return undefined
+  const date = raw instanceof Date ? raw : new Date(String(raw))
+  return isNaN(date.getTime()) ? undefined : date
+}
+
+/**
+ * The sitemap's pages and dates. A page's frontmatter `lastmod` wins over its index date, so
+ * the index date can serve other purposes (menu order) without misleading crawlers. Unlisted
+ * pages are left out unless their frontmatter sets `sitemap: true`.
+ */
+function siteMapEntries(
+  idx: ContentIndexMap,
+  content: ProcessedContent[],
+): [SimpleSlug, Date | undefined][] {
+  const frontmatterOf = new Map<string, Record<string, unknown>>()
+  for (const [, file] of content) {
+    const data = (file.data ?? {}) as QuartzPluginData
+    if (data.slug) frontmatterOf.set(data.slug, (data.frontmatter ?? {}) as Record<string, unknown>)
+  }
+  const entries: [SimpleSlug, Date | undefined][] = Array.from(idx).map(([slug, details]) => [
+    simplifySlug(slug),
+    frontmatterLastmod(frontmatterOf.get(slug)) ?? details.date,
+  ])
+  for (const [, file] of content) {
+    const data = (file.data ?? {}) as QuartzPluginData
+    const frontmatter = (data.frontmatter ?? {}) as Record<string, unknown>
+    if (data.unlisted !== true || frontmatter.sitemap !== true || !data.slug) continue
+    entries.push([simplifySlug(data.slug as FullSlug), frontmatterLastmod(frontmatter)])
+  }
+  return entries
+}
+
+function generateSiteMap(cfg: GlobalConfiguration, entries: [SimpleSlug, Date | undefined][]): string {
   const base = cfg.baseUrl ?? ""
-  const createURLEntry = (slug: SimpleSlug, content: ContentDetails): string => `<url>
+  const urls = entries
+    .map(
+      ([slug, date]) => `<url>
     <loc>https://${joinSegments(base, encodeURI(slug))}</loc>
-    ${content.date && `<lastmod>${content.date.toISOString()}</lastmod>`}
-  </url>`
-  const urls = Array.from(idx)
-    .map(([slug, content]) => createURLEntry(simplifySlug(slug), content))
+    ${date ? `<lastmod>${date.toISOString()}</lastmod>` : ""}
+  </url>`,
+    )
     .join("")
   return `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>`
 }
@@ -316,7 +352,7 @@ export const ContentIndex: QuartzEmitterPlugin<ContentIndexConfig> = (userOpts) 
       (ctx.contentIndex as ContentIndexMap | undefined) ?? buildContentIndex(ctx, content, opts)
     const outputs: FilePath[] = []
     if (opts.enableSiteMap) {
-      outputs.push(await write(ctx, "sitemap", ".xml", generateSiteMap(cfg, index)))
+      outputs.push(await write(ctx, "sitemap", ".xml", generateSiteMap(cfg, siteMapEntries(index, content))))
     }
     if (opts.enableRSS) {
       outputs.push(

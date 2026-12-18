@@ -45,7 +45,14 @@ export default (() => {
     // Real dates only: a date no source gave is the build time (see util/dates), and an
     // invalid `published:` gives none.
     const published = isArticle ? realDate(fileData, "published")?.toISOString() : undefined
-    const modified = isArticle ? realDate(fileData, "modified")?.toISOString() : undefined
+    // the export writes the real last change as `lastmod`; `modified` there only sets menu order
+    const lastmodRaw = (fileData.frontmatter as Record<string, unknown> | undefined)?.lastmod
+    const lastmod = lastmodRaw ? new Date(String(lastmodRaw)) : undefined
+    const modified = isArticle
+      ? lastmod && !isNaN(lastmod.getTime())
+        ? lastmod.toISOString()
+        : realDate(fileData, "modified")?.toISOString()
+      : undefined
 
     const usesCustomOgImage = ctx.cfg.plugins.emitters.some((e) => e.name === "CustomOgImages")
     // the Fonts plugin (configuration.fonts, on by default) loads the fonts itself

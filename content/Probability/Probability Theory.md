@@ -1,6 +1,7 @@
 ---
 description: "Probability from the ground up: sample spaces, sigma-algebras, probability measures, random variables, distributions, and joint and conditional densities."
 modified: 2026-01-01
+lastmod: 2026-12-10
 tags: [probability, running-notes]
 aliases: [Probability Space, Random Variable, CDF, PDF, Probability Running Notes]
 ---

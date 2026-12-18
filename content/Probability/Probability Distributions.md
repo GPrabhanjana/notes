@@ -1,6 +1,7 @@
 ---
 description: "How a distribution is written down (PMF, density, CDF) and summarised by mean, variance and MGF, with the standard discrete and continuous families."
 modified: 2026-01-02
+lastmod: 2026-12-10
 tags: [probability, distributions, running-notes]
 aliases: [Distributions, Probability Distribution, Standard Distributions]
 ---

@@ -1,6 +1,7 @@
 ---
 description: "Matrix calculus with gradients shaped like the variable: identities for linear and quadratic forms, gradients with respect to a matrix, and second-order checks."
 modified: 2026-01-19
+lastmod: 2026-12-10
 tags: [calculus]
 aliases: [Gradient Identities, Hessian]
 ---

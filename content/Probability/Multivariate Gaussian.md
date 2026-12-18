@@ -1,6 +1,7 @@
 ---
 description: "The multivariate Gaussian: density and MGF, construction from independent normals, affine maps, why uncorrelated means independent, and conditioning."
 modified: 2026-01-06
+lastmod: 2026-12-10
 tags: [probability, distributions]
 aliases: [Multivariate Normal, MVN, Multivariate Normal Distribution, Bivariate Normal, Gaussian Conditioning, Schur Complement]
 ---

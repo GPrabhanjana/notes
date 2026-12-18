@@ -2,6 +2,8 @@
 title: Machine Learning
 description: From data as random variables to density estimation, maximum likelihood as KL minimisation, risk and the Bayes classifier, mixtures and EM.
 unlisted: true
+sitemap: true
+lastmod: 2026-12-14
 ---
 
 <div class="flow-intro">

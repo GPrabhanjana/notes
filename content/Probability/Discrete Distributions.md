@@ -1,6 +1,7 @@
 ---
 description: "Uniform, Bernoulli, binomial, geometric, negative binomial, Poisson, categorical and multinomial distributions, with means, variances and MGFs derived."
 modified: 2026-01-03
+lastmod: 2026-12-10
 tags: [probability, distributions]
 aliases: [PMF, Probability Mass Function, Bernoulli Distribution, Binomial Distribution, Geometric Distribution, Negative Binomial Distribution, Poisson Distribution, Discrete Uniform Distribution, Categorical Distribution, Multinomial Distribution]
 ---

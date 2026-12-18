@@ -1,6 +1,7 @@
 ---
 description: "The weak law of large numbers and the central limit theorem, proved with Chebyshev's inequality and MGFs, with a worked coin-flip example."
 modified: 2026-01-08
+lastmod: 2026-12-10
 tags: [probability, theorem]
 aliases: [Weak Law of Large Numbers, WLLN, Law of Large Numbers, Markov's Inequality, Chebyshev's Inequality, Uniform Convergence, Central Limit Theorem, CLT, Convergence in Distribution, Normal Approximation]
 ---

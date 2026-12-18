@@ -1,6 +1,7 @@
 ---
 description: "Bayes-optimal predictors: the Bayes classifier for any loss, likelihood-ratio thresholds, quadratic Gaussian boundaries, minimax, and regression."
 modified: 2026-01-14
+lastmod: 2026-12-10
 tags: [machine-learning]
 aliases: [Bayes Classifier, Bayes Risk, Bayes Optimal Predictors, Regression Function, Bayes Optimal Classifier, Conditional Risk, Minimax Classifier, Quadratic Discriminant]
 ---
